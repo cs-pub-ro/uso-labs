@@ -1,5 +1,143 @@
 # Scripting advanced
 
-- Argumente în CLI și variabile scripting (\$1, \$#, \$@)
-- Subșir al unei valori dintr-o variabliă
-- Blocuri de control if, for, case
+## Argumente din linia de comandă
+
+Un script moștenește variabilele de mediu ale shell-ului părinte precum `HOME`, `BASH`, `IFS`, `USER`.
+În script le putem folosi astfel:
+
+``` bash
+#!/bin/bash
+ 
+echo $HOME
+```
+
+Pe lângă aceste variabile, scriptul poate primi o serie de argumente din linia de comandă.
+Folosind următoarele variabile, putem referi argumentele primite de script din linia de comandă:
+
+- `$*` este un string (`$1, $2 … $n`) format din toate argumentele primite de script
+
+- `$@` este o listă formată din argumentele scriptului
+
+- `$1, $2 … $n` reprezintă fiecare parametru din script
+
+- `$0` este numele scriptului
+
+- `$#` este numărul de argumente primite din linia de comandă
+
+Spre exemplu, să luăm următorul script `arguments.sh`:
+
+``` bash
+#!/bin/bash
+ 
+echo There are $# arguments to $0: $*
+echo first argument: $1
+echo second argument: $2
+echo third argument: $3
+echo the list of arguments: $@
+```
+
+Să apelăm scriptul cu 4 argumente:
+
+``` bash
+student@uso:~$ ./arguments.sh banane cirese caise castraveti
+   There are 4 arguments to arguments.sh: banane cirese caise castraveti
+   first argument: banane
+   second argument: cirese
+   third argument: caise
+   the list of arguments: banane cirese caise castraveti
+```
+
+## Constructia while read
+
+Creați un nou script `extract-name` cu conținutul de mai jos:
+
+```
+#!/bin/bash
+ 
+IFS=','
+while read name group final_grade test_grade practical_grade; do
+    echo "$name"
+done < students.csv
+```
+
+Pentru parsare în shell folosim construcția `while read ...`.
+Construcția este urmată de numele variabilelor în care vom reține câmpurile parsate din cadrul fiecărei linii.
+Folosim la intrare fișierul `students.csv` aflat în directorul părinte; este un fișier în format CSV (*Comma Separated Values*) folosind ca separator caracterul virgulă (`,`, *comma*).
+Pentru a extrage doar numele studenților din fișierul de intrare vom rula scriptul `extract-name`:
+
+```
+student@uso:~/uso-lab/labs/06-scripting/support/00-basics$ ./extract-name
+VLĂDUȚU I. Liviu-Alexandru
+GEORGIU V. Alexandra-Maria
+PĂUNOIU N. Gabriel
+BĂCÎRCEA A. Andrei
+[...]
+```
+
+Întrucât formatul de intrare folosește virgulă (`,`, *comma*) pe post de separator, am definit în script variabila internă `IFS` (*Internal Field Separator*) la valoarea `','`, așa cum observăm în linia 3 din scriptul `extract-name`:
+
+```
+IFS=','
+```
+
+Click pentru informații despre variabila `IFS`
+
+Click pentru informații despre variabila `IFS`
+
+Variabila internă shell-ului `IFS` (*Internal Field Separator*) definește caracterul sau caracterele care vor fi folosite pentru împărțirea unei linii în câmpuri (*splitting*).
+
+Variabila internă este folosită ori de câte ori în shell este nevoie de împărțirea unei linii.
+Un caz uzual de folosire a variabilei `IFS` este în conjuncție cu construcția `while read` pentru citirea de linii de la intrarea standard sau dintr-un fișier și împărțirea acestora în câmpuri.
+
+Informații și pe [Wikipedia](http://en.wikipedia.org/wiki/Internal_field_separator).
+
+Pașii de mai sus puteau fi realizați și cu ajutorul comenzii `cut`.
+Dar în cazul parsării folosind construcția `while read` avem două avantaje:
+
+- putem afișa coloanele în ce ordine dorim; `cut` permitea afișarea de coloane doar în ordinea din fișierul de intrare;
+
+- putem prelucra în continuare, în cadrul construcției `while read` informația parsată. Spre exemplu, afișarea poate avea forma "Studentul ... face parte din grupa ...".
+
+## if statement
+
+Putem extinde script-ul de mai sus pentru a afișa doar studenții care au media mai mare decât 5.
+
+```
+#!/bin/bash
+ 
+IFS=','
+while read name group final_grade test_grade practical_grade; do
+    if test "$final_grade" -gt 5; then
+        echo "$name,$group,$final_grade"
+    fi
+done < students.csv
+```
+
+## for loop
+
+În bash există și construcții de tipul `for`.
+Un exemplu comun este acela de a itera prin conținutul unui director și de a face prelucrări asupra fișierelor.
+Spre exemplu, dorim să facem backup tuturor fișierelor dintr-un director trimis ca parametru în script:
+
+```
+#!/bin/bash
+ 
+for file in $1/*
+do
+    if test -f $file; then
+        stat --print="%a %F %n\n" $file
+        cp $file $file.bkp
+    fi
+done
+```
+
+Se poate itera și pe output-ul unei comenzi:
+
+```
+#!/bin/bash
+ 
+for file in $(find /usr/share/pixmaps/ -type f -iname '*.jpg')
+do
+    echo $file
+done
+```

@@ -1,5 +1,187 @@
 # Expresii regulate și <span className="title-ref">egrep</span>
 
+## Recapitulare: expresii regulate și `grep`
+
+Expresiile regulate sunt folosite pentru căutarea/selecția anumitor intrări în fișiere text și pentru parsarea informațiilor din fișiere text.
+În procesarea expresiilor regulate, matching-ul se face pe fiecare linie din text.
+Într-o expresie regulată, anumite caractere au rol special precum caracterele de mai jos.
+
+|  |  |
+|----|----|
+| Caracter | Efect în expresie regulată |
+| `^` | început de linie |
+| `$` | sfârșit de linie |
+| `.` | orice caracter |
+| `*` | expresia anterioară de oricâte ori, posibil niciodată |
+| `+` | expresia anterioară de oricâte ori, cel puțin o dată |
+| `[ajt]` | orice caracter din setul de caractere `a`, `j`, `t` |
+| `[^ajt]` | orice caracter **mai puțin** caracterele `a`, `j`, `t` |
+| `\|` | expresia anterioară **sau** expresia de după (una dintre cele două expresii) |
+| `?` | expresia anterioară o dată sau niciodată |
+
+:::tip
+
+Găsiți un tool online [aici](http://regexr.com/) care va permite să vizualizați efectul expresiilor regulate în mod interactiv.
+Puteți să îl folosiți pentru a vă obișnui cu scrierea de regexp-uri.
+
+:::
+
+### Expresii regulate vs globbing
+
+|  |  |  |
+|----|----|----|
+| Construcție | RegExp | Glob |
+| `.` | orice caracter | caracterul `.` |
+| `.*` | orice caracter de oricâte ori, posibil niciodată | orice incepe cu `.` |
+| `?` | expresia anterioară o dată sau niciodată | orice caracter |
+| `a+` | caracterul `a` de oricâte ori, cel puțin o dată | caracterul `a` urmat de `+` |
+
+### Expresii regulate & grep
+
+În directorul din repository aferent laboratorului există un fișier `students.txt` pe care îl vom folosi ca suport pentru comenzi cu expresii regulate.
+Acest fișier conține o listă de studenți cu numele complet al studenților (prima coloană), grupa din care fac parte (a doua coloană) și diverse note la USO (nota finală - a treia coloană, nota la testul grilă - a patra coloană - și nota la testul practic - a cincea coloană), câmpuri separate prin caracterul tab.
+
+Pentru căutarea și selectarea de linii din fișiere text folosim comanda `grep` care folosește, la rândul ei, expresii regulate.
+Astfel, dacă dorim să selectăm studenții care au litera `z` în numele lor, folosim comanda
+
+``` bash
+student@uso:~/uso-lab/labs/06-scripting/support/00-basics$ grep 'z' students.txt 
+GHECENCO F. Răzvan  312CC   8   8.75    4.67
+MARIN N. Răzvan 312CC   5   3.5 4.2
+```
+
+:::warning
+
+Este recomandat ca argumentul de tip expresie regulată transmis comenzii `grep` să fie plasat între apostrofuri (`'`) pentru a fi escapat.
+În felul acesta, caracterele din expresia regulată vor fi transmise întocmai comenzii `grep` și nu vor fi interpretate de shell.
+
+:::
+
+Click pentru detalii legate de apostrofuri și ghilimele
+
+Click pentru detalii legate de apostrofuri și ghilimele
+
+În shell este recomandată folosirea ghilimelelor (`”`, *(double) quotes*) și a apostrofurilor (`'`, *single quotes*) pentru escapare. **Escapare** înseamnă că nu vor fi interpretate special caracterele speciale din shell; adică vor fi interpretate drept caractere obișnuite.
+Exemple de caractere speciale în shell sunt:
+
+- `$`: folosit pentru expandare: expandarea valorii unei variabile, expandarea unei comenzi, substituție aritmetică
+
+- `*`: folosit în globbing: înseamnă orice caracter de oricâte ori
+
+- `>`, `<`: folosite pentru redirectare
+
+- `&`, `|`: folosite pentru trimiterea unei comenzi în background sau pentru înlănțuirea unei comenzi; sau ca parte a operatorilor de secvențiere condiționată (`||` și `&&`)
+
+- `;`: folosit pentru secvențierea comenzilor
+
+- `(`, `)`: folosite pentru crearea de subshell-uri
+
+- `”`, `'`, `\`: folosite pentru escapare
+
+Diferența dintre ghilimele și apostrofuri constă în interpretarea caracterului dolar (`$`, *dollar*).
+Între ghilimele, caracterul dolar își păstrează rolul special, pe când între apostrofuri este considerat un caracter ca oricare altul.
+
+De exemplu, dacă dorim să afișăm valoarea variabilei `USER`, vom folosi construcția
+
+``` bash
+student@uso.local:~$ echo "$USER"
+student
+```
+
+Va fi afișată valoarea variabilei `USER` întrucât am folosit construcția `$USER` între ghilimele.
+
+Dacă însă folosim construcția `$USER` între apostrofuri, ca în continuare
+
+``` bash
+student@uso.local:~$ echo '$USER'
+$USER
+```
+
+atunci va fi afișat chiar șirul `$USER`.
+Asta pentru că apostrofurile, spre deosebire de ghilimele, escapează inclusiv caracterul dolar.
+
+Doar că expresia `z` nu se potrivește (nu face *match*) pe litera `Z` (majusculă).
+Pentru a selecta studenții al cărore nume conține atât litera `z`, cât și `Z` (majusculă) folosim expresia regulată `[zZ]` și comanda
+
+``` bash
+student@uso:~/uso-lab/labs/06-scripting/support/00-basics$ grep '[zZ]' students.txt 
+PAJARCU Z.P. Raul-Constantin    312CC   2   0.5 1.7
+GHECENCO F. Răzvan  312CC   8   8.75    4.67
+MARIN N. Răzvan 312CC   5   3.5 4.2
+ZINCULESCU C. Marius-Valentin   313CC   7   4.75    5.7
+```
+
+Expresia regulată `[zZ]` se potrivește pe setul de caractere compus din litera `z` cât și `Z` (majusculă).
+Cu aceasta au apărut două linii noi: o linie conține studentul cu numele de familie `ZINCULESCU` iar cealaltă linie conține ințialele `Z.P.` ambele cu litera `Z` (majusculă).
+
+Dacă vrem să selectăm studenții al căror nume de familie începe cu litera `F`, atunci vom folosi expresia regulată `^F` denotând litera `F` (majusculă) la început de rând.
+Vom folosi, așadar, comanda de mai jos:
+
+``` bash
+student@uso:~/uso-lab/labs/06-scripting/support/00-basics$ grep '^F' students.txt 
+FLOREA N. Monica-Andreea    313CC   9   7.5 8.5
+FULGER P. Alexandru-Gabriel 315CC   7   4.25    5
+```
+
+Dacă vrem, în schimb, să selectăm studenții al căror prenume începe cu litera `F` trebuie să privim lucrurile altfel.
+Urmărind textul putem observa că prenumele sunt precedate fie de caracterul spațiu (*blank*) fie de caracterul minus (`-`).
+Pentru început vom folosi expresia regulată `[ -]F` care face match pe caracterul spațiu sau minus urmat de caracterul `F` majusculă.
+Comanda aferentă este:
+
+``` bash
+student@uso:~/uso-lab/labs/06-scripting/support/00-basics$ grep '[ -]F' students.txt 
+ONEA I. Flavia-Katilina 311CC   7   6.5 4.33
+PLEȘEA Fl. Alexandru    311CC   9   9.25    7.9
+GHECENCO F. Răzvan  312CC   8   8.75    4.67
+EPURE P. Andi-Florin    314CC   8   9.5 3.67
+NEACȘU C. Florin-Mărgărit   314CC   10  9   9
+COSTEA I. Florin Traian 315CC   4   3.5 3.7
+CHIȚESCU E. Bogdan-Florentin    315CC   9   7.75    6.89
+```
+
+Observăm, însă, că se face match și pe șirul `Fl.` și pe șirul `F.` reprezentând inițiale.
+Știm că un prenume conține doar litere mici și că **nu** se încheie cu punct (`.`, *dot*).
+Atunci extindem expresia regulată de mai sus la expresia `[ -]F[a-z]\+[^\.]`.
+Expresia regulată face match pe un șir care:
+
+- începe cu unul dintre caracterele spațiu (*blank*) sau minus (`-`);
+
+- continuă cu litera `F` (majusculă)
+
+- continuă cu litere mici (folosind setul `[a-z]`)
+
+- literele mici de oricâte ori cel puțin o dată (folosind caracterul plus (`+`))
+
+- continuă cu orice caracter diferit de punct (`.`, *dot*), folosind expresia `[^\.]`. Folosim backslash (`\`) pentru a escapa caracterul punct (`.`, *dot*); altfel ar fi însemnat orice caracter, așa cum înseamnă într-o expresie regulată.
+
+:::note
+
+În expresiile regulate obișnuite (*basic regular expressions*), anumite caractere își pierd rolul lor special.
+Este cazul caracterului `+`, dar și al caracterelor `?`, `{`, `(`, `)` și `|`.
+Pentru a-și păstra rolul special, acestea trebuie precedate de backslash în construcții de forma `\+`, `\?`, `\{`, `\(`, `\)` și `\|`.
+
+Găsiți această precizare în pagina de manual a comenzii `grep`; căutați șirul `Basic vs Extended`.
+
+:::
+
+Astfel, comanda `grep` pentru a extrage studenții al căror prenume începe cu litera `F` este
+
+``` bash
+student@uso:~/uso-lab/labs/06-scripting/support/00-basics$ grep '[ -]F[a-z]\+[^\.]' students.txt 
+ONEA I. Flavia-Katilina 311CC   7   6.5 4.33
+EPURE P. Andi-Florin    314CC   8   9.5 3.67
+NEACȘU C. Florin-Mărgărit   314CC   10  9   9
+COSTEA I. Florin Traian 315CC   4   3.5 3.7
+CHIȚESCU E. Bogdan-Florentin    315CC   9   7.75    6.89
+```
+
+:::tip
+
+Dacă ați fi dorit să faceți match pe o literă (mică sau mare) ați fi folosit construcția `[a-zA-Z]`.
+Dacă ați fi dorit să faceți match pe o literă (mică sau mare) sau pe o cifră, ați fi folosit expresia `[a-zA-Z0-9]`.
+
+:::
+
 ## Expresii regulate
 
 ### Căutarea unei expresii regulate

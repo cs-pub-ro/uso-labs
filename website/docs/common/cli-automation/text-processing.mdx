@@ -1,0 +1,170 @@
+# Procesarea textului
+
+## tr & sed
+
+Utilitarul **tr** permite translatarea, ștergerea și manipularea caracterelor primite la intrare.
+Practic, **sed** este un **stream editor** ce poate efectua transformări la nivel de string asupra unui text primit la intrare.
+În plus, sed poate primi expresii regulate ca argument de căutare.
+
+:::note
+
+Diferența dintre tr și sed este că primul efectuează transformări la nivel de caracter, pe când al doilea efectuează transformări la nivel de string.
+Din acest motiv putem spune că sed este un tr mai avansat, tr++ :).
+
+:::
+
+Spre exemplu, folosind atât **tr**, cât și **sed**, să înlocuim caracterul ',' cu `TAB` în `student.csv`:
+
+```
+student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ cat students.csv | tr , "\t" > students.out
+student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ cat students.out 
+VLĂDUȚU I. Liviu-Alexandru  311CC   6   3.5 5.22
+GEORGIU V. Alexandra-Maria  311CC   10  10  9.67
+PĂUNOIU N. Gabriel  311CC   7   6.5 3.5
+BĂCÎRCEA A. Andrei  311CC   7   5.5 4.44
+[...]
+ 
+student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ sed 's/,/\t/g' students.csv > students.out 
+student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ cat students.out 
+VLĂDUȚU I. Liviu-Alexandru  311CC   6   3.5 5.22
+GEORGIU V. Alexandra-Maria  311CC   10  10  9.67
+PĂUNOIU N. Gabriel  311CC   7   6.5 3.5
+BĂCÎRCEA A. Andrei  311CC   7   5.5 4.44
+[...]
+```
+
+Observăm că cele două comenzi au același efect.
+Pentru a înlocui șiruri de caractere, tr nu mai oferă funcționalitatea dorită întrucât el face o mapare 1-la-1 între caracterele setul ce trebuie înlocuit și setul ce înlocuiește.
+În exemplul de mai jos, `1` este translatat în `2` indiferent unde apare, iar `C` în `A`:
+
+```
+student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ cat students.csv | tr "311CC" "312CA" > students.out
+student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ cat students.out 
+VLĂDUȚU I. Liviu-Alexandru,322AA,6,3.5,5.22
+GEORGIU V. Alexandra-Maria,322AA,20,20,9.67
+PĂUNOIU N. Gabriel,322AA,7,6.5,3.5
+BĂAÎRAEA A. Andrei,322AA,7,5.5,4.44
+[...]
+ 
+student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ sed "s/311CC/312CA/g" students.csv > students.out
+student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ cat students.out 
+VLĂDUȚU I. Liviu-Alexandru,312CA,6,3.5,5.22
+GEORGIU V. Alexandra-Maria,312CA,10,10,9.67
+PĂUNOIU N. Gabriel,312CA,7,6.5,3.5
+BĂCÎRCEA A. Andrei,312CA,7,5.5,4.44
+[...]
+```
+
+## cut & awk
+
+Am văzut în laboratoarele precedente cum putem extrage informații structurate pe linii și coloane folosind utilitarul **cut**.
+
+```
+student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ cat /etc/passwd | cut -d':' -f1,6 | head -3
+root:/root
+daemon:/usr/sbin
+bin:/bin
+```
+
+Utilitarul [awk](https://linux.die.net/man/1/awk) permite aceleași acțiuni ca și **cut**, dar funcționalitatea sa este mai extinsă.
+Spre exemplu, awk poate folosi o expresie regulată ca delimitator, pe când cut acceptă un singur caracter:
+
+```
+student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ netstat -i
+Kernel Interface table
+Iface   MTU Met   RX-OK RX-ERR RX-DRP RX-OVR    TX-OK TX-ERR TX-DRP TX-OVR Flg
+eth0       1500 0      1955      0      0 0           521      0      0      0 BMRU
+lo        65536 0       359      0      0 0           359      0      0      0 LRU
+ 
+student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ netstat -i | cut -d' ' -f1,2
+Kernel Interface
+Iface 
+eth0 
+lo 
+ 
+student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ netstat -i | awk -F' *' '{print $1,$2,$4}'
+Kernel Interface 
+Iface MTU RX-OK
+eth0 1500 1955
+lo 65536 359
+```
+
+:::note
+
+[Awk](https://en.wikipedia.org/wiki/AWK) este considerat un fel de limbaj de programare ce vizează procesarea text.
+Există script-uri awk complexe ce se aseamănă programelor C. Printre altele, awk permite implementarea și apelarea de funcții.
+
+:::
+
+## sort & uniq
+
+Dacă dorim să sortăm studenții din fișier în ordinea numelor vom folosi comanda `sort`:
+
+```
+student@uso:~/uso-lab/labs/06-scripting/00-basics$ sort students.csv 
+ALECU C. Ionuț-Gabriel,312CC,7,4.5,6.4
+ASĂVOAEI P. Cătălin,315CC,8,6.75,7
+BADEA P. Bogdan,314CC,4,2.75,1.56
+BALABAN D. Lucian,312CC,4,4.5,1.1
+[...]
+```
+
+Cateva optiuni des folosite cu **sort** sunt:
+
+- `-t` specifica separatorul
+
+- `-k` specifica index-ul, sau cheia, coloanei dupa care vrem sa sortam intrarile
+
+- `n` sortare numerică (implicit este alfabetica)
+
+- `-r` sortare inversa (implicit crescator)
+
+:::warning
+
+O sursă frecventă de greșeli este folosirea construcției `-k 3` în loc de `-k 3,3` atunci când folosim mai multe chei de sortare.
+Dacă folosim `-k 3` atunci cheia de sortare este dată de **toate** coloanele începând cu a 3-a coloană.
+În acest caz viitoare opțiuni de chei de sortare nu mai sunt luate în considerare.
+
+Vezi și discuția de [aici](http://unix.stackexchange.com/questions/52762/trying-to-sort-on-two-fields-second-then-first).
+
+:::
+
+Dorim sa facem o sortare numerica descrescatoare după notă, urmata de o sortare alfabetică după grupă (adică să fie toate notele de 10 la început dar sortate în ordinea grupelor).
+Astfel, pentru a sorta intrările în ordinea notei, vom folosi separatorul `,` (virgulă, *comma*) și coloana a 3-a pentru cheie:
+
+```
+student@uso:~/uso-lab/labs/06-scripting/support/00-basics$ sort -t ',' -k 3,3nr -k 2,2 students.csv
+GEORGIU V. Alexandra-Maria,311CC,10,10,9.67
+MUȘATESCU V. Alexandru-Petrișor,311CC,10,8.5,9
+RADU L. Alina,311CC,10,10,7.89
+GONDOȘ I. Gabriel,312CC,10,9,7.33
+[...]
+```
+
+În cazul în care există linii duplicate, putem folosi utilitarul **uniq** în conjuncție cu **sort** pentru a le elimina.
+În acest scop, adăugăm o linie duplicata în `students.csv`:
+
+```
+VLĂDUȚU I. Liviu-Alexandru,311CC,6,3.5,5.22                                                                                                                                                       
+GEORGIU V. Alexandra-Maria,311CC,10,10,9.67
+[...]
+VLĂDUȚU I. Liviu-Alexandru,311CC,6,3.5,5.22
+BENE D. Adrian,312CC,9,10,5
+[...]
+```
+
+```
+student@uso:~/uso-lab/labs/06-scripting/support/00-basics$ sort -t ',' -k 3,3nr -k 2,2 students.csv | wc -l
+93
+student@uso:~/uso-lab/labs/06-scripting/support/00-basics$ sort -t ',' -k 3,3nr -k 2,2 students.csv | uniq | wc -l
+92
+student@uso:~/uso-lab/labs/06-scripting/support/00-basics$ uniq students.csv | wc -l
+93
+```
+
+:::note
+
+Observăm că uniq elimină liniile duplicate adiacente.
+De aceea, dacă datele nu sunt sortate, comanda nu are nici un efect.
+
+:::

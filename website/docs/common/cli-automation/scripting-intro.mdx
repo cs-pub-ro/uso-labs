@@ -1,6 +1,28 @@
 # Scripting intro
 
-- Ce este un script
-- Cum scriem și folosim un script
-- Variabile în shell, expandare
-- Un script nu trebuie să fie neapărat lung, sau cu multe comenzi. De multe ori avem onelinere în scripturi
+Un script shell este un fișier text care conține comenzi și construcții specifice shell-ului.
+Un script shell începe cu construcția `#!/bin/bash`, denumită *shebang* care indică interpretorul scriptului; în cazul de față interpretorul este chiar shell-ul Bash.
+Dacă nu este specificat nici un shell prin shebang atunci implicit va fi luat shell-ul implicit (setat în `/etc/passwd`) asignat utilizatorului logat.
+
+Spre exemplu, one-liners pe care le-am tot scris până acum ar putea fi puse într-un shell script și, mai mult, dacă sunt comenzi lungi și nu încap pe o linie le putem “sparge” în mai multe linii folosind separatorul `\`:
+
+``` bash
+#!/bin/bash
+ 
+export DATE=$(date +20%y%m%d) && \
+mkdir -p /usr/share/snapshots && \
+tar -cvpzf /usr/share/snapshots/$HOSTNAME_$DATE.tar.gz \
+    --exclude=/proc --exclude=/lost+found \
+    --exclude=/sys --exclude=/mnt \
+    --exclude=/media --exclude=/dev \
+    --exclude=/share/Archive /
+```
+
+:::warning
+
+**ATENȚIE!** În construcția de mai sus după `\` trebuie să nu mai existe nici un caracter (nici măcar spațiu alb/trailing whitespaces)
+
+:::
+
+Scriptul conține comenzi uzuale folosite în shell și alte comenzi care se regăsesc mai adesea în scripturi: `while`, `if`, `for`.
+Acestea nu sunt instrucțiuni, ci sunt tot comenzi shell; pot fi folosite, dacă sintaxa este corectă și în linia de comandă.

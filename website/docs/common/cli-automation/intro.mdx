@@ -1,7 +1,28 @@
 # Perspective pentru automatizare
 
-În acest capitol vom folosi comenzi și noțiuni prezentate în capitolele de până acum, în special `improve_cli`.
+În acest capitol vom folosi comenzi și noțiuni prezentate în capitolele de până acum, în special în capitolul **Îmbunătățirea lucrului în linia de comandă**.
 Vor fi puține comenzi nou introduse; cel mai mult ne va interesa cum, dându-se o situație practică, vom putea folosi shell-ul pentru automatizare.
+
+Comenzile și noțiunile pe care le vom folosi sunt:
+
+|  |  |
+|----|----|
+| Comandă | Descriere scurtă |
+| **`cat`** | afișare conținut fișier |
+| **`seq`** | generare secvență de numere |
+| **`grep`** | extrage linii care conțin o anumită expresie regulată |
+| **`cut`** | extragere anumite coloane |
+| **`sed`** | filtru de text avansat, folosit pentru substituții |
+| **`wc`** | contorizare număr de linii, cuvinte sau caractere |
+| **`head`** | afișare a primelor linii sau caractere |
+| **`tail`** | afișare a ultimelor linii sau caractere |
+| **`for`** | parcurgere listă de elemente pentru aplicarea de comenzi pentru fiecare element în parte |
+| **`if`** | condiție de execuție a unor comenzi |
+| **`$(comm)`** | expandarea unei comenzi (*command expansion*) - înlocuirea cu output-ul comenzii |
+| **`comm1 \| comm2`** | legarea a două comenzi: output-ul primei comenzi devine input pentru cea de-a doua comandă |
+| **`$var` sau `${var}`** | valoarea variabilei `var` |
+| **`${#var}`** | lungimea valorii variabilei `var` (în caractere) |
+| **`${var:2:3}`** | un subșir al valorii variabilei `var`: de la indexul `2` se extrag `3` caractere |
 
 **Automatizarea sarcinilor** se referă la delegarea / degrevarea acțiunilor utilizatorilor către programe în sistemul de calcul.
 Un program va face automat, de sine stătător, acțiuni pe care le-ar face utilizatorul, rezultând în timp mai puțin consumat de utilizator.
@@ -25,3 +46,47 @@ Eficiența execuției o putem realiza nu doar prin scripting ci și prin acțiun
 - folosirea de alias-uri de comenzi
 - folosirea de șabloane pentru căutare de text: globbing sau expresii regulate (regular expressions)
 - folosirea de șabloane pentru generare de text: scrierea emailurilor sau scrierea codului (code snippets)
+
+Atunci când folosim scripting în shell, ne folosim de funcționalități existente ale shell-ului, pe care le vom descrie mai jos.
+
+## Scripting
+
+Scripting presupune folosirea unui limbaj interpretat (numit limbaj de scripting).
+Acesta poate fi un limbaj precum Python, Perl sau Ruby sau poate fi chiar shell-ul CLI (interpretorul de comenzi).
+Limbajele de scripting au avantajul **dezvoltării rapide**: adăugăm și testăm rapid funcționalități noi.
+
+Shell scripting are avantajul folosirii comenzilor existente în shell (comenzi de lucru cu fișiere, cu procese, comenzi de filtrare de text).
+Pentru acțiuni rapide (de tipul *quick'n'dirty*), shell scripting este o soluție foarte bună.
+Atunci când avem prelucrări numerice sau prelucrări de șiruri, shell scripting poate fi insuficient și este indicat să apelăm la un limbaj de scripting mai complet, precum Python, Ruby sau Perl.
+
+## Funcționalități shell
+
+Funcționalitățile shell-ului sunt folosite în eficiența rulării comenzilor și în automatizare.
+Le-am folosit și amintit pe parcursul ultimelor capitole.
+Astfel de funcționalități sunt:
+- redirectarea comenzilor în fișiere, folosind operatorii de redirectare: `>`, `<`, `>>`
+- redirectarea ieșirii unei comenzi către intrarea altei comenzi: operatorul `|` (*pipe*)
+- variabile shell
+- escaping folosind *backslash*, ghilimele sau apostrofuri
+
+Pe parcursul acestui capitol vom folosi funcționalități ale shell-ului care sunt în special folosite în shell scripting:
+- expresii regulate
+- argumente în linia de comandă
+- comenzi interne shell pentru controlul fluxului: `if`, `for`, `while`
+
+## Automatizarea prin shell scripting
+
+Automatizarea prin shell scripting presupune, în mod uzual, **o secvență de comenzi**.
+Aceste comenzi sunt adăugate într-un script unde vor fi rulate la comun, fără a fi nevoie de rularea manuală a fiecărei comenzi.
+
+Pentru a configura rulare unei secvențe de comenzi putem condiționa rularea scriptului folosind **variabile sau argumente în linia de comandă**.
+Acestea pot genera un comportament diferit al scriptului în funcție de valorile lor.
+
+Pe baza variabilelor, argumentelor din linia de comanda sau datelor de intrare, un script poate lua **decizii condiționate**.
+Verificarea unei condiții poate duce la un comportament sau altul.
+
+În rularea unui script adesea vom dori ca o acțiune să țintească mai multe fișiere sau procese sau șiruri.
+Pentru aceasta, vom urmări folosirea de **bucle pentru parcurgerea de liste de elemente**.
+
+Comenzile folosite pot primi ca argument sau la intrarea standard ieșirea altor comenzi.
+În shell scripting folosim funcționalități de înlănțuire a comenzilor precum ***command expansion* sau *pipe-uri*** ducând la rezultate mai complexe.
