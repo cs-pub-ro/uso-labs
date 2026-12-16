@@ -113,8 +113,8 @@ squared_root.c:(.text+0x48): undefined reference to `sqrt`
 collect2: error: ld returned 1 exit status
 ```
 
-Eroarea `` undefined reference to `sqrt ``<span className="title-ref"> apare din cauză că în fișierul </span><span className="title-ref">squared_root.c</span><span className="title-ref"> folosim funcția </span><span className="title-ref">sqrt</span><span className="title-ref">, dar compilatorul nu știe unde să caute implementarea ei.
-Corectăm eroarea folosind opțiunea </span><span className="title-ref">-lm</span><span className="title-ref"> pentru </span><span className="title-ref">gcc</span>\`:
+Eroarea ``undefined reference to `sqrt` `` apare din cauză că în fișierul `squared_root.c` folosim funcția `sqrt`, dar compilatorul nu știe unde să caute implementarea ei.
+Corectăm eroarea folosind opțiunea `-lm` pentru `gcc`:
 
 ``` bash
 student@uso:~/support/compile-with-lib$ gcc -o squared_root squared_root.c -lm

@@ -1,54 +1,37 @@
 ## Servicii și clienți de rețea
 
-Dispozitivele pe care le folosim noi devin din ce în ce mai mici, mai eficiente
-și ieftine. Asta se întâmplă deoarece multe dintre aplicațiile care până nu de
-curând rulau pe calculatorul propriu s-au mutat în spațiu online. De exemplu, în
-loc să descărcăm filme și să le urmărim de pe calculator, folosim o aplicație
-cum ar fi Netflix pentru a ne transmite prin Internet filmul pe care vrem să îl
-urmărim. Un alt exemplu relevant este Google Drive, care ne permite să stocăm,
-să replicăm și să edităm documente într-o interfață web, în loc să le păstrăm
-local pe calculatorul pe care îl folosim. Toată puterea de procesare și tot
-spațiul de stocare s-a mutat de pe calculatorul propriu pe servere aflate în
-Internet.
+Dispozitivele pe care le folosim noi devin din ce în ce mai mici, mai eficiente și ieftine.
+Asta se întâmplă deoarece multe dintre aplicațiile care până nu de curând rulau pe calculatorul propriu s-au mutat în spațiu online.
+De exemplu, în loc să descărcăm filme și să le urmărim de pe calculator, folosim o aplicație cum ar fi Netflix pentru a ne transmite prin Internet filmul pe care vrem să îl urmărim.
+Un alt exemplu relevant este Google Drive, care ne permite să stocăm, să replicăm și să edităm documente într-o interfață web, în loc să le păstrăm local pe calculatorul pe care îl folosim.
+Toată puterea de procesare și tot spațiul de stocare s-a mutat de pe calculatorul propriu pe servere aflate în Internet.
 
 Vom numi aceste aplicații care rulează în Internet **servicii**.
 
-Un serviciu este o aplicație care oferă o funcționalitate utilizatorilor care
-apelează la ele. Serviciile în domeniul calculatoarelor lucrează folosind
-paradigma server-client. Un avantaj major al acestei abordări este că reduce
-puterea de calcul necesară pentru rularea aplicațiilor de către utilizatori.
+Un serviciu este o aplicație care oferă o funcționalitate utilizatorilor care apelează la ele.
+Serviciile în domeniul calculatoarelor lucrează folosind paradigma server-client.
+Un avantaj major al acestei abordări este că reduce puterea de calcul necesară pentru rularea aplicațiilor de către utilizatori.
 Aceștia au nevoie doar de o aplicație client care știe să comunice cu serverul.
-Astfel, aplicația client trimite o cerere către aplicația server, serverul
-primește cererea, procesează cererea și servește răspunsul aplicației client
-care a făcut cererea.
+Astfel, aplicația client trimite o cerere către aplicația server, serverul primește cererea, procesează cererea și servește răspunsul aplicației client care a făcut cererea.
 
 Această paradigmă poate fi observată în schema următoare:
 
 ![Arhitectura client-server](_assets/img/client-server.png)
 
-Atunci când noi vrem să urmărim un film pe Netflix aplicația client Netflix de
-pe calculator sau smart TV va trimite o cerere de descărcare a filmului de pe
-serverul Netflix aflat la distanță.
+Atunci când noi vrem să urmărim un film pe Netflix aplicația client Netflix de pe calculator sau smart TV va trimite o cerere de descărcare a filmului de pe serverul Netflix aflat la distanță.
 
 ### Clienți web în linia de comandă
 
-În viață de zi cu zi aplicația pe care o folosim cel mai mult este browserul
-web, deoarece majoritatea aplicațiilor pe care le folosim au fost transformate
-în pagini web cu care noi interacționăm. Browserul web este o aplicație care
-execută o cerere HTTP către un server web, identificat printr-o adresă, un link,
-prin care face o acțiune și primește un răspuns. De exemplu, când accesăm pagina
-`www.facebook.com` se trimite o cerere către serverul HTTP, iar acesta trimite
-un răspuns către browser sub forma unei pagini web, în formatul HTML, pe care
-browserul o afișează.
+În viață de zi cu zi aplicația pe care o folosim cel mai mult este browserul web, deoarece majoritatea aplicațiilor pe care le folosim au fost transformate în pagini web cu care noi interacționăm.
+Browserul web este o aplicație care execută o cerere HTTP către un server web, identificat printr-o adresă, un link, prin care face o acțiune și primește un răspuns.
+De exemplu, când accesăm pagina `www.facebook.com` se trimite o cerere către serverul HTTP, iar acesta trimite un răspuns către browser sub forma unei pagini web, în formatul HTML, pe care browserul o afișează.
 
-Pentru interacțiunea cu serverele web putem folosi și clienți web în linie de
-comandă. Clienții web folosiți în linie de comandă sunt folositori atunci când
-nu avem acces la o interfață GUI, sau când încercăm să automatizăm un proces. De
-exemplu, pentru a verifica automat starea unui site avem nevoie să descărcăm
-pagina site-ului.
+Pentru interacțiunea cu serverele web putem folosi și clienți web în linie de comandă.
+Clienții web folosiți în linie de comandă sunt folositori atunci când nu avem acces la o interfață GUI, sau când încercăm să automatizăm un proces.
+De exemplu, pentru a verifica automat starea unui site avem nevoie să descărcăm pagina site-ului.
 
-Există mai multe implementări de clienți web în linie de comandă. Vom folosi
-comanda `wget` pentru descărcarea unei pagini web.
+Există mai multe implementări de clienți web în linie de comandă.
+Vom folosi comanda `wget` pentru descărcarea unei pagini web.
 
 ```
 student@uso:~$ wget elf.cs.pub.ro
@@ -76,27 +59,27 @@ student@uso:~$ cat index.html
 </html>
 ```
 
-Comanda `wget` primește ca parametru link-ul către pagina pe care vrem să o
-descărcăm.
+Comanda `wget` primește ca parametru link-ul către pagina pe care vrem să o descărcăm.
 
-Am folosit comanda `cat` pentru afișarea conținutului fișierului
-`index.html`. Fișierul `index.html` este fișierul descărcat în mod
-implicit, dacă nu descărcăm o pagină specifică.
+Am folosit comanda `cat` pentru afișarea conținutului fișierului `index.html`.
+Fișierul `index.html` este fișierul descărcat în mod implicit, dacă nu descărcăm o pagină specifică.
 
 #### Exercițiu - Descărcarea paginilor web
 
 - Deschideți într-un editor de text pagina web descărcată pentru a vedea
   conținutul HTML.
-- Descărcați pagina web de la adresa `www.facebook.com`. Afișați conținutul
+- Descărcați pagina web de la adresa `www.facebook.com`.
+  Afișați conținutul
   fișierului descărcat.
 
 :::note
-Clienții web nu sunt folosiți doar pentru accesarea paginilor web. Putem
-folosi clienți web pentru a descărca fișiere indiferent de tipul acestora.
+Clienții web nu sunt folosiți doar pentru accesarea paginilor web.
+Putem folosi clienți web pentru a descărca fișiere indiferent de tipul acestora.
 
 :::
 
-- Descărcați pagina web de la adresa `http://wttr.in/`. Afișați conținutul
+- Descărcați pagina web de la adresa `http://wttr.in/`.
+  Afișați conținutul
   fișierului descărcat.
 - Descărcați fișierul `http://elf.cs.pub.ro/uso/res/labs/lab5/ex5.csv`.
   Ce tip de fișier este acesta?
@@ -104,27 +87,21 @@ folosi clienți web pentru a descărca fișiere indiferent de tipul acestora.
 ### Accesul la distanță în linie de comandă
 
 :::note
-Pentru rularea acestui demo rulați în directorul `~/uso-lab/labs/03-user/lab-container/`
-comanda `./lab_prepare.sh install ssh`. Deși avem opțiunea de a ne conecta, în mod asemănător
-cu celelalte secțiuni de demo, prin comanda `./lab_prepare.sh connect ssh`, scopul acestei
-secțiuni este să folosim utilitarul `ssh` în mod explicit, având pornită infrastructura destinație. 
+Pentru rularea acestui demo rulați în directorul `~/uso-lab/labs/03-user/lab-container/` comanda `./lab_prepare.sh install ssh`.
+Deși avem opțiunea de a ne conecta, în mod asemănător cu celelalte secțiuni de demo, prin comanda `./lab_prepare.sh connect ssh`, scopul acestei secțiuni este să folosim utilitarul `ssh` în mod explicit, având pornită infrastructura destinație.
 
 :::
 
-În multe situații atunci când lucrăm cu sisteme, este necesar să rulăm aplicații
-pe alte stații în afara calculatorului nostru fără să avem acces fizic la
-stații.
+În multe situații atunci când lucrăm cu sisteme, este necesar să rulăm aplicații pe alte stații în afara calculatorului nostru fără să avem acces fizic la stații.
 
-Protocolul cel mai folosit pentru accesul la stații la distanță este protocolul
-SSH. SSH permite autentificarea la o stație pe care rulează un server SSH.
-Când ne conecta la o stație, trebuie să precizăm utilizatorul cu care vrem să
-ne logăm. Pentru autentificare introducem parola utilizatorului, sau
-folosim o cheie de acces la stație.
+Protocolul cel mai folosit pentru accesul la stații la distanță este protocolul SSH.
+SSH permite autentificarea la o stație pe care rulează un server SSH.
+Când ne conecta la o stație, trebuie să precizăm utilizatorul cu care vrem să ne logăm.
+Pentru autentificare introducem parola utilizatorului, sau folosim o cheie de acces la stație.
 
 #### Conectarea folosind autentificare cu parolă
 
-Pentru a rula comenzi pe o altă stație putem folosi programul SSH (*Secure
-Shell*) pentru a ne conecta la acesta în felul următor:
+Pentru a rula comenzi pe o altă stație putem folosi programul SSH (*Secure Shell*) pentru a ne conecta la acesta în felul următor:
 
 ```
 student@uso:~$ hostname
@@ -162,25 +139,19 @@ root@ssh:~# hostname
 ssh
 ```
 
-Unde `root` este numele utilizatorului și `10.10.10.3` este adresa IP, sau
-hostname-ul stației la care vrem să ne conectăm.
+Unde `root` este numele utilizatorului și `10.10.10.3` este adresa IP, sau hostname-ul stației la care vrem să ne conectăm.
 
-Atunci când ne conectăm la o stație, clientul SSH va încerca să autentifice
-stația la care ne-am conectat. Dacă ne conectăm pentru prima oară la un sistem
-trebuie să spunem clientului că am verificat datele clientului la care ne-am
-conectat.
+Atunci când ne conectăm la o stație, clientul SSH va încerca să autentifice stația la care ne-am conectat.
+Dacă ne conectăm pentru prima oară la un sistem trebuie să spunem clientului că am verificat datele clientului la care ne-am conectat.
 
-În mod implicit protocolul SSH va folosi autentificarea cu parolă. Parola
-introdusă în exemplul de mai sus este parola `root`.
+În mod implicit protocolul SSH va folosi autentificarea cu parolă.
+Parola introdusă în exemplul de mai sus este parola `root`.
 
-Odată ce ne-am conectat la calculator, avem acces la un shell în care rulăm
-comenzi ca mai sus. Putem observa că ne-am autentificat pe un calculator diferit
-deoarece s-a schimbat promptul terminalului de la `student@uso:~$` la
-`root@ssh:~#` și s-a afișat un mesaj numit *Message of the Day*.
+Odată ce ne-am conectat la calculator, avem acces la un shell în care rulăm comenzi ca mai sus.
+Putem observa că ne-am autentificat pe un calculator diferit deoarece s-a schimbat promptul terminalului de la `student@uso:~$` la `root@ssh:~#` și s-a afișat un mesaj numit *Message of the Day*.
 
-În exemplul de mai sus am rulat comanda `hostname` care afișează numele
-stației la care ne-am conectat pentru a ne asigura că ne-am conectat pe un nou
-calculator. Putem observa numele stației și din prompt.
+În exemplul de mai sus am rulat comanda `hostname` care afișează numele stației la care ne-am conectat pentru a ne asigura că ne-am conectat pe un nou calculator.
+Putem observa numele stației și din prompt.
 
 ##### Exercițiu - Conectarea la distanță
 
@@ -190,20 +161,16 @@ calculator. Putem observa numele stației și din prompt.
   `student` și parola `student`.
 
 :::note
-Atunci când ne conectăm la o stație folosind protocolul SSH, este necesar să
-precizăm un nume de utilizator valid. Dacă utilizatorul nu există, serverul
-nu va preciza faptul că utilizatorul nu există pe sistem, ci va cere parola
-utilizatorului, dar nu va permite autentificarea la stație. De ce serverul SSH
+Atunci când ne conectăm la o stație folosind protocolul SSH, este necesar să precizăm un nume de utilizator valid.
+Dacă utilizatorul nu există, serverul nu va preciza faptul că utilizatorul nu există pe sistem, ci va cere parola utilizatorului, dar nu va permite autentificarea la stație.
+De ce serverul SSH
 nu specifică dacă utilizatorul exista sau nu?
 
 :::
 
 #### Rularea unei singure comenzi prin SSH
 
-Atunci când ne conectăm la o stație avem acces la un shell pe care putem să îl
-folosim, dar dacă nu este necesar putem să rulăm mai multe comenzi, sau vrem să
-automatizăm rularea comenzilor pe alte stații putem folosi comanda SSH în felul
-următor:
+Atunci când ne conectăm la o stație avem acces la un shell pe care putem să îl folosim, dar dacă nu este necesar putem să rulăm mai multe comenzi, sau vrem să automatizăm rularea comenzilor pe alte stații putem folosi comanda SSH în felul următor:
 
 ```
 student@uso:~$ ssh root@10.10.10.3 ip address show
@@ -228,22 +195,17 @@ root@10.10.10.3's password:
        valid_lft forever preferred_lft forever
 ```
 
-Am rulat comanda `ip address show` pentru a afișa setările de rețea pe
-stația de la adresa IP `10.10.10.3`, autentificându-ne ca utilizatorul
-`root`.
+Am rulat comanda `ip address show` pentru a afișa setările de rețea pe stația de la adresa IP `10.10.10.3`, autentificându-ne ca utilizatorul `root`.
 
 ##### Exercițiu - Rularea unei singure comenzi prin SSH
 
-Rulați comanda `cat /etc/passwd` pe stația de la IP-ul `10.10.10.3` fără să
-intrați în interfața în linia de comandă de pe stații. Vă veți autentifica
-folosind utilizatorul `root` și parola `root`.
+Rulați comanda `cat /etc/passwd` pe stația de la IP-ul `10.10.10.3` fără să intrați în interfața în linia de comandă de pe stații.
+Vă veți autentifica folosind utilizatorul `root` și parola `root`.
 
 #### Transferul fișierelor la distanță
 
-Pentru a transfera fișiere la distanță folosim `scp` (secure copy). Comanda
-`scp` se folosește de protocolul SSH pentru transferul de date între stații,
-astfel ne putem folosi de modelul de autentificare de la SSH, ca în comanda de
-mai jos:
+Pentru a transfera fișiere la distanță folosim `scp` (secure copy).
+Comanda `scp` se folosește de protocolul SSH pentru transferul de date între stații, astfel ne putem folosi de modelul de autentificare de la SSH, ca în comanda de mai jos:
 
 ```
 student@uso:~$ scp /bin/bash student@10.10.10.3:~/
@@ -255,8 +217,8 @@ bash
 ```
 
 Fișierul `/bin/bash` a fost copiat de pe stația `uso` pe stația de la adresa IP
-`10.10.10.3` în directorul home al utilizatorului `student`. Am rulat
-comanda `ls ~` prin SSH pentru a verifica că s-a efectuat copierea cu succes.
+`10.10.10.3` în directorul home al utilizatorului `student`.
+Am rulat comanda `ls ~` prin SSH pentru a verifica că s-a efectuat copierea cu succes.
 
 Trimiterea fișierelor poate fi realizată în orice direcție:
 
@@ -280,14 +242,11 @@ search .
 options edns0 trust-ad ndots:0
 ```
 
-Comanda rulată anterior a descărcat fișierul `resolv.conf` din directorul
-`/etc/` de pe stația `10.10.10.3` în directorul curent (`.`).
+Comanda rulată anterior a descărcat fișierul `resolv.conf` din directorul `/etc/` de pe stația `10.10.10.3` în directorul curent (`.`).
 
 ##### Exercițiu - Copierea fișierelor la distanță
 
-Descărcați fișierul `/etc/passwd` de la adresa `10.10.10.3` folosind
-utilizatorul `student` și parola `student` în directorul
-`/home/student/Downloads`.
+Descărcați fișierul `/etc/passwd` de la adresa `10.10.10.3` folosind utilizatorul `student` și parola `student` în directorul `/home/student/Downloads`.
 
 ##### Copierea directoarelor la distanță
 
@@ -307,38 +266,33 @@ get-a-life.wiki                                       100% 1967     1.4MB/s   00
 summary.wiki                                          100% 1434     1.3MB/s   00:00
 ```
 
-Comanda anterioară a copiat directorul `uso-lab/labs/01-filesystem/wiki/`
-și conținutul său în directorul home al utilizatorului `root`
-de la adresa `10.10.10.3`.
+Comanda anterioară a copiat directorul `uso-lab/labs/01-filesystem/wiki/` și conținutul său în directorul home al utilizatorului `root` de la adresa `10.10.10.3`.
 
 ##### Exercițiu - Copierea directoarelor la distanță
 
-Copiați directorul `/usr` de pe stația de la adresa `10.10.10.3` în
-directorul home al utilizatorului curent. Vă veți autentifica pe stația de la
-distanță folosind utilizatorul `root` și parola `root`.
+Copiați directorul `/usr` de pe stația de la adresa `10.10.10.3` în directorul home al utilizatorului curent.
+Vă veți autentifica pe stația de la distanță folosind utilizatorul `root` și parola `root`.
 
 #### Conectarea folosind autentificare cu chei
 
-În anumite scenarii ne dorim să evităm introducerea parolei pentru
-autentificarea la o stație la distanță. De exemplu, ne dorim să rulăm aceeași
-comandă pe 10 stații. Dacă am folosi autentificare bazată pe parolă ar fi nevoie
-să scriem într-un fișier în clar parola. Aceasta este o problema de securitate,
-deoarece dacă păstrăm o cheie în format text aceasta poate fi furată de cineva.
+În anumite scenarii ne dorim să evităm introducerea parolei pentru autentificarea la o stație la distanță.
+De exemplu, ne dorim să rulăm aceeași comandă pe 10 stații.
+Dacă am folosi autentificare bazată pe parolă ar fi nevoie să scriem într-un fișier în clar parola.
+Aceasta este o problema de securitate, deoarece dacă păstrăm o cheie în format text aceasta poate fi furată de cineva.
 O alternativă ineficientă este să scriem parola de 10 ori de mână.
 
-Pentru a trece de această problemă putem să folosim mecanismul de autentificare
-cu chei. Autentificarea cu chei presupune existență a două chei pereche:
+Pentru a trece de această problemă putem să folosim mecanismul de autentificare cu chei.
+Autentificarea cu chei presupune existență a două chei pereche:
 
 - **cheia privată**: este o cheie secretă care este folosită de un client SSH
   pentru a se autentifica
 - **cheia publică**: este o cheie care este copiată pe stația unde este rulat
-  serverul SSH. Cheia este folosită pentru identificarea clienților SSH care se
+  serverul SSH.
+  Cheia este folosită pentru identificarea clienților SSH care se
   conectează la server.
 
-Cele două chei sunt legate matematic, iar posesorul cheii private se poate
-autentifica pe orice sistem unde este disponibilă cheia publică. Câtă vreme
-posesorul cheii private este singurul care are acces la cheie, nimeni nu se va
-mai putea autentifica în locul său.
+Cele două chei sunt legate matematic, iar posesorul cheii private se poate autentifica pe orice sistem unde este disponibilă cheia publică.
+Câtă vreme posesorul cheii private este singurul care are acces la cheie, nimeni nu se va mai putea autentifica în locul său.
 
 Pentru generarea unei perechi de chei de tip ED25519, folosim comanda `ssh-keygen`:
 
@@ -366,12 +320,10 @@ The key's randomart image is:
 +----[SHA256]-----+
 ```
 
-În procesul de generare a cheilor ni se cere și un passphrase
-pentru a asigura securitatea cheii private în cazul în care este pierdută,
-furată sau altcineva are acces accidental la ea. Desigur, uitarea
-passphrase-ului face cheia nefolosibilă. Așa că passphrase-ul trebuie reținut
-(și protejat) ca orice altă parolă. Este indicat să nu protejați cheia printr-un
-passphrase deoarece prezintă aceleași probleme ca folosirea unei parole.
+În procesul de generare a cheilor ni se cere și un passphrase pentru a asigura securitatea cheii private în cazul în care este pierdută, furată sau altcineva are acces accidental la ea.
+Desigur, uitarea passphrase-ului face cheia nefolosibilă.
+Așa că passphrase-ul trebuie reținut (și protejat) ca orice altă parolă.
+Este indicat să nu protejați cheia printr-un passphrase deoarece prezintă aceleași probleme ca folosirea unei parole.
 
 Pentru copierea cheii publice pe o stație folosim comanda `ssh-copy-id`:
 
@@ -393,10 +345,8 @@ and check to make sure that only the key(s) you wanted were added.
 
 Este necesar să cunoaștem parola utilizatorului pentru copierea cheii publice.
 
-Atunci când copiem cheia publică, aceasta va fi copiată pentru un singur
-utilizator. Dacă vrem să ne autentificăm pe același sistem ca utilizatori
-diferiți fără parola, este necesar să copiem cheia publică pentru fiecare
-utilizator.
+Atunci când copiem cheia publică, aceasta va fi copiată pentru un singur utilizator.
+Dacă vrem să ne autentificăm pe același sistem ca utilizatori diferiți fără parola, este necesar să copiem cheia publică pentru fiecare utilizator.
 
 ##### Exercițiu - Utilizarea cheilor SSH
 
@@ -406,9 +356,8 @@ utilizator.
 
 ### Controlul la distanță în mediul grafic
 
-Există anumite tipuri de aplicații care funcționează în mod implicit în mediul
-grafic și aceste aplicații nu pot fi rulate în interfața în linie de comandă. De
-exemplu, installer-ul unui joc nu poate să fie rulat din linie de comandă.
+Există anumite tipuri de aplicații care funcționează în mod implicit în mediul grafic și aceste aplicații nu pot fi rulate în interfața în linie de comandă.
+De exemplu, installer-ul unui joc nu poate să fie rulat din linie de comandă.
 
 Controlul acestor aplicații se poate reduce la două probleme:
 
@@ -417,46 +366,35 @@ Controlul acestor aplicații se poate reduce la două probleme:
 
 #### Controlul desktopului la distanță
 
-Pentru control complet al unei sesiuni desktop grafice există o mai multe
-soluții, cum ar fi VNC, sau FreeRDP, dar noi ne vom concentra pe soluția numită
-TeamViewer, deoarece oferă suport pentru toate sistemele convenționale.
+Pentru control complet al unei sesiuni desktop grafice există o mai multe soluții, cum ar fi VNC, sau FreeRDP, dar noi ne vom concentra pe soluția numită TeamViewer, deoarece oferă suport pentru toate sistemele convenționale.
 
-TeamViewer poate fi descărcat de la [această](https://www.teamviewer.com/en/download/linux/) adresă și permite
-autentificarea la o mașină folosind un ID și o parolă generate de aplicația
-server.
+TeamViewer poate fi descărcat de la [această](https://www.teamviewer.com/en/download/linux/) adresă și permite autentificarea la o mașină folosind un ID și o parolă generate de aplicația server.
 
 ![Aplicația TeamViewer](_assets/img/teamviewer_start.png)
 
 ##### Recapitulare - Instalarea aplicației TeamViewer
 
-Descărcați și instalați aplicația TeamViewer pe mașina virtuală `USO` și pe
-stația voastră fizică.
+Descărcați și instalați aplicația TeamViewer pe mașina virtuală `USO` și pe stația voastră fizică.
 
 ##### Folosirea TeamViewer
 
-Pentru a ne conecta la o mașină la distanță avem nevoie de ID-ul mașinii și
-parola conexiunii. Aceste informații se găsesc în primul ecran al aplicației
-TeamViewer, cum se vede mai jos.
+Pentru a ne conecta la o mașină la distanță avem nevoie de ID-ul mașinii și parola conexiunii.
+Aceste informații se găsesc în primul ecran al aplicației TeamViewer, cum se vede mai jos.
 
-Vom scrie ID-ul stației la care vrem să ne conectăm în câmpul `Partner ID` de
-pe calculatorul de pe care vrem să ne conectăm (stația client).
+Vom scrie ID-ul stației la care vrem să ne conectăm în câmpul `Partner ID` de pe calculatorul de pe care vrem să ne conectăm (stația client).
 
 ![ID în TeamViewer](_assets/img/teamviewer_id.png)
 
-După ce apăsăm tasta `Enter` apare promptul pentru parolă, unde completăm
-parola stației la care vrem să ne conectăm.
+După ce apăsăm tasta `Enter` apare promptul pentru parolă, unde completăm parola stației la care vrem să ne conectăm.
 
 ![Parola în TeamViewer](_assets/img/teamviewer_pass.png)
 
-După ce am introdus parola a apărut pe ecran desktop-ul mașinii la care am vrut
-să mă conectez. În cazul de față este vorba de un sistem MacOS pe care am rulat
-TeamViewer.
+După ce am introdus parola a apărut pe ecran desktop-ul mașinii la care am vrut să mă conectez.
+În cazul de față este vorba de un sistem MacOS pe care am rulat TeamViewer.
 
 ![Controlul calculatorului de la distanță](_assets/img/teamviewer_connection.png)
 
-Deasupra cadrului în care apare desktop-ul de la distanță apar butoane ce ne
-permit să închidem conexiunea, sau să trimitem acțiuni și fișiere către
-calculatorul server.
+Deasupra cadrului în care apare desktop-ul de la distanță apar butoane ce ne permit să închidem conexiunea, sau să trimitem acțiuni și fișiere către calculatorul server.
 
 ##### Exercițiu - Conectarea la distanță folosind TeamViewer
 
@@ -464,80 +402,55 @@ Conectați-vă la mașina virtuală USO de pe stația voastră fizică.
 
 #### Controlul unei ferestre la distanță
 
-Pentru controlul unei ferestre de pe stația server putem să folosim protocolul
-SSH în modul *X Forwarding* (se referă la *X Window System*, care este un
-protocol de afișare al ferestrelor întâlnit în Linux). În acest fel se afișează
-pe stația client datele aplicației grafice care ar fi afișate pe stația server.
+Pentru controlul unei ferestre de pe stația server putem să folosim protocolul SSH în modul *X Forwarding* (se referă la *X Window System*, care este un protocol de afișare al ferestrelor întâlnit în Linux).
+În acest fel se afișează pe stația client datele aplicației grafice care ar fi afișate pe stația server.
 
-Acest mod de transfer nu este rapid, deoarece transferul se face printr-un
-protocol care nu este menit pentru aplicații care au nevoie să fie responsive,
-cum sunt ferestrele interactive, dar pot fi folosite pentru aplicații cum ar fi
-kituri de instalare ale programelor.
+Acest mod de transfer nu este rapid, deoarece transferul se face printr-un protocol care nu este menit pentru aplicații care au nevoie să fie responsive, cum sunt ferestrele interactive, dar pot fi folosite pentru aplicații cum ar fi kituri de instalare ale programelor.
 
-Pentru a porni o aplicație grafică pe un calculator la distanță trebuie să ne
-conectăm la această stație folosind opțiunea `-X` a comenzii `ssh`.
+Pentru a porni o aplicație grafică pe un calculator la distanță trebuie să ne conectăm la această stație folosind opțiunea `-X` a comenzii `ssh`.
 
 ![Controlul ferestrelor prin SSH](_assets/img/xforwarding.png)
 
-Pentru a rula browserul `firefox` pe stația de la adresa `10.10.10.3`, ne-am
-conectat la aceasta folosind comanda `ssh` cu opțiunea `-X` și am pornit
-aplicația ca și când am porni-o local.
+Pentru a rula browserul `firefox` pe stația de la adresa `10.10.10.3`, ne-am conectat la aceasta folosind comanda `ssh` cu opțiunea `-X` și am pornit aplicația ca și când am porni-o local.
 
 :::note
-Nu putem să preluăm controlul unei aplicații dacă aceasta a fost pornită
-deja pe stația de la distanță, deoarece putem doar sa primim semnalul
-video pentru aplicații nou pornite.
+Nu putem să preluăm controlul unei aplicații dacă aceasta a fost pornită deja pe stația de la distanță, deoarece putem doar sa primim semnalul video pentru aplicații nou pornite.
 
 :::
 
 ##### Exercițiu - Controlul une ferestre la distanță
 
-Deschideți aplicația grafică `qbittorrent` ca utilizatorul `student` pe
-stația `10.10.10.3`.
+Deschideți aplicația grafică `qbittorrent` ca utilizatorul `student` pe stația `10.10.10.3`.
 
 ### Securizarea conexiunii la Internet folosind un VPN
 
 :::note
-Pentru rularea acestui demo rulați în directorul
-`~/uso.git/labs/03-user/lab-containers/` comenzile `./lab_prepare.sh install openvpn`,
-`./lab_prepare.sh install openvpn-client1` și `./lab_prepare.sh install openvpn-client2`.
-Pentru a ne conecta la infrastructura necesară acestei secțiuni, vom folosi
-comanda `./lab_prepare.sh connect openvpn-client1` pentru stația
-`openvpn-client1` și `./lab_prepare.sh connect openvpn-client2` pentru a vă
-conecta la stația `openvpn-client2`.
+Pentru rularea acestui demo rulați în directorul `~/uso.git/labs/03-user/lab-containers/` comenzile `./lab_prepare.sh install openvpn`, `./lab_prepare.sh install openvpn-client1` și `./lab_prepare.sh install openvpn-client2`.
+Pentru a ne conecta la infrastructura necesară acestei secțiuni, vom folosi comanda `./lab_prepare.sh connect openvpn-client1` pentru stația `openvpn-client1` și `./lab_prepare.sh connect openvpn-client2` pentru a vă conecta la stația `openvpn-client2`.
 
 :::
 
-O aplicație de tip VPN (*Virtual Private Network*) este o aplicație care permite
-crearea rețelelor de calculatoare în Internet fără ca acestea să fie neapărat în
-aceeași rețea fizică.
+O aplicație de tip VPN (*Virtual Private Network*) este o aplicație care permite crearea rețelelor de calculatoare în Internet fără ca acestea să fie neapărat în aceeași rețea fizică.
 
-Funcționalitatea unui VPN este încapsularea datelor trimise de către un
-calculator, criptarea și trimiterea lor către un server care le va trimite
-mai departe către destinație.
+Funcționalitatea unui VPN este încapsularea datelor trimise de către un calculator, criptarea și trimiterea lor către un server care le va trimite mai departe către destinație.
 
-Primul avantaj al folosirii unui VPN este "ascunderea" traficului între client și
-serverul VPN-ului. Astfel, acesta nu mai pot fi văzute de alte entități până când
-ajung la serverul VPN. Mai mult, datele care se vor îndrepta spre o destinație pot
-să depășească anumite filtre bazate pe locație, deoarece locația de unde provin va
-fi înlocuită de serverul VPN.
+Primul avantaj al folosirii unui VPN este "ascunderea" traficului între client și serverul VPN-ului.
+Astfel, acesta nu mai pot fi văzute de alte entități până când ajung la serverul VPN.
+Mai mult, datele care se vor îndrepta spre o destinație pot să depășească anumite filtre bazate pe locație, deoarece locația de unde provin va fi înlocuită de serverul VPN.
 
-Al doilea avantaj al VPN-urilor este interconectarea facilă între calculatoare
-care se află în rețele locale diferite. De exemplu, pentru a juca un joc în
-LAN (Minecraft pe rețea), putem folosi un VPN, cum ar fi Hamachi,
-la care se conectează doi utilizatori. Serverul de VPN va primi datele de la
-clienți și le va trimite mai departe dintr-o rețea locală în alta.
+Al doilea avantaj al VPN-urilor este interconectarea facilă între calculatoare care se află în rețele locale diferite.
+De exemplu, pentru a juca un joc în LAN (Minecraft pe rețea), putem folosi un VPN, cum ar fi Hamachi, la care se conectează doi utilizatori.
+Serverul de VPN va primi datele de la clienți și le va trimite mai departe dintr-o rețea locală în alta.
 
 \<insert diagramă\>TODO
 
 <details>
-Mai multe detalii despre Hamachi puteți găsi la [această adresă](https://www.vpn.net/). 
+Mai multe detalii despre Hamachi puteți găsi la [această adresă](https://www.vpn.net/).
 </details>
 
 #### Recapitulare - Identificarea adreselor IP ale interfețelor
 
-Identificați adresele IP configurate pe interfețele stațiilor
-`openvpn-client1` și `openvpn-client2`.
+Identificați adresele IP configurate pe interfețele stațiilor `openvpn-client1` și `openvpn-client2`.
 
 #### Recapitulare - Verificarea conexiunii între două stații
 
@@ -545,13 +458,12 @@ Verificați conectivitatea între cele două stații folosind adresele IP
 identificate mai sus.
 
 :::note
-Nu există conectivitate între cele două stații, deoarece acestea se află în
-rețele locale diferite.
+Nu există conectivitate între cele două stații, deoarece acestea se află în rețele locale diferite.
 
 :::
 
-Pentru a porni VPN-ul, vom folosi comanda `openvpn`. Rulați următoarea comandă
-pe ambele stații pentru a porni clientul de VPN:
+Pentru a porni VPN-ul, vom folosi comanda `openvpn`.
+Rulați următoarea comandă pe ambele stații pentru a porni clientul de VPN:
 
 ```
 root@openvpn-client1:~# openvpn --config ./openvpn-client1.ovpn --daemon
@@ -585,25 +497,21 @@ root@openvpn-client2:~# ip address show
        valid_lft forever preferred_lft forever
 ```
 
-Observăm că a apărut o nouă interfață de rețea în sistem care nu are o componentă
-fizică. Adresa IP setată pe această interfață este adresa care identifică
-stațiile în rețeaua VPN-ului. Observați că ambele adrese de pe interfețele
-`tun0` sunt foarte similare. Asta înseamnă că cele două stații sunt acum în
-aceeași rețea virtuală.
+Observăm că a apărut o nouă interfață de rețea în sistem care nu are o componentă fizică.
+Adresa IP setată pe această interfață este adresa care identifică stațiile în rețeaua VPN-ului.
+Observați că ambele adrese de pe interfețele `tun0` sunt foarte similare.
+Asta înseamnă că cele două stații sunt acum în aceeași rețea virtuală.
 
 #### Recapitulare - Verificarea conexiunii între două stații
 
-Testați conectivitatea de pe stația `openvpn-client1` cu stația
-`openvpn-client2`. Folosiți adresele IP configurate pe interfețele `tun0` de
-pe fiecare stație.
+Testați conectivitatea de pe stația `openvpn-client1` cu stația `openvpn-client2`.
+Folosiți adresele IP configurate pe interfețele `tun0` de pe fiecare stație.
 
 #### Modificarea drumului prin care trec datele
 
-Pentru a valida că datele chiar trec prin VPN, rulăm comanda
-`traceroute 8.8.8.8` și observăm că mesajele spre Internet nu trec prin
-interfața `eth0`. Mesajele trec prin interfața `tun0`, ajung la serverul VPN
-identificat prin adresa `192.168.255.1` în pasul 1, iar abia apoi sunt lansate
-mai departe spre Internet.
+Pentru a valida că datele chiar trec prin VPN, rulăm comanda `traceroute 8.8.8.8` și observăm că mesajele spre Internet nu trec prin interfața `eth0`.
+Mesajele trec prin interfața `tun0`, ajung la serverul VPN
+identificat prin adresa `192.168.255.1` în pasul 1, iar abia apoi sunt lansate mai departe spre Internet.
 
 ```
 root@openvpn-client1:~# traceroute 8.8.8.8
@@ -625,12 +533,8 @@ traceroute to 8.8.8.8 (8.8.8.8), 30 hops max, 60 byte packets
 15  dns.google (8.8.8.8)  29.710 ms  34.122 ms  30.538 ms
 ```
 
-Aceasta a fost o demonstrație a modului de lucru folosind `openvpn` în linie
-de comandă pentru configurarea unui VPN folosind fișiere de configurare. Aceasta
-nu este singura metodă de conectare la VPN, există implementări diferite, cum ar
-fi WireGuard sau Cisco AnyConnect care oferă același
-serviciu dar implementat în mod diferit, oferind interfață grafică sau un mod
-facil de configurare.
+Aceasta a fost o demonstrație a modului de lucru folosind `openvpn` în linie de comandă pentru configurarea unui VPN folosind fișiere de configurare.
+Aceasta nu este singura metodă de conectare la VPN, există implementări diferite, cum ar fi WireGuard sau Cisco AnyConnect care oferă același serviciu dar implementat în mod diferit, oferind interfață grafică sau un mod facil de configurare.
 
 <details>
 Puteți găsi mai multe detalii despre WireGuard pe [site-ul oficial](https://www.wireguard.com/).

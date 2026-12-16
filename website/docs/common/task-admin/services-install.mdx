@@ -141,7 +141,8 @@ student@lab-docker:~$
 #### Exerciții: Gestionarea containerelor
 
 - Porniți un nou container în fundal folosind imaginea de bază `centos:7`;
-- Conectați-vă la containerul tocmai pornit și instalați aplicația `bind-utils` folosind comanda `yum install bind-utils`. Pentru a verifica faptu că ați instalat aplicația corect, verificați-vă rulând comanda `nslookup google.com`;
+- Conectați-vă la containerul tocmai pornit și instalați aplicația `bind-utils` folosind comanda `yum install bind-utils`.
+  Pentru a verifica faptu că ați instalat aplicația corect, verificați-vă rulând comanda `nslookup google.com`;
 - Deconectați-vă de la container și opriți-l.
 
 ## Instalarea serviciilor folosind Docker
@@ -153,7 +154,8 @@ Noi trebuie doar să ne asigurăm ca rulăm containerul folosind opțiunile potr
 ### Identificarea containerelor pe DockerHub
 
 Precum aplicațiile obișnuite, și containerele Docker pot fi descărcate dintr-un repository central.
-Repository-ul central pentru containere pe care îl vom folosi este [DockerHub](hub.docker.com/). Acesta nu este singurul repository de containere pe care putem să îl folosim, dar este cel mai vast.
+Repository-ul central pentru containere pe care îl vom folosi este [DockerHub](hub.docker.com/).
+Acesta nu este singurul repository de containere pe care putem să îl folosim, dar este cel mai vast.
 Vom folosi site-ul DockerHub pentru a căuta containere împreună cu instrucțiuni de folosire ale acestora.
 
 ### Studiu de caz: Instalarea unui server de Minecraft folosind containere
@@ -208,7 +210,8 @@ CONTAINER ID   IMAGE                   COMMAND    CREATED         STATUS        
 53a920004fa8   itzg/minecraft-server   "/start"   5 seconds ago   Up 4 seconds (health: starting)   0.0.0.0:25565->25565/tcp, :::25565->25565/tcp, 25575/tcp   mc
 ```
 
-Am folosit opțiunea `--name` a utilitarului `docker run` pentru a specifica un nume ușor de reținut pentru containerul pornit, în cazul acesta numele este `mc`. Am adăugat opțiunea `-p` pentru a deschide portul `25565` pe mașină pe care rulează containerul, port pe care se realizează comunicarea cu serverul de Minecraft.
+Am folosit opțiunea `--name` a utilitarului `docker run` pentru a specifica un nume ușor de reținut pentru containerul pornit, în cazul acesta numele este `mc`.
+Am adăugat opțiunea `-p` pentru a deschide portul `25565` pe mașină pe care rulează containerul, port pe care se realizează comunicarea cu serverul de Minecraft.
 
 Observăm că a fost descărcat containerul și a început să ruleze.
 Pentru a verifica faptul că am descărcat imaginea containerului, rulăm comanda `docker image ls`, care listează toate containerele de pe sistem.
@@ -339,8 +342,7 @@ Expunerea porturilor este realizată sub eticheta `ports`, fiecare port fiind de
 Serviciile containerzate sunt configurate folosind eticheta `environment`.
 Parola sistemului Grafana a fost configurată folosind variabilele de mediu `GF_USERS_ADMIN_USER` și `GF_SECURITY_ADMIN_PASSWORD`.
 
-Ne vom autentifica în mașina virtuală la serviciul de monitorizare în browser la
-adresa `localhost:3000`.
+Ne vom autentifica în mașina virtuală la serviciul de monitorizare în browser la adresa `localhost:3000`.
 Am setat utilizator administrator `admin` și parola `usorules`.
 Vom fi rugați sa modificăm aceste informații.
 
@@ -385,8 +387,7 @@ grafana
 
 Un exemplu pentru folosirea containerelor Docker într-un mod facil este pentru găzduirea unui server de media privat.
 Serviciul oferit este ca și cum am folosi serviciul Netflix sau Disney+ găzduit pe propriul calculator.
-Serviciile de media hosting sunt folosite pentru gestionarea propriei biblioteci
-media, organizarea, sortarea și descărcarea metadatelor într-un portal centralizat.
+Serviciile de media hosting sunt folosite pentru gestionarea propriei biblioteci media, organizarea, sortarea și descărcarea metadatelor într-un portal centralizat.
 Un alt avantaj al acestor servicii este faptul că ele pot fi vizualizate pe orice dispozitiv are acces la calculatorul care rulează containerul printr-un browser, fie că este televizor, tabletă sau telefon mobil.
 
 Serviciul Plex este unul dintre cele mai cunoscute servicii de media hosting.
@@ -397,8 +398,7 @@ Este suficient doar să descărcăm containerul și să îl pornim folosind coma
 
 Pentru acest exercițiu, este suficient să căutăm o imagine de container pentru serviciul Plex pe platforma [DockerHub](https://hub.docker.com/).
 
-Observăm că avem două posibilități de containere oficiale, primul este
-împachetat și oferit de [linuxserver.io](https://hub.docker.com/r/linuxserver/plex), iar al doilea este oferit de [Plex Inc](https://hub.docker.com/r/linuxserver/plex/).
+Observăm că avem două posibilități de containere oficiale, primul este împachetat și oferit de [linuxserver.io](https://hub.docker.com/r/linuxserver/plex), iar al doilea este oferit de [Plex Inc](https://hub.docker.com/r/linuxserver/plex/).
 Vom folosi soluția oferită de linuxserver.io, deoarece aceștia oferă, în general, containere împachetate optim pentru folosirea în containere.
 
 #### Exercițiu

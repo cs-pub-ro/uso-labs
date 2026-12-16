@@ -17,9 +17,11 @@ Acesta este subiectul acestei secțiuni.
 Folosim **linia de comandă** pentru interacțiunea cu fișierele în mai multe cazuri:
 
 - Atunci când sistemul pe care ne aflăm are **doar** linie de comandă;
-- Atunci când putem să facem anumite operații **mai repede** decât în interfața grafică; putem folosi automatizarea unor sarcini (taskuri): scriem un script (un fișier de automatizare) o dată și îl executăm de fiecare dată când este nevoie. Există un capitol întreg *Îmbunătățirea lucrului în linia de comandă* unde vom afla mai multe detalii.
+- Atunci când putem să facem anumite operații **mai repede** decât în interfața grafică; putem folosi automatizarea unor sarcini (taskuri): scriem un script (un fișier de automatizare) o dată și îl executăm de fiecare dată când este nevoie.
+  Există un capitol întreg *Îmbunătățirea lucrului în linia de comandă* unde vom afla mai multe detalii.
 
-Un motiv în plus pentru a folosi linia de comandă este că folosește mult mai puține resurse decât interfața grafică. Astfel, putem să facem mai multe cu mai puține resurse.
+Un motiv în plus pentru a folosi linia de comandă este că folosește mult mai puține resurse decât interfața grafică.
+Astfel, putem să facem mai multe cu mai puține resurse.
 
 Componenta ce se ocupă de interpretarea comenzilor se numește **shell**.
 *Shellul* citește comenzile date de utilizator, le interpretează și comunică sistemului de operare ce are de făcut.
@@ -114,12 +116,17 @@ drwxr-xr-x 14 student student 4096 aug 20  2018 uso-lab
 
 Interpretăm rezultatele de mai sus:
 
-1. Primul caracter `-` ne arată că `examples.desktop` este un fișier obișnuit. Primul caracter `d` ne arată că `Desktop` este director.
-2. Șirurile `rw-r--r--` (pentru `examples.desktop`) și `rwxr-xr-x` (pentru `Desktop`) se referă la permisiuni de acces. Vorbim despre permisiuni de acces în capitolul *Îmbunătățirea lucrului în linia de comandă*.
+1. Primul caracter `-` ne arată că `examples.desktop` este un fișier obișnuit.
+   Primul caracter `d` ne arată că `Desktop` este director.
+2. Șirurile `rw-r--r--` (pentru `examples.desktop`) și `rwxr-xr-x` (pentru `Desktop`) se referă la permisiuni de acces.
+   Vorbim despre permisiuni de acces în capitolul *Îmbunătățirea lucrului în linia de comandă*.
 3. Următorul număr îl ignorăm pentru moment.
 4. Următoarele două cuvinte, `student`, se referă tot la permisiuni și ownership; le vom discuta într-un capitol ulterior.
-5. Numărul `8980` arată dimensiunea fișierului `examples.desktop`. Observăm că directorul `Desktop` are dimensiunea de 4096 octeți (*bytes*);
-6. Urmează 3 coloane ce arată momentul ultimei modificări. O accesare poate însemna creare sau modificare. Citirea nu schimbă această dată.
+5. Numărul `8980` arată dimensiunea fișierului `examples.desktop`.
+   Observăm că directorul `Desktop` are dimensiunea de 4096 octeți (*bytes*);
+6. Urmează 3 coloane ce arată momentul ultimei modificări.
+   O accesare poate însemna creare sau modificare.
+   Citirea nu schimbă această dată.
 7. La final este afișat numele fișierului sau al directorului.
 
 #### Exerciții - afișarea conținutului directoarelor
@@ -128,7 +135,8 @@ Interpretăm rezultatele de mai sus:
 
 ### Crearea fișierelor
 
-Există situații când vrem să creăm fișiere. De exemplu vrem să scriem cod sau să luăm notițe la un curs.
+Există situații când vrem să creăm fișiere.
+De exemplu vrem să scriem cod sau să luăm notițe la un curs.
 
 Fișierele se creează folosind utilitarul `touch`.
 
@@ -155,7 +163,8 @@ total 0
 -rw-rw-r-- 1 student student 0 oct 12 01:05 romania
 ```
 
-Observăm că în comanda de mai sus am încercat să creăm un fișier numit `cities romania`, însă au fost create două fișiere. Pentru a crea un fișier cu *spații (space)* inclus în nume este nevoie să folosim ghilimelele la începutul și sfârșitul numelui astfel: `touch "cities in romania"`.
+Observăm că în comanda de mai sus am încercat să creăm un fișier numit `cities romania`, însă au fost create două fișiere.
+Pentru a crea un fișier cu *spații (space)* inclus în nume este nevoie să folosim ghilimelele la începutul și sfârșitul numelui astfel: `touch "cities in romania"`.
 
 ```bash
 student@uso:~/uso_lab02$ touch "cities in romania"
@@ -166,7 +175,9 @@ total 0
 -rw-rw-r-- 1 student student 0 oct 12 01:05  romania
 ```
 
-Acum avem în directorul `~/uso_lab02` 3 fișiere în plus: `cities`, `cities in romania`, `romania`. Zero-ul (`0`) din linia `-rw-rw-r-- 1 student student 0 oct 12 01:05 cities` ne arată că fișierul `cities` are 0 bytes, adică este gol. Toate cele 3 fișiere sunt goale.
+Acum avem în directorul `~/uso_lab02` 3 fișiere în plus: `cities`, `cities in romania`, `romania`.
+Zero-ul (`0`) din linia `-rw-rw-r-- 1 student student 0 oct 12 01:05 cities` ne arată că fișierul `cities` are 0 bytes, adică este gol.
+Toate cele 3 fișiere sunt goale.
 
 Ce se va întâmpla dacă executăm `touch` pe un fișier existent?
 
@@ -196,7 +207,8 @@ Este util să creăm directoarele atunci când vrem să păstrăm fișierele din
 De exemplu, putem crea câte un director pentru fiecare an de licență.
 Pentru fiecare an/director, creăm câte un director pentru fiecare materie și pentru fiecare materie putem să facem directoare pentru teme, laboratoare, cursuri etc.
 
-Creăm directoarele folosind utilitarul `mkdir`. Etimologia comenzii provine din limba engleză - *make directory*.
+Creăm directoarele folosind utilitarul `mkdir`.
+Etimologia comenzii provine din limba engleză - *make directory*.
 
 Creăm directoarele `GameOfThrones` și `Avengers` în directorul `~/uso_lab02` ca în exemplul de mai jos:
 
@@ -229,7 +241,8 @@ student@uso:~/uso_lab02$ pwd
 - Creați fișierele `Arya`, `Daenerys Targaryen` (**cu spațiu**), `Jon Snow`, `Tyrion Lannister` în directorul `GameOfThrones`; afișați fișierele din director.
 
 :::info
-Este important de reținut: orice comandă executați, aceasta trebuie succedată de o verificare. De exemplu, la crearea unui fișier (`touch`) sau director (`mkdir`), executăm comanda de verificare `ls`.
+Este important de reținut: orice comandă executați, aceasta trebuie succedată de o verificare.
+De exemplu, la crearea unui fișier (`touch`) sau director (`mkdir`), executăm comanda de verificare `ls`.
 :::
 
 ### Afișarea conținutului unui fișier
@@ -272,7 +285,8 @@ Am folosit utilitarul `rm` pentru a șterge fișierul `Hulk` din directorul `Ave
 
 ### Ștergerea directoarelor
 
-Directoarele se șterg folosind comanda `rmdir`. Etimologia comenzii provine din engleză - *remove directory*.
+Directoarele se șterg folosind comanda `rmdir`.
+Etimologia comenzii provine din engleză - *remove directory*.
 
 Creăm directorul `LordOfTheRings` folosind comanda `mkdir` după care îl ștergem folosind comanda `rmdir`:
 
@@ -446,7 +460,8 @@ De exemplu, atunci când executăm într-un director comanda `ls`, acesta nu apa
 Există câteva motive pentru care vrem să ascundem un fișier sau director:
 
 - Există fișiere pe care nu vrem să le vedem în mod normal (fișiere de configurare; ex: `.profile`);
-- Există comenzi care șterg toate fișierele dintr-un director fără a șterge directorul (`rm Avengers/*`). Acestea nu au efect asupra fișierelor ascunse;
+- Există comenzi care șterg toate fișierele dintr-un director fără a șterge directorul (`rm Avengers/*`).
+  Acestea nu au efect asupra fișierelor ascunse;
 - Vrem să facem anumite fișiere puțin mai greu de găsit.
 
 Vedem fișiere și directoare ascunse folosind comanda `ls -a`:
@@ -593,9 +608,12 @@ Vom prezenta mai multe detalii în capitolul *Îmbunătățirea lucrului în lin
      └── YouTubeTV
      ```
 
-   - Copiați întreaga ierarhie în calea `/tmp`. Folosiți comanda `cp`. (Hint: recursivitate).
+   - Copiați întreaga ierarhie în calea `/tmp`.
+     Folosiți comanda `cp`.
+     (Hint: recursivitate).
    - Confirmați copierea prin afișarea directorului părinte.
-   - Ștergeți fișierul `Favorite.txt` din directorul `Hulu`. Confirmați ștergerea prin afișarea directorului părinte.
+   - Ștergeți fișierul `Favorite.txt` din directorul `Hulu`.
+     Confirmați ștergerea prin afișarea directorului părinte.
    - Ștergeți directorul `prime_video`.
    - Confirmați ștergerea prin afișarea directorului părinte.
    - Ștergeți directorul `HBO_GO`.

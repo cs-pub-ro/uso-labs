@@ -32,7 +32,8 @@ alias open='xdg-open'
 alias go='xdg-open'
 ```
 
-**Exercițiu**: Acum folosiți comanda `open` sau comanda `go` pentru cele trei acțiuni de mai sus. Am simplificat comanda `xdg-open` (mai greu de scris și mai greu de reținut).
+**Exercițiu**: Acum folosiți comanda `open` sau comanda `go` pentru cele trei acțiuni de mai sus.
+Am simplificat comanda `xdg-open` (mai greu de scris și mai greu de reținut).
 
 ## 02. One liners
 
@@ -87,12 +88,14 @@ uso@student:~$ basename uso_1.c .c
 uso_1
 ```
 
-**Exercițiu**: Realizați un one liner care redenumește toate fișierele cu extensia `.c` și adaugă sufixul `_uso` în nume. Adică fișierul `ptr.c` devine `ptr_uso.c`.
+**Exercițiu**: Realizați un one liner care redenumește toate fișierele cu extensia `.c` și adaugă sufixul `_uso` în nume.
+Adică fișierul `ptr.c` devine `ptr_uso.c`.
 
 ### convert
 
 În cadrul subdirectorului `convert/` avem mai multe fișiere `.svg`.
-Dorim să le convertim în fișiere PNG. Pentru aceasta folosim comanda `inkscape`.
+Dorim să le convertim în fișiere PNG.
+Pentru aceasta folosim comanda `inkscape`.
 
 :::warning
 
@@ -253,7 +256,8 @@ find etc/ -type f -name 'a*'
 find etc/ -type f -name 'a*.*'
 ```
 
-**Exercițiu**: Afișați intrările de tip link simbolic din ierarhia `etc/`. Apoi afișați intrările de tip link simbolic care încep cu litera `a`.
+**Exercițiu**: Afișați intrările de tip link simbolic din ierarhia `etc/`.
+Apoi afișați intrările de tip link simbolic care încep cu litera `a`.
 
 Dacă dorim să rulăm anumite informații despre un fișier dat, precum dimensiunea sa, putem folosi comenzi precum cele de mai jos:
 
@@ -283,7 +287,9 @@ find etc/ -type f -mtime -25
 find etc/ -type f -newer etc/apt/trusted.gpg
 ```
 
-**Exercițiu**: Afișați toate fișierele cu dimensiune `0`. Apoi toate fișierele cu dimensiune mai mare de `20` kiloocteți. Folosiți opțiunea `-size` a comenzii `find` (puteți vedea detalii în pagina de manual).
+**Exercițiu**: Afișați toate fișierele cu dimensiune `0`.
+Apoi toate fișierele cu dimensiune mai mare de `20` kiloocteți.
+Folosiți opțiunea `-size` a comenzii `find` (puteți vedea detalii în pagina de manual).
 
 ## 06. Scripturi simple
 
@@ -305,7 +311,8 @@ sudo modprobe usb_storage
 sudo modprobe uas
 ```
 
-Creați, respectiv, scripturile `disable-usb` și `enable-usb` care să dezactiveze și reactiveze montarea stick-urilor USB. Rulați-le pentru verificare.
+Creați, respectiv, scripturile `disable-usb` și `enable-usb` care să dezactiveze și reactiveze montarea stick-urilor USB.
+Rulați-le pentru verificare.
 
 **Exercițiu**: Creați un script numit `system-info` care afișează informații despre sistem pe modelul de mai jos:
 
@@ -329,7 +336,8 @@ Avem 4 fișiere `.xls` reprezentând orarele de anul 1. Convertim aceste fișier
 ./solution
 ```
 
-Vom obține câte un fișier PDF. Putem folosi aliasul `go` pentru a deschide un fișier:
+Vom obține câte un fișier PDF.
+Putem folosi aliasul `go` pentru a deschide un fișier:
 
 ```
 go Orar1CA.pdf
@@ -378,7 +386,8 @@ Ca să obținem un fișier de tip wiki pentru laboratorul 1, folosim comanda:
 cat 01-fs/{concepts,demo,recap,basics,need-to-know,nice-to-know,get-a-life,summary}.wiki > 01-fs.wiki
 ```
 
-**Exercițiu**: Creați un script `do-all` care generează fișiere de tip wiki pentru toate cele 4 laboratoare din director. Folosiți `for` pentru a parcurge toate 4 directoarele.
+**Exercițiu**: Creați un script `do-all` care generează fișiere de tip wiki pentru toate cele 4 laboratoare din director.
+Folosiți `for` pentru a parcurge toate 4 directoarele.
 
 ### Diacritice
 
@@ -396,7 +405,9 @@ xxd diacritice_ro.txt
 
 **Exercițiu**: Extindenți scriptul `solution` pentru a converti și celelalte trei diacritice: `ț`, `Ș` și `Ț`.
 
-**Exercițiu**: Creați un script `do-all` care convertește toate fișierele din directorul `in/` în diacriticele de tip *comma below*. Folosiți `for` pentru a parcurge toate fișierele. Pentru verificare folosiți comanda `cmp` și comparați fișierele obținute cu cele din directorul `expected/`.
+**Exercițiu**: Creați un script `do-all` care convertește toate fișierele din directorul `in/` în diacriticele de tip *comma below*.
+Folosiți `for` pentru a parcurge toate fișierele.
+Pentru verificare folosiți comanda `cmp` și comparați fișierele obținute cu cele din directorul `expected/`.
 
 ## 08. Exemple de scripturi
 
@@ -441,7 +452,8 @@ $ ./compute
 Average: 6.72
 ```
 
-**Exercițiu**: Creați un script numit `solution` care primește ca argument un nume de grupă și calculează media doar pentru aceștia. Un exemplu de rulare este
+**Exercițiu**: Creați un script numit `solution` care primește ca argument un nume de grupă și calculează media doar pentru aceștia.
+Un exemplu de rulare este
 
 ```
 $ ./solution 314CC
@@ -452,7 +464,8 @@ Average: 7.56
 
 Accesați subdirectorul `10-replace/` din directorul laboratorului.
 
-Fișierul `template_reader.c` conține template-ul unui fișier C. În acest fișier construcția *`TEMPLATE`* trebuie înlocuită cu un “mesaj secret”. Acest mesaj este generat dintr-un șir în care fiecare literă este înlocuită cu valoarea sa ASCII din care scădem valoarea `0x41` (în hexazecimal).
+Fișierul `template_reader.c` conține template-ul unui fișier C. În acest fișier construcția *`TEMPLATE`* trebuie înlocuită cu un “mesaj secret”.
+Acest mesaj este generat dintr-un șir în care fiecare literă este înlocuită cu valoarea sa ASCII din care scădem valoarea `0x41` (în hexazecimal).
 Pentru a face înlocuirea folosim scriptul `generate`:
 
 ```

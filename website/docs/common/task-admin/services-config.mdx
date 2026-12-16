@@ -315,18 +315,16 @@ RestartSec=10
 WantedBy=multi-user.target
 ```
 
-Acesta este un șablon pe care putem să îl folosim pentru multe tipuri de servicii. Opțiunile relevante pentru înțelegerea formatului sunt:
+Acesta este un șablon pe care putem să îl folosim pentru multe tipuri de servicii.
+Opțiunile relevante pentru înțelegerea formatului sunt:
 
 - `ExecStart`, comanda care se va executa pentru a porni serviciul;
 - `ExecStop`, comanda care se va executa pentru a opri serviciul.
 
-<div className="admonition">
-
-Atenție
-
+:::warning
 Pentru ca acest serviciu să funcționeze, este necesar să copiați cheia stației `uso` pe mașina `fep.grid.pub.ro`.
 
-</div>
+:::
 
 Putem să verificăm dacă a pornit proxy-ul verificând dacă ascultă vreun serviciu pe mașina locală pe portul `1337`:
 

@@ -10,45 +10,32 @@ git clone https://github.com/systems-cs-pub-ro/uso-lab
 :::
 
 :::note
-Infrastructura laboratorului este bazată pe containere Docker ale căror imagini
-vor fi generate pe propriul calculator. Dacă nu aveți deja instalat Docker Engine
-pe sistem, mergeți în directorul `~/uso-lab.git/labs/03-user/lab-container/` și
-rulați comanda `./lab_prepare.sh install fizic`
+Infrastructura laboratorului este bazată pe containere Docker ale căror imagini vor fi generate pe propriul calculator.
+Dacă nu aveți deja instalat Docker Engine pe sistem, mergeți în directorul `~/uso-lab.git/labs/03-user/lab-container/` și rulați comanda `./lab_prepare.sh install fizic`
 
-După ce ați terminat de lucrat, vă recomandăm să opriți containerele rulând comanda
-`./lab_prepare.sh delete` în directorul `~/uso-lab/labs/03-user/lab-container/`
+După ce ați terminat de lucrat, vă recomandăm să opriți containerele rulând comanda `./lab_prepare.sh delete` în directorul `~/uso-lab/labs/03-user/lab-container/`
 
 :::
 
-În cadrul acestei secțiuni vom învăța cum să reparăm problemele de
-conectivitate la rețea sau în alte cuvinte, problema "nu-mi merge
-Internetul". Pentru a face asta este necesar să parcurgem toate nivelurile de
-rețea prin care trec datele pentru a fi trimise în Internet.
+În cadrul acestei secțiuni vom învăța cum să reparăm problemele de conectivitate la rețea sau în alte cuvinte, problema "nu-mi merge Internetul".
+Pentru a face asta este necesar să parcurgem toate nivelurile de rețea prin care trec datele pentru a fi trimise în Internet.
 
-În continuare vom prezenta pașii pe care îi urmăm ca să verificăm funcționalitatea
-conexiunii la Internet și cum putem să facem niște configurații sumare.
+În continuare vom prezenta pașii pe care îi urmăm ca să verificăm funcționalitatea conexiunii la Internet și cum putem să facem niște configurații sumare.
 
 ### Interacțiunea cu nivelul fizic
 
-Primul nivel cu care interacționăm este nivelul fizic, care are rolul de a
-trimite date sub formă de semnale prin mediul de transmisie. De exemplu,
-semnalele electrice sunt transmise prin fir de cupru, pulsurile luminoase prin
-fibră optică și undele radio prin wireless.
+Primul nivel cu care interacționăm este nivelul fizic, care are rolul de a trimite date sub formă de semnale prin mediul de transmisie.
+De exemplu, semnalele electrice sunt transmise prin fir de cupru, pulsurile luminoase prin fibră optică și undele radio prin wireless.
 
 Așa arată un cablu de cupru de tip UTP (Unshielded Twisted Pair):
 
 ![Cablu UTP](_assets/img/utp.png)
 
-O altă componentă a nivelului fizic este placa de rețea a sistemului (in
-engleză, NIC - *Network Interface Card*), care va trimite datele prin mediul
-de transmisie.
+O altă componentă a nivelului fizic este placa de rețea a sistemului (in engleză, NIC - *Network Interface Card*), care va trimite datele prin mediul de transmisie.
 
-Majoritatea timpului problemele de conexiune la Internet vin de la faptul că nu
-este conectat cablul de Internet la placa de rețea sau de la faptul că avem
-conexiune slabă la rețeaua wireless.
+Majoritatea timpului problemele de conexiune la Internet vin de la faptul că nu este conectat cablul de Internet la placa de rețea sau de la faptul că avem conexiune slabă la rețeaua wireless.
 
-La nivel fizic, putem verifica conexiunea și funcționalitatea unei plăci de
-rețea uitându-ne la ledurile care reprezintă conexiunea la mediul fizic.
+La nivel fizic, putem verifica conexiunea și funcționalitatea unei plăci de rețea uitându-ne la ledurile care reprezintă conexiunea la mediul fizic.
 Observăm în GIF-ul de mai jos cum arată ledurile unei plăci de rețea funcționale.
 Dacă acestea nu sunt aprinse, atunci nu vom avea conectivitate la rețea.
 
@@ -59,24 +46,21 @@ Dacă acestea nu sunt aprinse, atunci nu vom avea conectivitate la rețea.
 #### Investigarea nivelului fizic al rețelei
 
 :::note
-Pentru rularea acestui demo, mergeți în directorul `~/uso-lab/labs/03-user/lab-container/`
-și rulați comanda `./lab_prepare.sh install fizic` dacă nu ați făcut-o deja. Pentru a ne
-conecta la infrastructura pentru această secțiune vom folosi comanda `./lab_prepare.sh connect fizic`
+Pentru rularea acestui demo, mergeți în directorul `~/uso-lab/labs/03-user/lab-container/` și rulați comanda `./lab_prepare.sh install fizic` dacă nu ați făcut-o deja.
+Pentru a ne conecta la infrastructura pentru această secțiune vom folosi comanda `./lab_prepare.sh connect fizic`
 
 :::
 
-O interfață de rețea este un mijloc de realizare a configurărilor de rețea
-asociată de obicei unei plăci de rețea și identificată printr-un nume.
+O interfață de rețea este un mijloc de realizare a configurărilor de rețea asociată de obicei unei plăci de rețea și identificată printr-un nume.
 
 :::note
-Există interfețe care nu corespund niciunei plăci de rețea fizice. De
-exemplu `loopback` este o interfață virtuală, de auto-adresare, care se
-adresează sistemului însuși. Este numită `lo` în Linux.
+Există interfețe care nu corespund niciunei plăci de rețea fizice.
+De exemplu `loopback` este o interfață virtuală, de auto-adresare, care se adresează sistemului însuși.
+Este numită `lo` în Linux.
 
 :::
 
-La nivelul sistemului de operare putem verifica dacă o placă de rețea este
-activă folosind comanda următoare:
+La nivelul sistemului de operare putem verifica dacă o placă de rețea este activă folosind comanda următoare:
 
 ```
 root@fizic:~# ip link show
@@ -90,25 +74,19 @@ root@fizic:~# ip link show
     link/ether 02:42:0c:0c:0c:01 brd ff:ff:ff:ff:ff:ff link-netnsid 0
 ```
 
-Starea fiecărei interfețe de rețea este reprezentată de numărul interfeței și
-numele ei, împreună cu parametrii săi de rulare. Majoritatea informațiilor
-afișate de comanda de mai sus nu sunt relevante pentru noi. O opțiune relevantă
-este valoarea `state`, urmată de starea interfeței de rețea, care poate să
-fie `UP`, `DOWN` sau `UNKNOWN`.
+Starea fiecărei interfețe de rețea este reprezentată de numărul interfeței și numele ei, împreună cu parametrii săi de rulare.
+Majoritatea informațiilor afișate de comanda de mai sus nu sunt relevante pentru noi.
+O opțiune relevantă este valoarea `state`, urmată de starea interfeței de rețea, care poate să fie `UP`, `DOWN` sau `UNKNOWN`.
 
 :::note
-Formatul pentru numele interfețelor diferă de la o distribuție la alta. În
-cadrul infrastructurii de laborator folosim containere de tip Docker în
-cadrul cărora numele interfețelor este de forma `ethX`, unde X este un
-număr. În funcție de distribuția pe care rulăm, numele interfețelor pot să
-fie într-un format diferit.
+Formatul pentru numele interfețelor diferă de la o distribuție la alta.
+În cadrul infrastructurii de laborator folosim containere de tip Docker în cadrul cărora numele interfețelor este de forma `ethX`, unde X este un număr.
+În funcție de distribuția pe care rulăm, numele interfețelor pot să fie într-un format diferit.
 
 :::
 
-Observăm că interfața de rețea cu numele `eth0` este pornită, deoarece linia
-asociată interfeței conține șirul de caractere `state UP`. În același timp
-observăm că interfața de rețea `eth1` nu este activă deoarece pe linia sa
-observăm șirul de caractere `state DOWN`.
+Observăm că interfața de rețea cu numele `eth0` este pornită, deoarece linia asociată interfeței conține șirul de caractere `state UP`.
+În același timp observăm că interfața de rețea `eth1` nu este activă deoarece pe linia sa observăm șirul de caractere `state DOWN`.
 
 Pentru a porni interfața `eth1` vom folosi următoarea comandă:
 
@@ -116,8 +94,8 @@ Pentru a porni interfața `eth1` vom folosi următoarea comandă:
 root@uso:~# ip link set dev eth1 up
 ```
 
-Mereu, după ce rulăm o comandă, trebuie să verificăm dacă s-a efectuat cu succes,
-folosind o metodă de verificare. În cazul de față vom folosi tot comanda `ip link show`:
+Mereu, după ce rulăm o comandă, trebuie să verificăm dacă s-a efectuat cu succes, folosind o metodă de verificare.
+În cazul de față vom folosi tot comanda `ip link show`:
 
 ```
 root@fizic:~# ip link show
@@ -143,43 +121,33 @@ Porniți interfața de rețea `eth2`.
  Observăm faptul că s-a schimbat și promptul din terminal, semnificând faptul
  că ne-am întors exact unde eram înainte de a ne conecta la infrastructura primei secțiuni.
 
-În această secțiune vom descoperi configurările pe care le putem realiza la nivelul Internet. 
+În această secțiune vom descoperi configurările pe care le putem realiza la nivelul Internet.
 
 :::note
-Pentru rularea acestui demo rulați în directorul
-`~/uso.git/labs/03-user/lab-containers/` comanda `./lab_prepare.sh install internet`.
-Pentru a ne conecta la infrastructura pentru această secțiune vom folosi
-comanda `./lab_prepare.sh connect internet`
+Pentru rularea acestui demo rulați în directorul `~/uso.git/labs/03-user/lab-containers/` comanda `./lab_prepare.sh install internet`.
+Pentru a ne conecta la infrastructura pentru această secțiune vom folosi comanda `./lab_prepare.sh connect internet`
 
 :::
 
-Internetul este o interconectare de dispozitive, numite stații și organizate în
-rețele, care se extinde pe toată Planeta. Datele trimise în Internet trebuie
-redirecționate de la un nod la altul, așa încât să ajungă rapid de la o
-stație la altă stație.
+Internetul este o interconectare de dispozitive, numite stații și organizate în rețele, care se extinde pe toată Planeta.
+Datele trimise în Internet trebuie redirecționate de la un nod la altul, așa încât să ajungă rapid de la o stație la altă stație.
 
 ![LAN (Local Area Network)](_assets/img/LAN.png)
 
-Deci, pentru ca o stație să comunice cu o altă stație din Internet, trebuie
-ca cele două stații să fie conectate la Internet.
+Deci, pentru ca o stație să comunice cu o altă stație din Internet, trebuie ca cele două stații să fie conectate la Internet.
 
 :::note
-Mai exact, stațiile trebuie să aibă un punct de ieșire din rețeaua locală, conectat la
-restul rețelelor din Internet, care se numește *default gateway* și de care vom aminti
-mai târziu.
+Mai exact, stațiile trebuie să aibă un punct de ieșire din rețeaua locală, conectat la restul rețelelor din Internet, care se numește *default gateway* și de care vom aminti mai târziu.
 
 :::
 
-Mai apoi, cele două stații trebuie să se poată adresa una alteia. Adică fiecare stație
-are nevoie de un identificator, o adresă. Cum fiecare casă din lume are o adresă cu
-care poate fi identificată unic, așa și fiecare stație are o adresă unică în Internet
-numită adresa IP (*Internet Protocol*).
+Mai apoi, cele două stații trebuie să se poată adresa una alteia.
+Adică fiecare stație are nevoie de un identificator, o adresă.
+Cum fiecare casă din lume are o adresă cu care poate fi identificată unic, așa și fiecare stație are o adresă unică în Internet numită adresa IP (*Internet Protocol*).
 
-Fiecare interfață de rețea este o cale diferită către Internet, deci fiecare are
-nevoie de a avea configurată câte o adresă IP.
+Fiecare interfață de rețea este o cale diferită către Internet, deci fiecare are nevoie de a avea configurată câte o adresă IP.
 
-Pentru a vedea adresele IP configurate pe interfețele de rețea folosim
-următoarea comandă:
+Pentru a vedea adresele IP configurate pe interfețele de rețea folosim următoarea comandă:
 
 ```
 root@internet:~# ip address show
@@ -199,10 +167,9 @@ root@internet:~# ip address show
     link/ether d2:cb:a4:e0:f2:2f brd ff:ff:ff:ff:ff:ff link-netnsid 0
 ```
 
-Există două tipuri de adrese IP (IPv4 și IPv6), dar în cadrul acestui laborator
-vom lucra numai cu adrese de tip IPv4. Adresele IP ale interfețelor sunt scrise
-pe liniile care conțin `inet`. Adresele IPv4 sunt de forma `A.B.C.D`, unde
-A, B, C și D sunt numere cu valori între 0 și 255.
+Există două tipuri de adrese IP (IPv4 și IPv6), dar în cadrul acestui laborator vom lucra numai cu adrese de tip IPv4.
+Adresele IP ale interfețelor sunt scrise pe liniile care conțin `inet`.
+Adresele IPv4 sunt de forma `A.B.C.D`, unde A, B, C și D sunt numere cu valori între 0 și 255.
 
 <details>
 Pentru mai multe detalii despre adresele de tip IPv6, urmăriți
@@ -220,19 +187,16 @@ Există două metode pentru configurarea unei adrese IP pe o interfață:
   informațiilor despre rețea, deoarece acestea vor fi primite automat de pe
   rețea.
 
-Vom insista pe configurarea dinamică, deoarece este mai simplă. În plus, nu avem
-cum să aflăm informațiile despre rețea înainte de a configura interfața de
-rețea.
+Vom insista pe configurarea dinamică, deoarece este mai simplă.
+În plus, nu avem cum să aflăm informațiile despre rețea înainte de a configura interfața de rețea.
 
 ##### Recapitulare - Pornirea interfețelor de rețea
 
-Faceți modificările necesare astfel încât interfața `eth1` să fie în starea
-`UP`.
+Faceți modificările necesare astfel încât interfața `eth1` să fie în starea `UP`.
 
 ##### Configurarea IP-ului în mod dinamic
 
-Pentru a obține o adresă IP în mod dinamic pe o interfață
-folosim comanda `dhclient`:
+Pentru a obține o adresă IP în mod dinamic pe o interfață folosim comanda `dhclient`:
 
 ```
 root@internet:~# dhclient eth1
@@ -240,19 +204,16 @@ mv: cannot move '/etc/resolv.conf.dhclient-new.28' to '/etc/resolv.conf': Device
 ```
 
 :::note
-Linia `mv: cannot move '/etc/resolv.conf.dhclient-new.28' to '/etc/resolv.conf': Device or resource busy`
-apare mereu în containerele Docker atunci când încercăm să obținem o adresă IP
-folosind comanda `dhclient`. Nu este o problemă dacă aceasta apare.
+Linia `mv: cannot move '/etc/resolv.conf.dhclient-new.28' to '/etc/resolv.conf': Device or resource busy` apare mereu în containerele Docker atunci când încercăm să obținem o adresă IP
+folosind comanda `dhclient`.
+Nu este o problemă dacă aceasta apare.
 
 :::
 
 Mai sus am rulat comanda pentru a obține o adresă IP pentru interfața `eth1`.
 
-Comanda `dhclient` este bazată pe protocolul DHCP (*Dynamic Host Configuration
-Protocol*). Acesta presupune că există un server pe rețea care cunoaște ce IP-uri
-sunt folosite pe rețea și care poate să ofere adrese IP calculatoarelor care fac
-cereri pe rețea. `dhclient` face o cerere de rezervare a unei adrese IP către
-serverul DHCP de pe rețea.
+Comanda `dhclient` este bazată pe protocolul DHCP (*Dynamic Host Configuration Protocol*).
+Acesta presupune că există un server pe rețea care cunoaște ce IP-uri sunt folosite pe rețea și care poate să ofere adrese IP calculatoarelor care fac cereri pe rețea. `dhclient` face o cerere de rezervare a unei adrese IP către serverul DHCP de pe rețea.
 
 ##### Recapitulare - Afișarea adreselor IP configurate pe interfețele de rețea
 
@@ -276,8 +237,7 @@ root@internet:~# ip address show eth1
 ```
 
 :::note
-Putem să afișăm configurația unei singure interfețe de rețea
-folosind numele interfeței ca parametru pentru comanda `ip address show`
+Putem să afișăm configurația unei singure interfețe de rețea folosind numele interfeței ca parametru pentru comanda `ip address show`
 
 :::
 
@@ -288,23 +248,20 @@ folosind numele interfeței ca parametru pentru comanda `ip address show`
 #### Verificarea conectivității la o altă stație
 
 :::note
-Pentru rularea acestui demo, comenzile vor fi rulate în cadrul mașinii
-virtuale USO, nu în infrastructura cu care am interacționat mai sus.
-Asigurați-vă că ați dat comanda `exit` înainte de a continua. 
+Pentru rularea acestui demo, comenzile vor fi rulate în cadrul mașinii virtuale USO, nu în infrastructura cu care am interacționat mai sus.
+Asigurați-vă că ați dat comanda `exit` înainte de a continua.
 
 :::
 
 Pentru a verifica conexiunea dintre două stații folosim comanda `ping`.
-Această comandă trimite mesaje către o stație și așteaptă un răspuns de la ea. 
+Această comandă trimite mesaje către o stație și așteaptă un răspuns de la ea.
 
-Atunci când testăm conexiunea la internet, vrem să verificăm câteva aspecte,
-odată ce am obținut o adresă IP de la serverul DHCP:
+Atunci când testăm conexiunea la internet, vrem să verificăm câteva aspecte, odată ce am obținut o adresă IP de la serverul DHCP:
 
 - verificăm dacă putem să ne conectăm la alte calculatoare din aceeași rețea
 - verificăm dacă putem să comunicăm cu stații din afara rețelei
 
-De exemplu, dacă vrem să verificăm conectivitatea la serverul `8.8.8.8` (un
-server public din Internet), folosim comanda:
+De exemplu, dacă vrem să verificăm conectivitatea la serverul `8.8.8.8` (un server public din Internet), folosim comanda:
 
 ```
 student@uso:~$ ping -c 4 8.8.8.8
@@ -320,11 +277,9 @@ rtt min/avg/max/mdev = 23.051/24.731/25.707/1.020 ms
 ```
 
 Comportamentul implicit al comenzii `ping` este să trimită pachete la infinit.
-Am folosit opțiunea `-c 4` în exemplul de mai sus pentru a reduce numărul de
-pachete trimise la 4.
+Am folosit opțiunea `-c 4` în exemplul de mai sus pentru a reduce numărul de pachete trimise la 4.
 
-Atunci când nu pot fi trimise mesaje către stația identificată prin adresa IP,
-mesajul de eroare va arăta în felul următor:
+Atunci când nu pot fi trimise mesaje către stația identificată prin adresa IP, mesajul de eroare va arăta în felul următor:
 
 ```
 student@uso:~$ ping 10.10.10.10
@@ -338,16 +293,12 @@ From 10.10.10.3 icmp_seq=4 Destination Host Unreachable
 4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3074ms
 ```
 
-Pentru verificarea conectivității în interiorul rețelei trebuie să verificăm că
-putem să trimitem mesaje folosind utilitarul `ping` unui calculator din rețea.
+Pentru verificarea conectivității în interiorul rețelei trebuie să verificăm că putem să trimitem mesaje folosind utilitarul `ping` unui calculator din rețea.
 
-De data aceasta, în loc să rulăm comanda `ping` folosind opțiunea
-`-c 4`, am oprit rularea comenzii folosind combinația de taste `Ctrl+C`.
+De data aceasta, în loc să rulăm comanda `ping` folosind opțiunea `-c 4`, am oprit rularea comenzii folosind combinația de taste `Ctrl+C`.
 
-O țintă bună de testare pentru trimiterea mesajelor în rețea este (default)
-gateway-ul. Un gateway este un dispozitiv de rețea care se ocupă de
-interconectarea rețelelor și care primește mesaje de la toate stațiile din
-rețea pentru a le trimite în Internet.
+O țintă bună de testare pentru trimiterea mesajelor în rețea este (default) gateway-ul.
+Un gateway este un dispozitiv de rețea care se ocupă de interconectarea rețelelor și care primește mesaje de la toate stațiile din rețea pentru a le trimite în Internet.
 
 Gateway-ul este configurat static sau dinamic, cum este configurată și adresa IP a unei interfețe.
 
@@ -364,8 +315,7 @@ default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100
 192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.101 metric 101
 ```
 
-Observăm că adresa IP a default gateway-ului este `10.0.2.2`, deoarece
-acesta se află pe linia care conține șirul de caractere `default`.
+Observăm că adresa IP a default gateway-ului este `10.0.2.2`, deoarece acesta se află pe linia care conține șirul de caractere `default`.
 
 ##### Recapitulare - Afișarea adresei IP configurată pe o interfață
 
@@ -375,25 +325,20 @@ Aflați adresa de rețea de pe interfața `eth1`.
 
 Verificați conexiunea cu gateway-ul folosind comanda `ping`.
 
-Pentru verificarea conexiunii la Internet este bine să verificăm cu o adresă
-consacrată, în care avem încredere că nu va avea probleme tehnice. Un astfel de
-exemplu este serverul oferit de Cloudflare de la adresa IP 1.1.1.1.
+Pentru verificarea conexiunii la Internet este bine să verificăm cu o adresă consacrată, în care avem încredere că nu va avea probleme tehnice.
+Un astfel de exemplu este serverul oferit de Cloudflare de la adresa IP 1.1.1.1.
 
 ##### Exercițiu - Verificarea conectivității la Internet
 
-Verificați conexiunea la serverul `8.8.8.8` oferit de Google folosind comanda
-`ping`.
+Verificați conexiunea la serverul `8.8.8.8` oferit de Google folosind comanda `ping`.
 
 #### Investigarea serviciului DNS
 
-După cum ați observat, până acum am lucrat numai cu adrese IP, dar noi lucrăm
-în viața de zi cu zi cu numele site-urilor, deoarece ne este mai ușor să
-reținem nume decât adrese IP.
+După cum ați observat, până acum am lucrat numai cu adrese IP, dar noi lucrăm în viața de zi cu zi cu numele site-urilor, deoarece ne este mai ușor să reținem nume decât adrese IP.
 
 Pentru a rezolva această necesitate folosim serviciul DNS (Domain Name Server).
-Acesta este oferit de un server către care noi trimitem cereri de *lookup*
-pentru o adresa *hostname* cum ar fi `www.google.com`. Serverul DNS va
-răspunde cu adresa IP asociată cu adresa cerută.
+Acesta este oferit de un server către care noi trimitem cereri de *lookup* pentru o adresa *hostname* cum ar fi `www.google.com`.
+Serverul DNS va răspunde cu adresa IP asociată cu adresa cerută.
 
 Ne dorim să avem un serviciu DNS funcțional în permanență pe sistemul pe care lucrăm.
 
@@ -401,11 +346,9 @@ Ne dorim să avem un serviciu DNS funcțional în permanență pe sistemul pe ca
 
 ##### Identificarea serviciului DNS folosit implicit
 
-Serviciul DNS poate fi configurat în multe moduri care depind de platforma pe
-care o folosim. Pentru mașina virtuala folosită de noi ne putem folosi de
-utilitarul `nmcli` pentru a identifica serverul DNS folosit. Comanda `grep`
-identifică din rezultatul unei comenzi doar linia care conține șirul de
-caractere `DNS`.
+Serviciul DNS poate fi configurat în multe moduri care depind de platforma pe care o folosim.
+Pentru mașina virtuala folosită de noi ne putem folosi de utilitarul `nmcli` pentru a identifica serverul DNS folosit.
+Comanda `grep` identifică din rezultatul unei comenzi doar linia care conține șirul de caractere `DNS`.
 
 ```
 student@uso:~$ nmcli dev show | grep DNS
@@ -415,16 +358,14 @@ IP4.DNS[3]:                             0.100.0.1
 IP6.DNS[1]:                             fd17:625c:f037:2::3
 ```
 
-Există o posibilitate ca pe noua mașină virtuală de laborator să se găsească
-serverul DNS curent cu comanda:
+Există o posibilitate ca pe noua mașină virtuală de laborator să se găsească serverul DNS curent cu comanda:
 
 ```
 student@uso:~$ resolvectl status | grep 'Current DNS'
 Current DNS Server: 100.100.1.1
 ```
 
-Conform cu outputul comenzii, serverul DNS către care sunt trimise comenzi este
-100.100.1.1, care este chiar primul din lista afișată folosind comanda `nmcli dev show`. 
+Conform cu outputul comenzii, serverul DNS către care sunt trimise comenzi este 100.100.1.1, care este chiar primul din lista afișată folosind comanda `nmcli dev show`.
 
 ##### Efectuarea cererilor DNS
 
@@ -437,17 +378,14 @@ elf.cs.pub.ro has address 141.85.224.110
 elf.cs.pub.ro mail is handled by 10 elf.cs.pub.ro.
 ```
 
-Rezultatul rulării comenzii `host` este o lista cu servicii și adrese care pot
-fi identificate prin numele `elf.cs.pub.ro`. Pe linia care conține șirul de
-caractere `address` se află adresa IPv4 asociată numelui. Observăm că serverul
-`elf.cs.pub.ro` găzduiește și un server de mail. Acest lucru este evidențiat
-de linia care conține parametrul `mail`.
+Rezultatul rulării comenzii `host` este o lista cu servicii și adrese care pot fi identificate prin numele `elf.cs.pub.ro`.
+Pe linia care conține șirul de caractere `address` se află adresa IPv4 asociată numelui.
+Observăm că serverul `elf.cs.pub.ro` găzduiește și un server de mail.
+Acest lucru este evidențiat de linia care conține parametrul `mail`.
 
 ##### Exemplu - Efectuarea cererilor DNS în mod implicit
 
-Cererile DNS nu trebuie să fie făcute direct de noi atunci când încercăm să
-accesăm o resursă din Internet folosind un nume, deoarece aplicațiile fac cereri
-în mod implicit.
+Cererile DNS nu trebuie să fie făcute direct de noi atunci când încercăm să accesăm o resursă din Internet folosind un nume, deoarece aplicațiile fac cereri în mod implicit.
 
 ```
 student@uso:~$ ping google.com
@@ -463,15 +401,12 @@ rtt min/avg/max/mdev = 32.186/32.352/32.598/0.159 ms
 ```
 
 Observați că utilitarul `ping` a aflat de unul singur care este adresa IP
-asociată numelui `google.com` și a făcut cererea în fundal și a verificat
-conexiunea cu serverul de la adresa IP `142.251.20.102`.
+asociată numelui `google.com` și a făcut cererea în fundal și a verificat conexiunea cu serverul de la adresa IP `142.251.20.102`.
 
 ##### Reconfigurarea temporară a serviciului DNS
 
-În caz că vrem să schimbăm temporar serverul DNS pe care îl folosim trebuie să
-modificăm fișierul `/etc/resolv.conf`. Acest fișier specifică DNS-ul care va
-fi folosit pentru cereri pe linia care conține cuvântul `nameserver`, după cum
-puteți vedea mai jos.
+În caz că vrem să schimbăm temporar serverul DNS pe care îl folosim trebuie să modificăm fișierul `/etc/resolv.conf`.
+Acest fișier specifică DNS-ul care va fi folosit pentru cereri pe linia care conține cuvântul `nameserver`, după cum puteți vedea mai jos.
 
 ```
 student@uso:~$ cat /etc/resolv.conf
@@ -501,8 +436,7 @@ google.com has IPv6 address 2a00:1450:400d:809::200e
 ```
 
 :::note
-Acestea sunt modificări temporare folosite pentru depanarea problemelor cu
-serviciul DNS.
+Acestea sunt modificări temporare folosite pentru depanarea problemelor cu serviciul DNS.
 
 :::
 
@@ -514,16 +448,14 @@ serviciul DNS.
 
 ### Configurarea nivelului Transport
 
-Atunci când folosim Internetul, ce facem de fapt este că ne conectăm la
-aplicații care rulează pe servere în Internet și noi pornim la rândul nostru
-aplicații pe calculatorul nostru care așteaptă conexiuni din Internet.
+Atunci când folosim Internetul, ce facem de fapt este că ne conectăm la aplicații care rulează pe servere în Internet și noi pornim la rândul nostru aplicații pe calculatorul nostru care așteaptă conexiuni din Internet.
 
-Pentru a distinge aplicațiile și destinația mesajelor, folosim conceptul de
-porturi. Astfel, fiecare aplicație deschide un port pentru a comunica cu exteriorul.
+Pentru a distinge aplicațiile și destinația mesajelor, folosim conceptul de porturi.
+Astfel, fiecare aplicație deschide un port pentru a comunica cu exteriorul.
 
-Portul este o adresă locală unei stații. Dacă adresa IP identifică stația,
-portul identifică aplicația de rețea de pe stație. Astfel putem avea mai multe
-aplicații rețea pe o stație.
+Portul este o adresă locală unei stații.
+Dacă adresa IP identifică stația, portul identifică aplicația de rețea de pe stație.
+Astfel putem avea mai multe aplicații rețea pe o stație.
 
 Există două tipuri de porturi care pot fi deschise, în funcție de protocolul folosit:
 
@@ -536,8 +468,7 @@ Există două tipuri de porturi care pot fi deschise, în funcție de protocolul
 
 #### Conectivitatea între aplicații de rețea folosind porturi
 
-Pentru afișarea porturilor deschise, pe care comunică o aplicație, folosim
-comanda `netstat`:
+Pentru afișarea porturilor deschise, pe care comunică o aplicație, folosim comanda `netstat`:
 
 ```
 student@uso:~$ sudo netstat -tlpn
@@ -563,9 +494,8 @@ Pentru comanda de mai sus folosim următoarele opțiuni pentru filtrarea afișă
 - `-n` afișează IP-ul pe care se ascultă după conexiuni
 
 <details>
-Am folosit comanda `sudo` pentru a permite afișarea numelor programelor
-care ascultă pe portul deschis. Comanda `netstat` trebuie executată de un
-utilizatot privilegiat pentru această funcționalitate oferită de opțiunea `-p`.
+Am folosit comanda `sudo` pentru a permite afișarea numelor programelor care ascultă pe portul deschis.
+Comanda `netstat` trebuie executată de un utilizatot privilegiat pentru această funcționalitate oferită de opțiunea `-p`.
 </details>
 
 ##### Exercițiu - afișarea porturilor UDP deschise
@@ -573,14 +503,14 @@ utilizatot privilegiat pentru această funcționalitate oferită de opțiunea `-
 Afișați porturile UDP deschise pe stația pe care lucrați.
 
 :::tip
-Având în vedere că opțiunea `-t` se referă la porturile TCP, care credeți
-că va fi opțiunea necesară pentru identificarea porturilor UDP?
+Având în vedere că opțiunea `-t` se referă la porturile TCP, care credeți că va fi opțiunea necesară pentru identificarea porturilor UDP?
 
 :::
 
 #### Conectarea TCP la o aplicație
 
-Vrem să observăm cum răspunde serverul HTTP la mesaje. De regulă un server HTTP răspunde printr-un mesaj în format HTML.
+Vrem să observăm cum răspunde serverul HTTP la mesaje.
+De regulă un server HTTP răspunde printr-un mesaj în format HTML.
 
 Pentru a trimite mesaje, indiferent de tipul aplicației care primește mesajul folosim comanda `nc` în felul următor
 
@@ -606,9 +536,8 @@ Date: Tue, 20 Oct 2020 19:48:04 GMT
   <p>Your client has issued a malformed or illegal request.  <ins>That’s all we know.</ins>
 ```
 
-Am rulat comanda `nc` iar apoi am scris mesajul `test` și am apăsat tasta
-`Enter`. Mesajul primit este un răspuns de tipul `Bad Request`, deoarece
-am trimis un mesaj care nu este în formatul așteptat de serverul HTTP.
+Am rulat comanda `nc` iar apoi am scris mesajul `test` și am apăsat tasta `Enter`.
+Mesajul primit este un răspuns de tipul `Bad Request`, deoarece am trimis un mesaj care nu este în formatul așteptat de serverul HTTP.
 
 ##### Exercițiu - Testarea conexiunii la aplicații
 

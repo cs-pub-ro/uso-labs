@@ -63,13 +63,10 @@ Montarea cu SSHFS are ca sursă un director (de la distanță) și ca destinați
 Am folosit comanda `df` pentru a afișa informații despre toate sistemele de fișiere montate pe stația locală.
 Observăm că pe ultima linie apare conexiunea către stația de la adresa `10.11.11.2`.
 
-<div className="admonition">
-
-Observație
-
+:::note
 Sintaxa comenzii `sshfs` se aseamănă cu sintaxa comenzii `scp`.
 
-</div>
+:::
 
 Acest mod de montare a sistemului de fișiere este temporară.
 Atunci când vom opri stația, sistemul de fișiere va fi demontat.
@@ -87,7 +84,7 @@ Vrem să automatiză această operație, astfel încât această montarea să fi
 Ca să montăm persistent sistemul de fișiere avem nevoie să copiem cheia SSH pe stația de la distanță, deoarece montarea se va face în mod neinteractiv, deci nu vom avea posibilitatea de a introduce parola. \<TODO REF NETWORKING\>
 
 Pentru a monta persistent sistemul de fișiere, vom scrie o intrare în fișierul `/etc/fstab`, care va conține detalii despre sistemul de fișiere pe care vrem să îl montăm.
-Pentru a monta ierarhia de fișiere `/`<span className="title-ref"> de pe sistemul de la adresa IP </span><span className="title-ref">10.11.11.2</span><span className="title-ref"> în directorul </span><span className="title-ref">/mnt</span><span className="title-ref"> de pe stația locală, autentificându-ne ca utilizatorul </span><span className="title-ref">root</span>\`, vom folosi următoarele comenzi:
+Pentru a monta ierarhia de fișiere `/` de pe sistemul de la adresa IP `10.11.11.2` în directorul `/mnt` de pe stația locală, autentificându-ne ca utilizatorul `root`, vom folosi următoarele comenzi:
 
 ```
 root@local:~# ssh-keygen
@@ -111,14 +108,11 @@ root@10.11.11.2:/   16G   14G  539M  97% /mnt
 Am scris în fișierul `/etc/fstab` folosind comanda `echo`;
 iar pentru a monta sistemul de fișiere am folosit comanda `mount` cu opțiunea `-a` pentru montarea sistemelor de fișiere descrise în fișierul `/etc/fstab`.
 
-<div className="admonition">
-
-Atenție!:
-
+:::warning
 În mod normal am scrie în fișierul `/etc/fstab` folosind un editor de text.
 Vă recomandăm să nu scrieți în fișiere critice sistemului folosind redirectări, deoarece orice greșeală poate șterge conținutul fișierului.
 
-</div>
+:::
 
 ### Exercițiu: Montarea persistentă a unui sistem de fișiere
 
@@ -164,13 +158,10 @@ To link this computer to a Dropbox account, visit the following url:
 https://www.dropbox.com/cli_link_nonce?nonce=ffd7d648a2ca2302d1177c0c389e87bd
 ```
 
-<div className="admonition">
-
-Observație
-
+:::note
 Am folosit opțiunea `-O` a comenzii `wget` pentru a salva fișierul descărcat cu numele `dropbox.deb`.
 
-</div>
+:::
 
 Pentru a instala ultimele componente ale clientului Dropbox este necesar să rulăm comanda `dropbox start -i`.
 După ce am pornit aplicația, este necesar să înregistrăm stația online la contul nostru.
@@ -192,5 +183,4 @@ Aplicația dropbox este deja descărcată, trebuie doar să o porniți.
 
 ### Extra: Stocarea partajată folosind un server privat
 
-TODO: De detaliat
-Îi vom pune să instaleze un container cu ownCloud și să îl configureze astfel încât să îl folosească ca o alternativă la Dropbox.
+TODO: De detaliat Îi vom pune să instaleze un container cu ownCloud și să îl configureze astfel încât să îl folosească ca o alternativă la Dropbox.

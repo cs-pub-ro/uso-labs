@@ -25,8 +25,7 @@ Nu vom aborda soluția bazată pe DDNS, deoarece aceasta presupune că avem o ad
 ## Problema adreselor IP private
 
 :::warning
-Pentru rularea acestui demo, rulați în directorul `~/uso-lab/labs/09-task-admin/lab-container/` comanda `./lab_prepare.sh install remote` și comanda `./lab_prepare.sh install local`
-Pentru a ne conecta la infrastructura pentru această secțiune, vom folosi comanda `./lab_prepare.sh connect` având ca parametru numele mașinii la care vrem să ne conectăm, `local` sau `remote`.
+Pentru rularea acestui demo, rulați în directorul `~/uso-lab/labs/09-task-admin/lab-container/` comanda `./lab_prepare.sh install remote` și comanda `./lab_prepare.sh install local` Pentru a ne conecta la infrastructura pentru această secțiune, vom folosi comanda `./lab_prepare.sh connect` având ca parametru numele mașinii la care vrem să ne conectăm, `local` sau `remote`.
 
 :::
 
@@ -335,19 +334,17 @@ Opțiunile comenzii `ssh` folosite sunt următoarele:
 
 - `-N` este folosită atunci când deschidem tuneluri pentru a nu deschide shelluri în care să dăm comenzi;
 - `4242` este portul pe care vrem să îl deschidem pe stația `ssh-server`;
-- `localhost` este stația către care vor fi trimise mesajele primite pe portul `4242`. În cazul acesta mesajele vor fi trimise către `localhost`, adică stația `remote`, cea de pe care rulăm comanda de tunelare;
+- `localhost` este stația către care vor fi trimise mesajele primite pe portul `4242`.
+  În cazul acesta mesajele vor fi trimise către `localhost`, adică stația `remote`, cea de pe care rulăm comanda de tunelare;
 - `22` este portul de pe stația `localhost` către care vrem să fie trimise mesajele primite pe portul `4242` de pe stația `ssh-server`;
 - `root@10.10.10.2`, utilizatorul și adresa IP a stației către care vrem să deschidem tunelul;
   în cazul acesta este adresa IP a stației `ssh-server`.
 
-<div className="admonition">
-
-Atenție!
-
+:::warning
 După ce am pornit tunelul, comanda `ssh` nu va mai afișa nimic la terminal.
 Tunelul va rămâne activ cât timp comanda `ssh` de mai sus rulează.
 
-</div>
+:::
 
 Putem să verificăm că a fost deschis portul `4242` pe stația `ssh-server` rulând comanda `netstat -tlpn`:
 
@@ -368,7 +365,8 @@ Vom prezenta în secțiunea `Definirea unui serviciu personalizat` cum să rulă
 
 Odată creat tunelul, vrem să îl folosim de pe stația `local`, pentru a putea rula comenzi pe stația `remote`.
 
-Pentru a face acest lucru, trebuie să ne conectăm la stația `server`. Serverul `server` poate fi accesat la adresa `10.11.11.2`.
+Pentru a face acest lucru, trebuie să ne conectăm la stația `server`.
+Serverul `server` poate fi accesat la adresa `10.11.11.2`.
 
 ```
 root@local:~# ssh root@10.11.11.2

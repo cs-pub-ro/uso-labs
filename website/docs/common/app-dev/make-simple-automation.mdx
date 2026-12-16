@@ -74,7 +74,9 @@ clean:
 
 Liniile din fișier sunt de două tipuri:
 
-#\. **Regulă**, care are formatul `regulă: <dependență>` (`all: hangman` sau `clean:`). Regula trebuie să existe, dependența este opțională. Vom explica ce este o dependentă în secțiunea `Adăugarea de targeturi pentru crearea fișierelor obiect`
+1. **Regulă**, care are formatul `regulă: <dependență>` (`all: hangman` sau `clean:`).
+   Regula trebuie să existe, dependența este opțională.
+   Vom explica ce este o dependentă în secțiunea `Adăugarea de targeturi pentru crearea fișierelor obiect`
 O *regulă* din fișierul Makefile este, de fapt, un nume asociat unui unei comenzi.
 
 ``` bash
@@ -84,12 +86,15 @@ student@uso:~/support/simple-make$ ls
 hangman.c   Makefile
 ```
 
-#\. Observăm deci că putem rula `make + <nume regulă>`, dar și `make` simplu. Utilizând prima formă, din fișierul Makefile se va executa doar regula dorită, în cazul nostru fiind codul specific regulii 'clean'.
-Utilizând a doua formă, simplă, se va apela implicit prima regulă găsită din fișierul Makefile, în cazul nostru regula 'all'. Aceasta la rândul ei poate trimite către una sau mai multe reguli care să fie executate în succesiune, în cazul nostru urmând regula 'hangman'.
+1. Observăm deci că putem rula `make + <nume regulă>`, dar și `make` simplu.
+   Utilizând prima formă, din fișierul Makefile se va executa doar regula dorită, în cazul nostru fiind codul specific regulii 'clean'.
+Utilizând a doua formă, simplă, se va apela implicit prima regulă găsită din fișierul Makefile, în cazul nostru regula 'all'.
+Aceasta la rândul ei poate trimite către una sau mai multe reguli care să fie executate în succesiune, în cazul nostru urmând regula 'hangman'.
 
 ## Crearea primului Makefile
 
-În această secțiune vom crea un Makefile pentru programul TODO. Scopul final este să avem un target pentru compilare și unul pentru curățarea directorului sursă.
+În această secțiune vom crea un Makefile pentru programul TODO.
+Scopul final este să avem un target pentru compilare și unul pentru curățarea directorului sursă.
 
 ### Adăugarea targetului all
 
@@ -101,7 +106,7 @@ student@uso: ls
 TODO.c
 ```
 
-Creăm un fișier numit <span className="title-ref">Makefile</span> în care vom scrie primul target: <span className="title-ref">all</span> care trebuie să compileze codul sursă:
+Creăm un fișier numit `Makefile` în care vom scrie primul target: `all` care trebuie să compileze codul sursă:
 
 ``` bash
 student@uso: touch Makefile
@@ -122,8 +127,9 @@ student@uso: ./exec
 
 ### Adăugarea targetului clean
 
-Targetul <span className="title-ref">clean</span> este folositor pentru a șterge fișierele generate în urma procesului de compilare. Aceste fișiere sunt de obicei executabile și fișiere obiect, dar nu se limitează la acestea.
-Adăugăm targetul <span className="title-ref">clean</span> la fișierul <span className="title-ref">Makefile</span> creat anterior.
+Targetul `clean` este folositor pentru a șterge fișierele generate în urma procesului de compilare.
+Aceste fișiere sunt de obicei executabile și fișiere obiect, dar nu se limitează la acestea.
+Adăugăm targetul `clean` la fișierul `Makefile` creat anterior.
 
 ``` bash
 student@uso: cat Makefile
@@ -150,10 +156,12 @@ TODO.c
 
 ## Fișiere Makefile cu alte nume
 
-Fișierele <span className="title-ref">Makefile</span> au în general numele <span className="title-ref">Makefile</span>, însă, într-un proiect mai mare pot exista mai multe fișiere Makefile în același loc, și deci vrem să le diferențiem. Facem asta dându-le câte un nume unic.
-Utilitarul <span className="title-ref">make</span> se uită, predefinit, după fișiere numite <span className="title-ref">GNUmakefile</span>, <span className="title-ref">makefile</span>, și <span className="title-ref">Makefile</span>. Pentru a putea avea un fișier Makefile cu nume propriu, folosim opțiunea <span className="title-ref">make -f</span>.
+Fișierele `Makefile` au în general numele `Makefile`, însă, într-un proiect mai mare pot exista mai multe fișiere Makefile în același loc, și deci vrem să le diferențiem.
+Facem asta dându-le câte un nume unic.
+Utilitarul `make` se uită, predefinit, după fișiere numite `GNUmakefile`, `makefile`, și `Makefile`.
+Pentru a putea avea un fișier Makefile cu nume propriu, folosim opțiunea `make -f`.
 
-Redenumim fișierul <span className="title-ref">Makefile</span> anterior în <span className="title-ref">Makefile.TODO</span> și compilăm din nou codul sursă:
+Redenumim fișierul `Makefile` anterior în `Makefile.TODO` și compilăm din nou codul sursă:
 
 ``` bash
 student@uso: mv Makefile Makefile.TODO
@@ -169,7 +177,8 @@ Observăm că efectul compilării este același.
 
 Am văzut în secțiunea `Folosirea unui Makefile existent` că atunci când am compilat codul sursă pentru jocul Hangman, acesta a trecut mai întâi prin etapa de cod obiect și abia după am obținut fișierul executabil.
 
-Pentru a face acest lucru pentru proiectul TODO, vom crea mai întâi targeturi pentru crearea fișierelor obiect în fișierul Makefile. Creăm targetul <span className="title-ref">TODO.o</span> care are scopul de a compila fișierul <span className="title-ref">TODO.c</span> până în stadiul de fișier obiect.
+Pentru a face acest lucru pentru proiectul TODO, vom crea mai întâi targeturi pentru crearea fișierelor obiect în fișierul Makefile.
+Creăm targetul `TODO.o` care are scopul de a compila fișierul `TODO.c` până în stadiul de fișier obiect.
 La fel facem și pentru celelalte fișiere cod sursă din proiect.
 
 ``` bash
@@ -193,7 +202,8 @@ gcc -c TODO.c
 
 ### Modificarea targetului de creare a executabilului
 
-Acum că avem targeturi pentru crearea fișierelor obiect, trebuie să modificăm targetul pentru compilarea executabilului final. Acesta trebuie să folosească acum fișierele obiect în loc de fișierele cod sursă pentru a compila programul.
+Acum că avem targeturi pentru crearea fișierelor obiect, trebuie să modificăm targetul pentru compilarea executabilului final.
+Acesta trebuie să folosească acum fișierele obiect în loc de fișierele cod sursă pentru a compila programul.
 
 ``` bash
 student@uso: cat Makefile
@@ -210,7 +220,9 @@ clean:
 
 ### Modificarea targetului clean
 
-Fișierele obiect obținute prin targeturile intermediare sunt fișiere generate care nu ne trebuie pentru a putea rula programul final. Acestea sunt fișiere pe care nu vrem să le păstrăm în proiectul nostru mereu deoarece le vom regenera de fiecare dată când avem nevoie. Modificăm targetul <span className="title-ref">clean</span> astfel încât acesta să șteargă și fișierele obiect generate pe parcursul compilării.
+Fișierele obiect obținute prin targeturile intermediare sunt fișiere generate care nu ne trebuie pentru a putea rula programul final.
+Acestea sunt fișiere pe care nu vrem să le păstrăm în proiectul nostru mereu deoarece le vom regenera de fiecare dată când avem nevoie.
+Modificăm targetul `clean` astfel încât acesta să șteargă și fișierele obiect generate pe parcursul compilării.
 
 ``` bash
 student@uso: cat Makefile
@@ -228,8 +240,10 @@ clean:
 
 ### Testarea fișierului Makefile
 
-În secțiunile anterioare, am creat un fișier Makefile care trece codul sursă al programului TODO mai întâi prin etapa de cod obiect, după care în aduce în starea finală de executabil. Testăm Makefile-ul pe care l-am făcut.
-Rulăm comanda <span className="title-ref">make</span> în terminal. În urma rulării ei obținem executabilul TODO.
+În secțiunile anterioare, am creat un fișier Makefile care trece codul sursă al programului TODO mai întâi prin etapa de cod obiect, după care în aduce în starea finală de executabil.
+Testăm Makefile-ul pe care l-am făcut.
+Rulăm comanda `make` în terminal.
+În urma rulării ei obținem executabilul TODO.
 
 ``` bash
 student@uso: make
@@ -250,8 +264,9 @@ rm exec
 rm *.o
 ```
 
-Anterior, când am rulat targetul <span className="title-ref">make</span>, acesta a putut să creeze fișierul executabil TODO din fișierele obiect TODO deoarece acestea erau deja generate.
-Acum, avem un director curat, fără fișiere generate. Compilăm încă o dată tot proiectul:
+Anterior, când am rulat targetul `make`, acesta a putut să creeze fișierul executabil TODO din fișierele obiect TODO deoarece acestea erau deja generate.
+Acum, avem un director curat, fără fișiere generate.
+Compilăm încă o dată tot proiectul:
 
 Mai întâi generăm fișierele obiect, după care generăm fișierul executabil:
 
@@ -262,7 +277,9 @@ student@uso: make TODO
 gcc -o exec TODO.c
 ```
 
-Faptul că trebuie să dăm 2 comenzi în terminal pentru a compila un program nu este ideal. Ce ne facem dacă avem mai multe fișiere? În secțiunea următoare, `Aprofundarea folosirii fișierelor Makefile`, vom vedea cum adăugăm dependențe pentru reguli astfel încât în final, să folosim doar comanda <span className="title-ref">make</span> în terminal pentru a trece fișierul cod sursă prin toate etapele compilării.
+Faptul că trebuie să dăm 2 comenzi în terminal pentru a compila un program nu este ideal.
+Ce ne facem dacă avem mai multe fișiere?
+În secțiunea următoare, `Aprofundarea folosirii fișierelor Makefile`, vom vedea cum adăugăm dependențe pentru reguli astfel încât în final, să folosim doar comanda `make` în terminal pentru a trece fișierul cod sursă prin toate etapele compilării.
 
 Ștergem fișierele generate folosind comanda \`make clean\`:
 
