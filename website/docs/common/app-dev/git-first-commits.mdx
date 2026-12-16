@@ -36,7 +36,7 @@ Vom vedea în următoarele secțiuni care sunt pașii pentru a crea un commit ș
 
 :::
 
-În următoarele secțiuni vom lucra în repository-ul `array-sorting-algorithms` creat în secțiunea `app_dev_git_intro`.
+În următoarele secțiuni vom lucra în repository-ul `array-sorting-algorithms` creat în secțiunea `Introducere în Git și GitHub`.
 Vom crea, pas cu pas, un proiect software scris în limbajul de programare C, care conține mai mulți algoritmi de sortare a unui vector de elemente întregi.
 
 Punctual, în această secțiune, vom crea fișierul `README` al proiectului și scheletul de cod pentru algoritmii de sortare **Bubble Sort**, **Merge Sort** și **Radix Sort**.
@@ -109,7 +109,7 @@ Untracked files:
 ```
 
 Prima linie afișată `On branch master` se referă la branch-ul `master` local.
-Vom discuta în secțiunea `app_dev_branches` despre branch-uri.
+Vom discuta în secțiunea `Lucrul pe branch-uri` despre branch-uri.
 
 A doua linie afișată `No commits yet` ne spune că nu am făcut până acum niciun commit, adică am pornit de la un repository gol.
 
@@ -177,7 +177,7 @@ Pentru aceasta vom folosi un editor, precum nano, ca în imaginea de mai jos:
 ![Crearea unui nou commit](_assets/gifs/GitHub-create-new-commit.gif)
 </figure>
 
-Mai sus am creat un commit cu fișierul `bubble-sort.c` urmând pași similari cu cei din secțiunea `app_dev_local_commit`:
+Mai sus am creat un commit cu fișierul `bubble-sort.c` urmând pași similari cu cei din secțiunea `Crearea primului commit`:
 
 ```bash
 student@uso:~/array-sorting-algorithms$ git status
@@ -227,7 +227,7 @@ int main()
     Folosiți următorul mesaj de commit: `Add Radix Sort algorithm skeleton`.
 
 3.  Dați comanda de verificare `git log`.
-    Detaliem outputul comenzii `git log` în subsecțiunea `app_dev_check_history`.
+    Detaliem outputul comenzii `git log` în subsecțiunea `Verificarea istoricului de commituri`.
 
 4.  Creați un nou fișier numit `merge-sort.c` cu următorul conținut:
 
@@ -280,7 +280,7 @@ t explanation"
 1 file changed, 1 insertion(+)
 ```
 
-Spre deosebire de secțiunea `app_dev_create_new_commit`, unde comanda `git status` arăta că fișierul modificat (în acel caz, `bubble-sort.c`) este nou (_new file_), acum comanda `git status` arată că fișierul modificat (în acest caz, `README.md`) a fost modificat (_modified_).
+Spre deosebire de secțiunea `Crearea unui nou commit`, unde comanda `git status` arăta că fișierul modificat (în acel caz, `bubble-sort.c`) este nou (_new file_), acum comanda `git status` arată că fișierul modificat (în acest caz, `README.md`) a fost modificat (_modified_).
 Deși apare această diferență în outputul comenzii `git status`, pașii pentru crearea unui commit care conține un fișier nou sau unul deja existent (dar modificat) sunt aceiași.
 
 #### Exerciții
@@ -358,6 +358,14 @@ Ne dăm seama de acest lucru pentru că `HEAD` se află în dreptul commitului t
 Vrem să publicăm pe GitHub toate schimbările făcute, pentru a fi vizibile și altor colaboratori ai proiectului.
 Publicăm commitul folosind comanda `git push`:
 
+:::warning
+Pentru a putea da `git push` aveți nevoie de un token de acces pe care îl veți folosi în locul parolei.
+Urmăriți tutorialul de [aici](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token#creating-a-personal-access-token-classic) pentru crearea unui token.
+
+**Atenție!** Rețineți token-ul deoarece acesta este afișat o singură dată.
+
+:::
+
 ```
 student@uso:~/array-sorting-algorithms$ git push origin master
 Counting objects: 18, done.
@@ -372,7 +380,7 @@ To https://github.com/lizababu/array-sorting-algorithms.git
 
 În felul acesta commiturile locale au fost publicate ("împinse", _push_) din repository-ul local în repository-ul remote identificat de `origin`.
 Commiturile locale se aflau pe branch-ul **master** din repository-ul **local** și au fost publicate tot în branch-ul **master** al repository-ului **origin**.
-Vorbim despre **branch-uri** în secțiunea `app_dev_branches`.
+Vorbim despre **branch-uri** în secțiunea `Lucrul pe branch-uri`.
 
 Ca să verificăm publicarea commiturilor, folosim interfața GitHub:
 
