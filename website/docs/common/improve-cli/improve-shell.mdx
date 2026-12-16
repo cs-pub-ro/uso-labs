@@ -268,7 +268,7 @@ Atunci când folosim operatorul `|` preluăm rezultatul comenzii din stânga ope
 
 Am folosit de mai multe ori operatorul `|` până acum:
 
-- Am afișat informații despre procesele din sistem și am filtrat după numele unui proces:
+- Am afișat informații despre procesele din sistem și am filtrat după numele unui proces (output-ul apare doar dacă aveți deschisă aplicația Firefox pe mașina virtuală):
 
   ``` bash
   student@uso:~$ ps -e | grep firefox
@@ -291,6 +291,58 @@ Am folosit de mai multe ori operatorul `|` până acum:
   root         0  1074  2.2  0.0 45460 /usr/bin/containerd
   student   1000 12966  1.8  0.0 38216 /usr/lib/gnome-terminal/gnome-terminal-server
   ```
+
+Până acum, am efectuat procesări text pe rezultatul unor comenzi.
+Folosind operatorul `|` și utilitarul `xargs` putem să folosim rezultatul pe post de argument pentru altă comandă, ca în exemplul de mai jos:
+
+``` bash
+student@uso:~$ find . -maxdepth 1 -type f | xargs ls -l
+-rw------- 1 student student    10992 nov  6 14:56 ./.ICEauthority
+-rw-r--r-- 1 student student      297 nov  7 00:18 ./.bash_aliases
+-rw------- 1 student student    43604 nov  5 02:34 ./.bash_history
+-rw-r--r-- 1 student student      220 aug  6  2018 ./.bash_logout
+-rw-r--r-- 1 student student     3824 aug 13 19:04 ./.bashrc
+-rw-r--r-- 1 student student     3159 aug 20  2018 ./.emacs
+-rw-r--r-- 1 student student       87 aug 21  2018 ./.gitconfig
+-rw------- 1 student student      361 nov  7 02:40 ./.lesshst
+```
+
+Comanda din exemplul de mai sus afișează informații în format lung despre toate fișierele din directorul curent, excluzând directoarele.
+
+Dacă folosim opțiunea `-p` a utilitarului `xargs`, acesta o să ne afișeze ce comandă urmează să execute și așteaptă confirmarea noastră prin apăsarea tastei `y` (yes) sau `n` (no).
+Este recomandat să folosiți opțiunea `-p` atunci când vă scrieți onelinerul, pentru a verifica dacă comanda pe care urmează să o executați este corectă.
+În exemplul următor ne dorim să mutăm toate fisierele `.c` în directorul `părinte`:
+
+``` bash
+student@uso:~/uso-lab/labs/06-scripting/support/02-one-liners/rename/src$ ls *.c | xargs -p mv ..
+mv .. casts.c endian.c ptr.c signed-unsigned-representation.c signed-unsigned.c test-hard-link.c use-__thread.c?...
+```
+
+Cu ajutorul opțiunii `-p` am putut să observăm că comanda nu are sintaxa dorită și am anulat execuția ei.
+Problema este că avem destinația (`..`) înaintea fișierelor care trebuie mutate, iar destinația pentru `mv` trebuie să fie la final.
+
+Pentru a rezolva această problemă folosim opțiunea `-I str`, ca mai jos:
+
+``` bash
+student@uso:~/uso-lab/labs/06-scripting/support/02-one-liners/rename/src$ ls *.c | xargs -I str -p mv str ..
+mv casts.c ..?...n
+mv endian.c ..?...n
+mv ptr.c ..?...n
+mv signed-unsigned-representation.c ..?...n
+mv signed-unsigned.c ..?...n
+mv test-hard-link.c ..?...n
+mv use-__thread.c ..?...n 
+```
+
+Opțiunea `-I` va înlocui șirul de caractere `str` cu numele arhivelor primite din pipe, așa cum observăm mai sus.
+Șirul de caractere placeholder poate să fie orice, nu neapărat `str`; comanda `ls *.c | xargs -I {} -p mv {} ..` produce aceelași rezultat.
+
+:::note
+
+Acum înțelegem cum funcționează operatorul `|` (pipe).
+Acesta conectează fluxul de ieșire (STDOUT) al comenzii din stânga sa cu fluxul de intrare (STDIN) al comenzii din dreapta.
+
+:::
 
 ### Redirectări
 

@@ -344,7 +344,7 @@ Vom vorbi mai multe despre acestea în viitorul apropriat.
 ### Afișarea informațiilor extinse despre fișiere
 
 De cele mai multe ori suntem interesați să aflăm mai multe informații despre fișiere: cum ar fi tipul fișierului, permisiuni, ownership, dimensiunea și data ultimei modificări.
-Așa cum am văzut în secțiunea `files_long_listing`, toate acestea sunt afișate prin utilizarea opțiunii `-l`:
+Toate acestea sunt afișate prin utilizarea opțiunii `-l`:
 
 ``` bash
 student@uso:~$ ls -l
@@ -436,8 +436,10 @@ student@uso:~$ ls -ld Desktop/
 drwxr-xr-x 2 student student 4096 sep  2 19:39 Desktop/
 ```
 
+#### Exerciții
+
 1.  Afișați conținutul directoarelor `/home`, `Downloads` și `/tmp`.
-2.  Aflați care sunt permisiunile pe care le are orice utilizator asupra directoarelor `/home`, `/home/student` și `/tmp`.
+2.  Aflați care sunt permisiunile pe care le are **orice** utilizator asupra directoarelor `/home`, `/home/student` și `/tmp`.
 
 ## Selectarea multiplor fișiere folosind globbing
 
@@ -558,37 +560,44 @@ Observăm că putem să combinăm orice elemente de globbing, așa cum am făcut
 ### Extra: Folosirea ad-litteram a caracterelor speciale
 
 Există cazuri când numele fișierelor conțin caractere speciale.
-Unele fișiere pot fi prefixate cu o categorie din care fac parte, ca în exemplul de mai jos:
+Unele fișiere pot fi prefixate cu o categorie din care fac parte, ca în exemplul de mai jos din directorul `~/uso-lab/labs/05-cli/support`:
 
 ``` bash
-student@uso:~$ ls Documents/uni
-'[PC] Course 01.pdf'  '[USO] Course 01.pdf'  '[USO] Course 02.pdf'
+student@uso:~/uso-lab/labs/05-cli/support$ ls tutorial/uni/
+'[USO] Course 01.pdf'  '[USO] Course 02.pdf'
 ```
 
-În exemplul de mai sus, fișierele pdf de curs sunt prefixate cu numele materiei: \[PC\], \[USO\].
-Vrem să îi spunem sintaxei de globbing că în acest caz, șirul **\[USO\]** nu trebuie tratat ca o expresie, ci ca un șir de caracter normale.
-Pentru a face acest lucru, încadrăm șirul între **"**:
+În exemplul de mai sus, fișierele pdf de curs sunt prefixate cu numele materiei: \[USO\].
+Vrem să îi spunem sintaxei de globbing că în acest caz, șirul **\[USO\]** nu trebuie tratat ca o expresie, ci ca un șir de caractere normale.
+Pentru a face acest lucru, încadrăm șirul între ghilimele `"`:
 
 ``` bash
-student@uso:~$ ls Documents/uni/"[USO]"*
-'Documents/uni/[USO] Course 01.pdf'  'Documents/uni/[USO] Course 02.pdf'
+student@uso:~/uso-lab/labs/05-cli/support$ ls support-globbing/"[USO]"*
+'support-globbing/[USO] cursuri 1.ppt'   'support-globbing/[USO] slides 1.ppt'
+'support-globbing/[USO] cursuri 10.ppt'  'support-globbing/[USO] slides 10.ppt'
+'support-globbing/[USO] cursuri 2.ppt'   'support-globbing/[USO] slides 2.ppt'
+'support-globbing/[USO] cursuri 3.ppt'   'support-globbing/[USO] slides 3.ppt'
+'support-globbing/[USO] cursuri 4.ppt'   'support-globbing/[USO] slides 4.ppt'
+'support-globbing/[USO] cursuri 5.ppt'   'support-globbing/[USO] slides 5.ppt'
+'support-globbing/[USO] cursuri 6.ppt'   'support-globbing/[USO] slides 6.ppt'
+'support-globbing/[USO] cursuri 7.ppt'   'support-globbing/[USO] slides 7.ppt'
+'support-globbing/[USO] cursuri 8.ppt'   'support-globbing/[USO] slides 8.ppt'
+'support-globbing/[USO] cursuri 9.ppt'   'support-globbing/[USO] slides 9.ppt'
 ```
 
 Citim expresia `"[USO]"*`: orice fișier al cărui nume începe cu șirul de caractere **\[USO\]** și este urmat de orice caracter.
 Operația prin care eliminăm semnificația specială a unui caracter poartă numele de **escaping**; cu alte cuvinte, informal, spunem că am făcut escaping semnificației speciale a sintaxei `[]`.
-Termenul vine de la cuvântul **escape** (a scăpa), și exprimă că scăpăm de semnificația specială a unui caracter / set de caractere.
+Termenul vine de la cuvântul **escape** (a scăpa), și exprimă faptul că scăpăm de semnificația specială a unui caracter / set de caractere.
 
 ### Exerciții
 
-Pentru exercițiile următoare vom folosi fișierele din directorul de suport `support-globbing`.
+Pentru exercițiile următoare vom folosi fișierele din directorul de suport `~/uso-lab/labs/05-cli/support/support-globbing`.
 
-1.  Creați un director numit `pdfs`.
-    Mutați toate fișierele cu extensia `.pdf` din directorul `support-globbing` în directorul `pdfs`.
-2.  Creați un director numit `Excursie Brasov, 2020-2021`.
-    Mutați fișierele **DCIM** din intervalul 1400 - 1700 în directorul creat.
-3.  Creați un director numit `cursuri/anul-I`.
-    Mutați toate fișierele care conțin cuvintele **curs** sau **slide** în directorul creat.
-    Extra: Folosiți sintaxa `*{curs,slide}*`.
+1.  Creați un director numit `pdfs`. Mutați toate fișierele cu extensia `.pdf` din directorul curent în directorul `pdfs`.
+
+2.  Creați un director numit `cursuri/anul-I`. De ce nu funcționează crearea directorului? Există directorul `cursuri`? Mutați toate fișierele care conțin cuvintele **curs** sau **slide** în directorul creat. Extra: Folosiți sintaxa `*{curs,slide}*`.
+
+3.  Creați un director numit `Excursie Brasov, 2020-2021`. Mutați fișierele **DCIM** din intervalul 1400 - 1700 în directorul creat.
 
 ## Căutarea unui fișier în sistem
 
@@ -693,7 +702,7 @@ student@uso:~/workspace/C$ locate search | grep workspace/C
 
 ### Utilitarul `find`
 
-Utilitarul `find` îndeplinește același scop: căuta în fișierele de pe sistem.
+Utilitarul `find` îndeplinește scopul evident de a căuta în fișierele de pe sistem.
 `find` este un utilitar mai complex decât `locate`.
 Acesta ne permite să căutăm fișiere după nume, permisiuni, tipul fișierelor, data ultimei modificări și multe altele.
 Inspectăm pagina de manual a utilitarului pentru a vedea cum îl putem folosi.
@@ -706,25 +715,35 @@ SYNOPSIS
        [expression]
 ```
 
+Să clonăm un repository cu algoritmi de sortare:
+
+``` bash
+student@uso:~$ mkdir workspace
+student@uso:~$ cd workspace
+student@uso:~/workspace$ git clone https://github.com/TheAlgorithms/C.git
+student@uso:~/workspace$ cd C
+```
+
 La o primă vedere, `find` poate părea complex și intimidant, dar lucrurile stau foarte simplu.
 Folosim `find` cu sintaxa `find [starting-point] [expression]`, ca în exemplul de mai jos:
 
 ``` bash
+student@uso:~/workspace/C$ cd ../..
 student@uso:~$ find . -name "*search*"
-./C/searching
-./C/searching/linear_search.c
-./C/searching/other_binary_search.c
-./C/searching/binary_search.c
-./C/searching/modified_binary_search.c
-./C/searching/jump_search.c
-./C/searching/interpolation_search.c
-./C/searching/fibonacci_search.c
-./C/searching/ternary_search.c
-./C/searching/pattern_searc h
-./C/searching/pattern_search/naive_search.c
-./C/searching/pattern_search/boyer_moore_search.c
-./C/searching/pattern_search/rabin_karp_search.c
-./C/data_structures/binary_trees/binary_search_tree.c
+./workspace/C/searching
+./workspace/C/searching/linear_search.c
+./workspace/C/searching/other_binary_search.c
+./workspace/C/searching/binary_search.c
+./workspace/C/searching/modified_binary_search.c
+./workspace/C/searching/jump_search.c
+./workspace/C/searching/interpolation_search.c
+./workspace/C/searching/fibonacci_search.c
+./workspace/C/searching/ternary_search.c
+./workspace/C/searching/pattern_searc h
+./workspace/C/searching/pattern_search/naive_search.c
+./workspace/C/searching/pattern_search/boyer_moore_search.c
+./workspace/C/searching/pattern_search/rabin_karp_search.c
+./workspace/C/data_structures/binary_trees/binary_search_tree.c
 ```
 
 În exemplul de mai sus observă că am folosit ca **starting-point** `.` (căutarea pleacă din directorul curent), iar ca **expression** `-name "*search*"`.
@@ -732,6 +751,7 @@ student@uso:~$ find . -name "*search*"
 Utilitarul `find` folosește o expresie compusă pentru căutare.
 În exemplul anterior am folosit opțiunea `-name PATTERN`.
 Exact ca în cazul utilitarului `locate`, **PATTERN** poate folosi sintaxa globbing, așa cum am făcut în exemplul de mai sus `"*search*"`.
+Există mai multe opțiuni pentru căutarea cu `find`, prezente în manual.
 
 :::note
 Atunci când folosim sintaxa globbing, trebuie să fim atenți să încadrăm **PATTERN** între `"` (ghilimele), așa cum am făcut în exemplul de mai sus.
