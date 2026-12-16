@@ -5,14 +5,14 @@ O aplicație care rulează, adică folosește resursele sistemului pentru a exec
 Atunci când pornim o aplicație, se creează un proces; atunci când oprim aplicația sau când își încheie execuția, ne referim la încheierea execuției procesului.
 
 Procesul este pornit dintr-un fișier executabil care conține codul (instrucțiunile) și datele aplicației.
-Fișierul executabil este un **program**.
+Fișierul executabil este un **program** și mai este numit și **imaginea procesului**.
 Spunem că procesul este un program aflat în execuție[^1].
 
 ### Identificarea fișierului executabil al unei aplicații
 
 Fișierul executabil al unei aplicații este încărcat în memoria sistemului și codul este executat; din acest moment spunem că aplicația **rulează**.
 
-De exemplu, aplicația Firefox (browser web) are asociat fișierul executabil `/usr/bin/firefox`; aplicația Vim (editor) are asociat fișierul executabil `/usr/bin/vim`; aplicația LibreOffice (suită office) are asociat fișierul executabil `/usr/bin/libreoffice`.
+De exemplu, aplicația Firefox (browser web) are asociat fișierul executabil `/usr/bin/firefox`; aplicația Vim (editor) are asociat fișierul executabil `/usr/bin/vim`; aplicația LibreOffice (suită office) are asociat fișierul executabil `/usr/bin/libreoffice`; aplicația nano (editor de text) are asociat fișierul executabil `/usr/bin/nano`.
 Putem identifica fișierul executabil al unei aplicații folosind comanda `which`, urmată de comanda pentru pornirea aplicației ca mai jos:
 
 ``` bash
@@ -316,19 +316,53 @@ Mesajul `Killed` este afișat atunci când un proces primește semnalul `SIGKILL
     Porniți o aplicație `transmission-gtk`.
     Omorâți aceste procese folosind utilitarul `kill`.
 
+4.  Porniți o aplicație `vim`.
+    Porniți o aplicație `htop`.
+    Porniți o aplicație `firefox`.
+    Omorâți aceste procese folosind utilitarul `kill` într-o singură comandă.
+
+:::note
+Observați cum Firefox a pornit multiple procese pentru o singură pagină.
+Firefox folosește o caracteristică numită multiprocesare: în loc să ruleze totul într-un singur proces, diferite componente ale browserului sunt împărțite în procese separate.
+:::
+
 #### Exercițiu: Proces abuziv
 
-Folosiți scriptul `cpu_hog` din directorul de suport pentru a porni un proces care consumă mult procesor. Îl porniți folosind o comandă de forma:
+Creați un fișier `cpu_hog` cu următorul conținut:
 
 ``` bash
+#!/bin/bash
+
+(
+nohup dd if=/dev/zero of=/dev/null bs=8M > /dev/null 2>&1 &
+)
+```
+
+Folosiți scriptul `cpu_hog` pentru a porni un proces care consumă mult procesor.
+Îl porniți folosind o comandă de forma:
+
+``` bash
+$ chmod +x cpu_hog
 $ ./cpu_hog
 ```
 
 Scriptul `cpu_hog` pornește un proces care execută o buclă infinită.
 
-Observați, cu ajutorul comenzii `top`, că procesorul este încărcat.
-Identificați procesul cel mai consumator de resurse și omorâți-l.
-Observați, cu ajutorul comenzii `top`, că acum procesorul nu mai este încărcat.
+Observați, cu ajutorul comenzii `top` sau `htop`, că procesorul este încărcat.
+Identificați procesul cel mai consumator de resurse și omorâți-l (uitați-vă după comanda care a declanșat procesul).
+Observați, tot cu ajutorul comenzii `top` sau `htop`, că acum procesorul nu mai este încărcat.
+
+:::note
+Dăm `chmod +x cpu_hog` pentru a putea **executa** scriptul `cpu_hog`.
+**Nu** trebuie să o dăm de fiecare dată când rulăm scriptul, o dată este suficient.
+:::
+
+:::note
+După rulare, promptul de comandă nu va reapărea imediat și nu se va afișa nimic în terminal.
+Acest lucru este normal.
+Scriptul rulează în fundal (background) și lucrează activ.
+Continuați cu următorul pas.
+:::
 
 ------------------------------------------------------------------------
 

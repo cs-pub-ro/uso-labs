@@ -12,7 +12,7 @@ Utilizatorul poate porni aplicațiile folosind interfața grafică (*Graphical U
 
 #### Reminder: Pornirea aplicațiilor din interfața grafică
 
-Am prezentat informații despre pornirea și oprirea aplicațiilor grafice în `basic_start_stop_apps`.
+Am prezentat informații despre pornirea și oprirea aplicațiilor grafice în **Laboratorul 1: Acomodarea în Linux**.
 Am văzut că o aplicație grafică poate fi pornită în două moduri:
 
 1.  Folosind iconuri în interfața grafică.
@@ -27,8 +27,8 @@ Am văzut că o aplicație grafică poate fi pornită în două moduri:
 #### Exerciții
 
 1.  Porniți o aplicație browser de fișiere (*file browser*) folosind `Alt+F2`.
-    În Ubuntu 18.04 GNOME, browserul de sistem de fișiere este **Nautilus**, identificat de șirul (comanda) `nautilus`.
-2.  Porniți aplicația **LibreOffice**, identificată de șirul (comanda) `libreoffice`, folosind `Alt+F2`.
+    În Ubuntu 22.04 GNOME, browserul de sistem de fișiere este **Nautilus**, identificat de șirul (comanda) `nautilus`.
+2.  Porniți aplicația **Settings**, identificată de șirul (comanda) `gnome-control-center`, folosind `Alt+F2`.
 3.  Porniți aplicația `ls` (de listare a conținutului unui director în linia de comandă (CLI)) folosind `Alt+F2`.
     Observați că nu este afișat nimic.
     Acest lucru se întâmplă pentru că aplicația `ls` nu are interfață grafică; are sens să fie rulată doar din linia de comandă.
@@ -56,8 +56,8 @@ Oprim aplicația Firefox:
 #### Exerciții
 
 1.  La fel ca mai sus, porniți o aplicație browser de fișiere (*file browser*) folosind linia de comandă.
-    În Ubuntu 18.04 GNOME, browserul de sistem de fișiere este `nautilus`.
-2.  Porniți aplicația LibreOffice folosind linia de comandă.
+    În Ubuntu 22.04 GNOME, browserul de sistem de fișiere este `nautilus`.
+2.  Porniți aplicația Settings folosind linia de comandă.
 
 #### Menținerea accesului la terminal
 
@@ -90,10 +90,10 @@ Adică urmăm pașii:
 
 În acest mod, avem aplicația **Firefox** în rulare și avem acces la terminal să introducem noi comenzi.
 
-**Exercițiu**: Folosiți pașii de mai sus pentru a porni și aplicația **LibreOffice** din linie de comandă și a menține accesul la terminal.
+**Exercițiu**: Folosiți pașii de mai sus pentru a porni și aplicația **Settings** din linie de comandă și a menține accesul la terminal.
 
 :::note
-Vom afla mai multe despre background și suspendarea proceselor în `app_install_run_signal`.
+Vom afla mai multe despre background și suspendarea proceselor în secțiunea **Rularea aplicațiilor**.
 
 :::
 
@@ -102,8 +102,8 @@ Vom afla mai multe despre background și suspendarea proceselor în `app_install
 Porniți aplicațiile grafice:
 
 - Gedit (identificată de șirul `gedit`), editor
-- Mines (identificată de șirul `gnome-mines`), joc de tip Minesweeper
-- ToDo (identificată de șirul `gnome-todo`), aplicație de gestiune de taskuri / todo-uri
+- Calculator (identificată de șirul `gnome-calculator`), calculator basic
+- Trash (identificată de șirul `nautilus trash://`), coș de gunoi
 
 Porniți fiecare aplicație în două moduri:
 
@@ -272,7 +272,7 @@ student@uso:~$ sudo apt update
 student@uso:~$ sudo apt -y install inkscape
 ```
 
-Vom detalia instalarea aplicațiilor în `app_install_install_uninstall`.
+Vom detalia instalarea aplicațiilor în secțiunea **Instalarea și dezinstalarea aplicațiilor**.
 
 :::
 
@@ -331,7 +331,7 @@ Realizați următoarele:
 [^2]: Pentru anumite aplicații, combinația de taste `Ctrl+c` poate să nu funcționeze.
     În acest caz, putem folosi combinația de taste `Ctrl+\`, mai puternică.
     Dacă nici `Ctrl+\` nu funcționează, va trebui să trimitem aplicației un semnal mai puternic care să o oprească.
-    Vom discuta despre semnale în `app_install_run_signal`.
+    Vom discuta despre semnale în secțiunea **Oprirea proceselor. Semnale**.
 
 [^3]: De exemplu, folosind o conexiune SSH.
     Vom prezenta SSH în secțiunea TODO.
