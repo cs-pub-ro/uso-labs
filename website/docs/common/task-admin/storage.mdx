@@ -1,25 +1,25 @@
 # Gestionarea spațiului de stocare partajat
 
-:::note
+:::warning
 Pentru a parcurge această secțiune este recomandat să descărcați ultima versiune a respository-ului laboratorului.
-Pentru a descărca ultima versiune a repository-ului, rulați comanda `git pull` în directorul `~/uso-lab/labs/10-tasks-admin/lab-containers/`.
+Pentru a descărca ultima versiune a repository-ului, rulați comanda `git pull` în directorul `~/uso-lab/labs/09-task-admin/lab-container/`.
 
 Infrastructura laboratorului este bazată pe containere Docker ale căror imagini vor fi generate pe propriul calculator.
-Dacă nu aveți deja instalat Docker Engine pe sistem, scriptul `~/uso-lab/labs/10-tasks-admin/lab-containers/lab_prepare.sh` vă va instala aplicația.
+Dacă nu aveți deja instalat Docker Engine pe sistem, scriptul `~/uso-lab/labs/09-task-admin/lab-container/lab_prepare.sh` vă va instala aplicația.
 
-După ce ați terminat de lucrat, vă recomandăm să opriți containerele rulând comanda `./lab-prepare.sh delete` în directorul `~/uso-lab/labs/10-tasks-admin/lab-containers/`.
+După ce ați terminat de lucrat, vă recomandăm să opriți containerele rulând comanda `./lab_prepare.sh delete` în directorul `~/uso-lab/labs/09-task-admin/lab-container/`.
 
 :::
 
 O componentă importantă a mediului de lucru este spațiul de stocare.
 Cu toate că vom rula aplicații pe serverul de la distanță, avem nevoie de acces la spațiul de stocare al acestuia, deoarece vrem ca, într-un final, să urmărim rezultatul procesării și, eventual, să îl analizăm folosind utilitare grafice dedicate.
 O altă nevoie pe care o avem este editarea codului la distanță, deoarece majoritatea programatorilor folosesc IDE-uri în mediu grafic, care nu pot rula mereu eficient de la distanță.
-Soluția la aceste nevoi este să partajăm spațiul de stocare între serverul `remote` și stația `local` de pe care lucrăm.
+Soluția la această nevoie este să partajăm spațiul de stocare între serverul `remote` și stația `local` de pe care lucrăm.
 
 ## Stocare partajată folosind SSHFS
 
-:::note
-Pentru rularea acestui demo, rulați în directorul `~/uso.git/labs/03-user/lab-containers/` comanda `./lab_prepare.sh install remote` și comanda `./lab_prepare.sh install ssh-server`.
+:::warning
+Pentru rularea acestui demo, rulați în directorul `~/uso-lab/labs/09-task-admin/lab-container/` comanda `./lab_prepare.sh install remote` și comanda `./lab_prepare.sh install ssh-server`.
 Pentru a ne conecta la infrastructura pentru această secțiune, vom folosi comanda `./lab_prepare.sh connect local`.
 
 :::
@@ -76,8 +76,8 @@ Atunci când vom opri stația, sistemul de fișiere va fi demontat.
 
 ### Exercițiu: Montarea temporară a unui sistem de fișiere
 
-1.  Montați temporar ierarhia de fișiere `/` de pe stația `10.11.11.2` în directorul local `/mnt/vol1`.
-2.  Montați temporar ierarhia de fișiere `/home/student` de pe stația `10.11.11.2` în directorul local `/mnt/vol2`.
+1.  Montați temporar sistemul de fișiere cu rădăcina în directorul `/` de pe stația `10.11.11.2` în directorul `/mnt/vol1`.
+2.  Montați temporar sistemul de fișiere cu rădăcina în directorul `/home/student` de pe stația `10.11.11.2` în directorul `/mnt/vol2`.
 
 ### Montarea persistentă a unui sistem de fișiere
 
@@ -178,8 +178,8 @@ Vom face acest lucru accesând linkul afișat de aplicație.
 
 ### Exercițiu: Stocarea partajată folosind Dropbox
 
-:::note
-Pentru rezolvarea acestui exercițiu, rulați în directorul `~/uso.git/labs/03-user/lab-containers/` comanda `./lab_prepare.sh install dropbox`.
+:::warning
+Pentru rezolvarea acestui exercițiu, rulați în directorul `~/uso-lab/labs/09-task-admin/lab-container/` comanda `./lab_prepare.sh install dropbox`.
 Pentru a ne conecta la infrastructura pentru această secțiune, vom folosi comanda `./lab_prepare.sh connect dropbox`.
 Aplicația dropbox este deja descărcată, trebuie doar să o porniți.
 

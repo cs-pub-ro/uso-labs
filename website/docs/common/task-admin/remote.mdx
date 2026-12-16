@@ -1,13 +1,13 @@
 # Conectarea la workstation
 
-:::note
+:::warning
 Pentru a parcurge această secțiune este recomandat să descărcați ultima versiune a respository-ului laboratorului.
-Pentru a descărca ultima versiune a repository-ului, rulați comanda `git pull` în directorul `~/uso-lab/labs/10-tasks-admin/lab-containers/`.
+Pentru a descărca ultima versiune a repository-ului, rulați comanda `git pull` în directorul `~/uso-lab/labs/09-task-admin/lab-container/`.
 
 Infrastructura laboratorului este bazată pe containere Docker ale căror imagini vor fi generate pe propriul calculator.
-Dacă nu aveți deja instalat Docker Engine pe sistem, scriptul `~/uso-lab/labs/10-tasks-admin/lab-containers/lab_prepare.sh` va instala aplicația.
+Dacă nu aveți deja instalat Docker Engine pe sistem, scriptul `~/uso-lab/labs/09-task-admin/lab-container/lab_prepare.sh` va instala aplicația.
 
-După ce ați terminat de lucrat, vă recomandăm să opriți containerele rulând comanda `./lab-prepare.sh delete` în directorul `~/uso-lab/labs/10-tasks-admin/lab-containers/`.
+După ce ați terminat de lucrat, vă recomandăm să opriți containerele rulând comanda `./lab_prepare.sh delete` în directorul `~/uso-lab/labs/09-task-admin/lab-container/`.
 
 :::
 
@@ -24,13 +24,13 @@ Nu vom aborda soluția bazată pe DDNS, deoarece aceasta presupune că avem o ad
 
 ## Problema adreselor IP private
 
-:::note
-Pentru rularea acestui demo, rulați în directorul `~/uso.git/labs/03-user/lab-containers/` comanda `./lab_prepare.sh install remote` și comanda `./lab_prepare.sh install local`
+:::warning
+Pentru rularea acestui demo, rulați în directorul `~/uso-lab/labs/09-task-admin/lab-container/` comanda `./lab_prepare.sh install remote` și comanda `./lab_prepare.sh install local`
 Pentru a ne conecta la infrastructura pentru această secțiune, vom folosi comanda `./lab_prepare.sh connect` având ca parametru numele mașinii la care vrem să ne conectăm, `local` sau `remote`.
 
 :::
 
-Adresele IPv4 au fost proiectate pentru a fi identificatori unici în Internet pentru stații, așa cum este prezentat în capitolul `network_connection_internet`.
+Adresele IPv4 au fost proiectate pentru a fi identificatori unici în Internet pentru stații, așa cum este prezentat în capitolul **Configurarea sistemului**.
 Acestea pot să identifice maxim $`2^{32}`$ stații în Internet.
 Însă acum există mai multe dispozitive conectate la Internet decât există adrese IPv4 care se pot asigna pe dispozitive.
 
@@ -50,10 +50,10 @@ Nicio adresă IP din intervalele de mai sunt nu poate fi accesată direct din In
 
 În această subsecțiune vom lucra cu 2 stații care sunt distribuite în felul următor:
 
-- `local`, reprezintă stația "locală", adică laptopul de pe care ne-am conecta, dacă ar fi vorba de un scenariu real; are o singură interfață de rețea cu adresa IP `10.10.10.3`;
-- `remote`, reprezintă workstationul la care vrem să ne conectăm; are o singură interfață cu adresa IP `10.11.11.3`.
+- `local`, reprezintă stația "locală", adică laptopul de pe care ne-am conecta, dacă ar fi vorba de un scenariu real; are o singură interfață de rețea cu adresa IP `10.11.11.3`;
+- `remote`, reprezintă workstationul la care vrem să ne conectăm; are o singură interfață cu adresa IP `10.10.10.3`.
 
-Vom verifica conectivitatea cu stația `remote` de pe stația `local` folosind comanda `ping` (am introdus utilitarul `ping` în secțiunea `network_connection_internet_ping`).
+Vom verifica conectivitatea cu stația `remote` de pe stația `local` folosind comanda `ping` (am introdus utilitarul `ping` în capitolul **Configurarea sistemului**).
 
 ```
 root@local:~# ping -c 2 10.10.10.3
@@ -75,8 +75,15 @@ rtt min/avg/max/mdev = 8.588/8.806/9.024/0.218 ms
 Rezultatul primei rulări a comenzii `ping` arată că nu avem conectivitate între stația `local` și stația `remote`.
 Totuși, am testat și conectivitatea cu o altă adresă IP din Internet (în cazul acesta folosind adresa IP a stației `fep.grid.pub.ro` - cu adresa IP 141.85.241.99);
 cu aceasta am putut să comunicăm, deci nu este o problemă de conectare la Internet.
+Pentru a recapitula funcționalitatea utilitarului `ping`, revizitați capitolul **Configurarea sistemului**.
 
 ## Conectarea prin VPN
+
+:::warning
+Pentru acest demo vom lucra pe stația `remote`.
+Pentru a ne conecta la stația `remote` vom rula comanda `./lab_prepare.sh connect remote` în directorul `~/uso-lab/labs/09-task-admin/lab-container/`.
+
+:::
 
 O primă soluție pentru conectarea la o stație care folosește o adresă IP privată o reprezintă serviciile de tip VPN (*Virtual Private Network*).
 Acestea conectează două stații care în mod fizic nu sunt conectate la aceeași rețea.
@@ -149,17 +156,17 @@ Pentru instalarea aplicației Hamachi vom descărca și instala manual pachetul.
 Vom folosi comanda `wget` pentru a descărca pachetul:
 
 ```
-root@remote:~# wget https://www.vpn.net/installers/logmein-hamachi_2.1.0.203-1_amd64.deb
---2021-01-05 15:49:15--  https://www.vpn.net/installers/logmein-hamachi_2.1.0.203-1_amd64.deb
-Resolving www.vpn.net (www.vpn.net)... 64.95.128.197, 64.95.128.199
-Connecting to www.vpn.net (www.vpn.net)|64.95.128.197|:443... connected.
+root@remote:~# wget https://vpn.net/installers/logmein-hamachi_2.1.0.203-1_amd64.deb
+--2023-01-12 12:44:34--  https://vpn.net/installers/logmein-hamachi_2.1.0.203-1_amd64.deb
+Resolving vpn.net (vpn.net)... 173.199.52.250
+Connecting to vpn.net (vpn.net)|173.199.52.250|:443... connected.
 HTTP request sent, awaiting response... 200 OK
-Length: 1613102 (1.5M) [application/vnd.debian.binary-package]
-Saving to: 'logmein-hamachi_2.1.0.203-1_amd64.deb'
+Length: 1613102 (1,5M) [application/vnd.debian.binary-package]
+Saving to: ‘logmein-hamachi_2.1.0.203-1_amd64.deb’
 
-logmein-hamachi_2.1.0.203-1_amd64 100%[==========================================================>]   1.54M  4.14MB/s    in 0.4s
+logmein-hamachi_2.1.0.203-1_a 100%[==============================================>]   1,54M   479KB/s    in 3,3s    
 
-2021-01-05 15:49:16 (4.14 MB/s) - 'logmein-hamachi_2.1.0.203-1_amd64.deb' saved [1613102/1613102]
+2023-01-12 12:44:38 (479 KB/s) - ‘logmein-hamachi_2.1.0.203-1_amd64.deb’ saved [1613102/1613102]
 
 root@remote:~# dpkg -i logmein-hamachi_2.1.0.203-1_amd64.deb
 Selecting previously unselected package logmein-hamachi.
@@ -271,12 +278,12 @@ Pentru folosirea unui VPN privat este nevoie să avem o stație în Internet la 
 Putem obține acces la astfel de stații cumpărând acces la o mașină virtuală de la un serviciu de hosting, cum ar fi AWS, DigitalOcean, Microsoft Azure sau Linode.
 
 Odată ce am obținut o stație cu o adresă IP publică, este nevoie să configurăm un serviciu de VPN.
-Pentru aceasta putem folosi infrastructura pe care am prezentat-o în secțiunea `network_connection`, infrastructură care pornește un server OpenVPN.
+Pentru aceasta putem folosi infrastructura pe care am prezentat-o în capitolul **Configurarea sistemului**, infrastructură care pornește un server OpenVPN.
 
 ## Conectarea folosind un tunel SSH
 
-:::note
-Pentru rularea acestui demo, rulați în directorul `~/uso.git/labs/10-task-admin/lab-containers/` comanda `./lab_prepare.sh install ssh-server`.
+:::warning
+Pentru rularea acestui demo, rulați în directorul `~/uso-lab/labs/09-task-admin/lab-container/` comanda `./lab_prepare.sh install ssh-server`.
 Pentru a ne conecta la infrastructura pentru această secțiune, vom folosi comanda `./lab_prepare.sh connect` având ca parametrul numele mașinii la care vrem să ne conectăm, `local`, `remote` sau `ssh-server`.
 
 :::
@@ -293,11 +300,11 @@ Dezavantajul acestei abordări este că necesită accesul la un server terț car
 În această subsecțiune vom lucra cu 3 stații care sunt distribuite în felul următor:
 
 - `local`, reprezintă stația "locală", adică laptopul de pe care ne-am conecta, dacă ar fi vorba de un scenariu real;
-  are o singură interfață de rețea cu adresa IP `10.10.10.3`;
+  are o singură interfață de rețea cu adresa IP `10.11.11.3`;
 - `remote`, reprezintă workstationul la care vrem să ne conectăm;
-  are o singură interfață cu adresa IP `10.11.11.3`;
+  are o singură interfață cu adresa IP `10.10.10.3`;
 - `ssh-server`, reprezintă serverul terț prin care ne vom conecta ca să ajungem la workstation;
-  această stație are două interfețe conectate la ea, cu adresele IP `10.10.10.2` și `10.11.11.2`, dar în realitate aceasta ar avea o singură placă de rețea.
+  această stație are două interfețe conectate la ea, cu adresele IP `10.11.11.2` și `10.10.10.2`, dar în realitate aceasta ar avea o singură placă de rețea.
 
 Stațiile `local` și `remote` nu au conectivitate între ele, dar au conectivitate la stația `ssh-server`, deoarece sunt fiecare în rețea cu stația.
 
@@ -310,7 +317,7 @@ Stațiile `local` și `remote` nu au conectivitate între ele, dar au conectivit
 ### Inițializarea tunelului SSH
 
 Primul pas necesar pentru conectarea la o stație prin tunel SSH este inițializarea tunelului.
-Când inițializăm tunelul acesta va deschide portul `4242` pe stația `ssh-server` de la adresa `10.11.11.2`, astfel încât mesajele trimise către portul `4242` vor fi trimise către portul `22` de pe stația `remote` , stația de pe care inițializăm tunelul SSH.
+Când inițializăm tunelul acesta va deschide portul `4242` pe stația `ssh-server` de la adresa `10.10.10.2`, astfel încât mesajele trimise către portul `4242` vor fi trimise către portul `22` de pe stația `remote` , stația de pe care inițializăm tunelul SSH.
 Vom folosi utilizatorul `root` și parola `root` pentru a ne conecta.
 
 Pentru a deschide tunelul vom folosi comanda următoare:
@@ -355,7 +362,7 @@ tcp6       0      0 :::22                   :::*                    LISTEN      
 ```
 
 Cât timp această fereastră rămâne deschisă, tunelul va fi activ.
-Vom prezenta în secțiunea `task_admin_services_config_custom` cum să rulăm această comandă în afara terminalului și cum să ne asigurăm că tunelul este mereu deschis.
+Vom prezenta în secțiunea `Definirea unui serviciu personalizat` cum să rulăm această comandă în afara terminalului și cum să ne asigurăm că tunelul este mereu deschis.
 
 ### Folosirea tunelului SSH
 
