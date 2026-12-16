@@ -23,28 +23,31 @@ Vom folosi *tar* pentru arhivare și *zip* pentru arhivare comprimată.
 Arhivele sunt utile atunci când vrem să trimitem pe mail sau să încărcăm pe un site o ierarhie de fișiere și directoare.
 Pe scurt, atunci când vrem să agregăm totul într-un singur fișier. Acesta poate fi transmis foarte ușor și ulterior dezarhivat.
 
-Creăm o arhivă cu fișierele `înregistrare_lab01.mov`, `înregistrare_lab02.mov`, `înregistrare_lab03.mov` numită `înregistrări.tar` folosind utilitarul `tar`:
+Creăm o arhivă cu fișierele `inregistrare_lab01.mp4`, `inregistrare_lab02.mp4`, `inregistrare_lab03.mp4` numită `inregistrari.tar` folosind utilitarul `tar`:
 
 ``` bash
-student@uso:~$ ls -lh
-total 9.0M
--rw-r--r-- 1 student student 5.0M Aug 19 11:55 înregistrare_lab01.mov
--rw-r--r-- 1 student student 3.0M Aug 19 11:55 înregistrare_lab02.mov
--rw-r--r-- 1 student student 1.0M Aug 19 11:55 înregistrare_lab03.mov
-student@uso:~$ tar cvf înregistrări.tar înregistrare_lab01.mov înregistrare_lab02.mov înregistrare_lab03.mov
-înregistrare_lab01.mov
-înregistrare_lab02.mov
-înregistrare_lab03.mov
-student@uso:~$ ls -lh
+student@uso:~$ cd ~/archive
+student@uso:~/archive$ ls -lh
+total 15M
+-rw-r--r-- 1 student student 6.8M oct 11 02:23 inregistrare_lab01.mp4
+-rw-r--r-- 1 student student 2.5M oct 11 02:23 inregistrare_lab02.mp4
+-rw-r--r-- 1 student student 4.8M oct 11 02:23 inregistrare_lab03.mp4
+-rw-r--r-- 1 student student 391K oct 11 02:23 inregistrare_lab04.mp4
+student@uso:~/archive$ tar cvf inregistrari.tar inregistrare_lab01.mp4 inregistrare_lab02.mp4 inregistrare_lab03.mp4
+inregistrare_lab01.mp4
+inregistrare_lab02.mp4
+inregistrare_lab03.mp4
+student@uso:~/archive$ ls -lh
 total 19M
--rw-r--r-- 1 student student 5.0M Aug 19 11:55 înregistrare_lab01.mov
--rw-r--r-- 1 student student 3.0M Aug 19 11:55 înregistrare_lab02.mov
--rw-r--r-- 1 student student 1.0M Aug 19 11:55 înregistrare_lab03.mov
--rw-r--r-- 1 student student 9.1M Aug 19 11:56 înregistrări.tar
+-rw-r--r-- 1 student student 14M  oct 13 23:39 inregistrari.tar
+-rw-r--r-- 1 student student 6.8M oct 11 02:23 inregistrare_lab01.mp4
+-rw-r--r-- 1 student student 2.5M oct 11 02:23 inregistrare_lab02.mp4
+-rw-r--r-- 1 student student 4.8M oct 11 02:23 inregistrare_lab03.mp4
+-rw-r--r-- 1 student student 391K oct 11 02:23 inregistrare_lab04.mp4
 ```
 
 Observăm cum după comanda de creare a arhivei *tar* am verificat corectitudinea operației.
-Avem acum în directorul curent arhiva `înregistrări.tar`.
+Avem acum în directorul curent arhiva `inregistrari.tar`.
 
 Având trei fișiere pe care vrem să le arhivăm, folosim utilitarul `tar` împreună cu parametrii următori:
 
@@ -52,19 +55,19 @@ Având trei fișiere pe care vrem să le arhivăm, folosim utilitarul `tar` împ
 - v: afișează detalii despre operație (verbose);
 - f: folosește arhiva dată ca parametru (în cazul de față, numele ei).
 
-Arhiva nou creată ocupă 9.1 MB.
-Fișierele ce compun arhiva ocupă 5MB, 3MB respectiv 1MB.
+Arhiva nou creată ocupă 14 MB.
+Fișierele ce compun arhiva ocupă 6.8MB, 2.5MB respectiv 4.8MB.
 
 Fișierul de tipul *tar* nou creat nu ocupă mai puțin spațiu; din contră, ocupă mai mult spațiu din cauza metadatelor[^1] fișierului.
 
 Verificăm tipul fișierului folosind utilitarul `file`.
 
 ``` bash
-student@uso:~$ file înregistrări.tar
-înregistrări.tar: POSIX tar archive (GNU)
+student@uso:~/archive$ file inregistrari.tar
+inregistrari.tar: POSIX tar archive (GNU)
 ```
 
-Fișierul `înregistrări.tar` este o arhivă de tip *tar*.
+Fișierul `inregistrari.tar` este o arhivă de tip *tar*.
 
 #### Exerciții - creare arhive
 
@@ -80,17 +83,17 @@ Fișierul `înregistrări.tar` este o arhivă de tip *tar*.
 
 #### Afișarea conținutului arhivelor
 
-Pentru ușurința de stocare și transmitere, un coleg ne-a transmis toate înregistrările laboratoarelor filmate de el, într-o arhivă.
+Pentru ușurința de stocare și transmitere, un coleg ne-a transmis toate inregistrarile laboratoarelor filmate de el, într-o arhivă.
 Noi vrem să vedem conținutul acestei arhive.
 Putem să vedem ce fișiere conține, fără a o deschide.
 
 Facem acest lucru folosind utilitarul `tar`:
 
 ``` bash
-student@uso:~$ tar tf înregistrări.tar
-înregistrare_lab01.mov
-înregistrare_lab02.mov
-înregistrare_lab03.mov
+student@uso:~/archive$ tar tf inregistrari.tar
+inregistrare_lab01.mp4
+inregistrare_lab02.mp4
+inregistrare_lab03.mp4
 ```
 
 Pentru a vizualiza arhiva **fără** dezarhivare am folosit opțiunea `t`.
@@ -107,12 +110,13 @@ Avem deja o arhivă de tip *tar* și vrem să extragem ierarhia din ea.
 
 În momentul în care dezarhivăm un fișier de tip *tar*, fișierele din cadrul arhivei vor fi create în directorul curent (dacă nu se specifică altfel).
 Cu alte cuvinte, ierarhia de fișiere pe care am arhivat-o se păstrează, iar în momentul dezarhivării aceasta va arăta la fel ca înainte de arhivare.
-Pentru a vedea mai clar efectul operației de dezarhivare, ștergem fișierele `înregistrare_lab01.mov`, `înregistrare_lab02.mov`, `înregistrare_lab03.mov`, adică fișierele care se află în arhiva `înregistrări.tar`.
+Pentru a vedea mai clar efectul operației de dezarhivare, ștergem fișierele `inregistrare_lab01.mp4`, `inregistrare_lab02.mp4`, `inregistrare_lab03.mp4`, adică fișierele care se află în arhiva `inregistrari.tar`.
 
 ``` bash
-student@uso:~$ rm înregistrare_lab01.mov înregistrare_lab02.mov înregistrare_lab03.mov
-student@uso:~$ ls
-înregistrări.tar
+student@uso:~/archive$ rm inregistrare_lab01.mp4 inregistrare_lab02.mp4 inregistrare_lab03.mp4
+student@uso:~/archive$ ls
+inregistrari.tar
+inregistrare_lab04.mp4
 ```
 
 Am verificat că fișierele nu mai există.
@@ -120,16 +124,17 @@ Am verificat că fișierele nu mai există.
 În continuare extragem fișierele din arhivă folosind `tar`:
 
 ``` bash
-student@uso:~$ tar xvf înregistrări.tar
-înregistrare_lab01.mov
-înregistrare_lab02.mov
-înregistrare_lab03.mov
-student@uso:~$ ls -lh
-total 19M
--rw-r--r-- 1 student student 5.0M Aug 19 11:55 înregistrare_lab01.mov
--rw-r--r-- 1 student student 3.0M Aug 19 11:55 înregistrare_lab02.mov
--rw-r--r-- 1 student student 1.0M Aug 19 11:55 înregistrare_lab03.mov
--rw-r--r-- 1 student student 9.1M Aug 19 12:04 înregistrări.tar
+student@uso:~/archive$ tar xvf inregistrari.tar
+inregistrare_lab01.mp4
+inregistrare_lab02.mp4
+inregistrare_lab03.mp4
+student@uso:~/archive$ ls -lh
+total 29M
+-rw-rw-r-- 1 student student  14M oct 13 23:39 inregistrari.tar
+-rw-r--r-- 1 student student 6.8M oct 11 02:23 inregistrare_lab01.mp4
+-rw-r--r-- 1 student student 2.5M oct 11 02:23 inregistrare_lab02.mp4
+-rw-r--r-- 1 student student 4.8M oct 11 02:23 inregistrare_lab03.mp4
+-rw-r--r-- 1 student student 391K oct 11 02:23 inregistrare_lab04.mp4
 ```
 
 Pentru dezarhivare am folosit următorii parametri ai utilitarului `tar`:
@@ -140,48 +145,49 @@ Pentru dezarhivare am folosit următorii parametri ai utilitarului `tar`:
 
 #### Extragerea arhivelor la o cale specifică
 
-Avem următorul scenariu: am descărcat scheletul de temă de la facultate, acesta se află în directorul `~/Downloads`, iar noi vrem să îl dezarhivăm în directorul `~/facultate/uso/teme/`.
-
-Sau am descărcat în `~/Downloads/` de la un prieten o arhivă cu înregistrările video ale laboratoarelor.
-Vrem să le dezarhivăm în directorul `~/facultate/uso/laboratoare/video/`.
+Avem următorul scenariu: am descărcat în `~/archive` de la un prieten o arhivă cu inregistrarile video ale laboratoarelor.
+Vrem să le dezarhivăm în directorul `~/archive/dezarhivare/tar`.
 
 Creăm un director `dezarhivare/tar` și extragem arhiva acolo folosind `tar`:
 
 ``` bash
-student@uso:~$ ls -l
-total 18436
--rw-r--r-- 1 student student 5242880 Aug 19 11:55 înregistrare_lab01.mov
--rw-r--r-- 1 student student 3145728 Aug 19 11:55 înregistrare_lab02.mov
--rw-r--r-- 1 student student 1048576 Aug 19 11:55 înregistrare_lab03.mov
--rw-r--r-- 1 student student 9439088 Aug 19 12:04 înregistrări.tar
-student@uso:~$ mkdir -p dezarhivare/tar
-student@uso:~$ tree -F
+student@uso:~/archive$ ls -l
+total 28808
+-rw-rw-r-- 1 student student 14551040 oct 13 23:39 inregistrari.tar
+-rw-r--r-- 1 student student  7032579 oct 11 02:23 inregistrare_lab01.mp4
+-rw-r--r-- 1 student student  2528132 oct 11 02:23 inregistrare_lab02.mp4
+-rw-r--r-- 1 student student  4979963 oct 11 02:23 inregistrare_lab03.mp4
+-rw-r--r-- 1 student student   399418 oct 11 02:23 inregistrare_lab04.mp4
+student@uso:~/archive$ mkdir -p dezarhivare/tar
+student@uso:~/archive$ tree
 .
-|-- dezarhivare/
-|   ``-- tar/
-|-- înregistrare_lab01.mov
-|-- înregistrare_lab02.mov
-|-- înregistrare_lab03.mov
-``-- înregistrări.tar
-
-2 directories, 4 files
-student@uso:~$ tar xvf înregistrări.tar --directory dezarhivare/tar/
-înregistrare_lab01.mov
-înregistrare_lab02.mov
-înregistrare_lab03.mov
-student@uso:~$ tree -F
+|-- dezarhivare
+|   ``-- tar
+|-- inregistrare_lab01.mp4
+|-- inregistrare_lab02.mp4
+|-- inregistrare_lab03.mp4
+|-- inregistrare_lab04.mp4
+``-- inregistrari.tar
+ 
+2 directories, 5 files
+student@uso:~/archive$ tar xvf inregistrari.tar --directory dezarhivare/tar/
+inregistrare_lab01.mp4
+inregistrare_lab02.mp4
+inregistrare_lab03.mp4
+student@uso:~/archive$ tree
 .
-|-- dezarhivare/
-|   ``-- tar/
-|       |-- înregistrare_lab01.mov
-|       |-- înregistrare_lab02.mov
-|       ``-- înregistrare_lab03.mov
-|-- înregistrare_lab01.mov
-|-- înregistrare_lab02.mov
-|-- înregistrare_lab03.mov
-``-- înregistrări.tar
-
-2 directories, 7 files
+|-- dezarhivare
+|   ``-- tar
+|       |-- inregistrare_lab01.mp4
+|       |-- inregistrare_lab02.mp4
+|       ``-- inregistrare_lab03.mp4
+|-- inregistrare_lab01.mp4
+|-- inregistrare_lab02.mp4
+|-- inregistrare_lab03.mp4
+|-- inregistrare_lab04.mp4
+``-- inregistrari.tar
+ 
+2 directories, 8 files
 ```
 
 Observăm că după crearea directoarelor și după extragerea arhivelor am verificat corectitudinea operațiilor.
@@ -191,19 +197,20 @@ După cum observăm în exemplu de mai sus, pentru a extrage fișierele către o
 Putem extrage un singur fișier fără să fim obligați să dezarhivăm tot, folosind comanda `tar xvf` astfel:
 
 ``` bash
-student@uso:~$ rm înregistrare_lab01.mov înregistrare_lab02.mov înregistrare_lab03.mov
-student@uso:~$ ls
-dezarhivare  înregistrări.tar
-student@uso:~$ tar xvf înregistrări.tar înregistrare_lab01.mov
-înregistrare_lab01.mov
-student@uso:~$ ls -l
+student@uso:~/archive$ rm inregistrare_lab01.mp4 inregistrare_lab02.mp4 inregistrare_lab03.mp4
+student@uso:~/archive$ ls
+dezarhivare  inregistrari.tar inregistrare_lab04.mp4
+student@uso:~/archive$ tar xvf inregistrari.tar inregistrare_lab01.mp4
+inregistrare_lab01.mp4
+student@uso:~/archive$ ls -l
 total 14344
-drwxr-xr-x 3 student student    4096 Aug 19 12:15 dezarhivare
--rw-r--r-- 1 student student 5242880 Aug 19 11:55 înregistrare_lab01.mov
--rw-r--r-- 1 student student 9439088 Aug 19 12:04 înregistrări.tar
+drwxr-xr-x 3 student student    4096  oct 11 12:15 dezarhivare
+-rw-rw-r-- 1 student student 14551040 oct 13 23:39 inregistrari.tar
+-rw-r--r-- 1 student student  7032579 oct 11 02:23 inregistrare_lab01.mp4
+-rw-r--r-- 1 student student   399418 oct 11 02:23 inregistrare_lab04.mp4
 ```
 
-Am extras doar fișierul `înregistrare_lab01.mov` din arhiva `înregistrări.tar`.
+Am extras doar fișierul `inregistrare_lab01.mp4` din arhiva `inregistrari.tar`.
 
 :::note
 Observăm cum după comenzile de ștergere și dezarhivare am verificat corectitudinea operațiilor.
@@ -211,7 +218,7 @@ Este extrem de util acest lucru.
 
 :::
 
-Am pus ca ultim parametru numele fișierului (`înregistrare_lab01.mov`).
+Am pus ca ultim parametru numele fișierului (`inregistrare_lab01.mp4`).
 
 #### Exerciții - extragerea (dezarhivarea) unei arhive
 
@@ -227,21 +234,21 @@ Am pus ca ultim parametru numele fișierului (`înregistrare_lab01.mov`).
 Adăugăm un nou fișier la arhivă folosind comanda `tar`, astfel:
 
 ``` bash
-student@uso:~$ tar -tf înregistrări.tar
-înregistrare_lab01.mov
-înregistrare_lab02.mov
-înregistrare_lab03.mov
-student@uso:~$ tar rvf înregistrări.tar înregistrare_lab04.mov
-înregistrare_lab04.mov
-student@uso:~$ tar tf înregistrări.tar
-înregistrare_lab01.mov
-înregistrare_lab02.mov
-înregistrare_lab03.mov
-înregistrare_lab04.mov
+student@uso:~/archive$ tar -tf inregistrari.tar
+inregistrare_lab01.mp4
+inregistrare_lab02.mp4
+inregistrare_lab03.mp4
+student@uso:~/archive$ tar rvf inregistrari.tar inregistrare_lab04.mp4
+inregistrare_lab04.mp4
+student@uso:~/archive$ tar tf inregistrari.tar
+inregistrare_lab01.mp4
+inregistrare_lab02.mp4
+inregistrare_lab03.mp4
+inregistrare_lab04.mp4
 ```
 
-În primă fază am verificat că `înregistrare_lab04.mov` nu există în arhivă.
-În continuare am adăugat `înregistrare_lab04.mov` la arhivă folosind opțiunea `r`.
+În primă fază am verificat că `inregistrare_lab04.mp4` nu există în arhivă.
+În continuare am adăugat `inregistrare_lab04.mp4` la arhivă folosind opțiunea `r`.
 
 :::note
 Observăm cum după comanda de adăugare de fișier la arhivă, am verificat corectitudinea operației.
@@ -260,13 +267,17 @@ Am văzut mai sus că pentru a pune o ierarhie de fișiere într-unul singur, fo
 Pentru a reduce dimensiunea arhivei folosim utilitarul `tar` astfel:
 
 ``` bash
-student@uso:~$ tar -czvf inregistrari.tar.gz inregistrare_lab01.mov inregistrare_lab02.mov inregistrare_lab03.mov
-inregistrare_lab01.mov
-inregistrare_lab02.mov
-inregistrare_lab03.mov
-student@uso:~$ ls -l
--rw-r--r-- 1 student student   9441280 Sep 29 04:51 inregistrari.tar
--rw-r--r-- 1 student student   9439133 Oct 12 18:55 inregistrari.tar.gz
+student@uso:~/archive$ tar xvf inregistrari.tar inregistrare_lab02.mp4 inregistrare_lab03.mp4
+inregistrare_lab02.mp4
+inregistrare_lab03.mp4
+student@uso:~/archive$ tar -czvf inregistrari.tar.gz inregistrare_lab01.mp4 inregistrare_lab02.mp4 inregistrare_lab03.mp4
+inregistrare_lab01.mp4
+inregistrare_lab02.mp4
+inregistrare_lab03.mp4
+student@uso:~/archive$ ls -l
+-rw-rw-r-- 1 student student 14551040 oct 13 23:39 inregistrari.tar
+-rw-rw-r-- 1 student student 14516779 oct 14 00:00 inregistrari.tar.gz
+...
 ```
 
 Am folosit următorii parametri:
@@ -291,19 +302,20 @@ Arhivarea este similară cu cea prezentată în subsecțiunea [Arhivare - tar](#
 Putem crea o arhivă folosind utilitarul `zip`, astfel:
 
 ``` bash
-student@uso:~$ zip înregistrări.zip înregistrare_lab01.mov înregistrare_lab02.mov înregistrare_lab03.mov
-  adding: înregistrare_lab01.mov (deflated 0%)
-  adding: înregistrare_lab02.mov (deflated 0%)
-  adding: înregistrare_lab03.mov (deflated 0%)
-student@uso:~$ ls -lh
-total 26M
-drwxr-xr-x 3 student student 4.0K Aug 19 12:15 dezarhivare
--rw-r--r-- 1 student student 5.0M Aug 19 11:55 înregistrare_lab01.mov
--rw-r--r-- 1 student student 3.0M Aug 19 11:55 înregistrare_lab02.mov
--rw-r--r-- 1 student student 1.0M Aug 19 11:55 înregistrare_lab03.mov
--rw-r--r-- 1 student student 7.0M Aug 19 12:35 înregistrare_lab04.mov
--rw-r--r-- 1 student student 9.1M Aug 19 17:56 înregistrări.tar
--rw-r--r-- 1 student student 9.1M Aug 19 17:54 înregistrări.zip
+student@uso:~/archive$ zip inregistrari.zip inregistrare_lab01.mp4 inregistrare_lab02.mp4 inregistrare_lab03.mp4
+  adding: inregistrare_lab01.mp4 (deflated 0%)
+  adding: inregistrare_lab02.mp4 (deflated 0%)
+  adding: inregistrare_lab03.mp4 (deflated 0%)
+student@uso:~/archive$ ls -lh
+total 56M
+drwxr-xr-x 3 student student 4.0K oct 11 12:15 dezarhivare
+-rw-rw-r-- 1 student student  14M oct 13 23:39 inregistrari.tar
+-rw-r--r-- 1 student student 6.8M oct 11 02:23 inregistrare_lab01.mp4
+-rw-r--r-- 1 student student 2.5M oct 11 02:23 inregistrare_lab02.mp4
+-rw-r--r-- 1 student student 4.8M oct 11 02:23 inregistrare_lab03.mp4
+-rw-r--r-- 1 student student 391K oct 11 02:23 inregistrare_lab04.mp4
+-rw-rw-r-- 1 student student  14M oct 14 00:00 inregistrari.tar.gz
+-rw-rw-r-- 1 student student  14M oct 14 00:11 inregistrari.zip
 ```
 
 Sintaxa este în felul următor: `zip numele_arhivă.zip ierarhia_de_fișiere`
@@ -321,22 +333,23 @@ Mai sus afișarea dimensiunii este în format *human-readable* adică în *MegaB
 Afișăm dimensiunea în octeți:
 
 ``` bash
-student@uso:~$ ls -l
--rw-r--r-- 1 student student 9441280 Sep 29 04:51 înregistrări.tar
--rw-r--r-- 1 student student 9439072 Sep 29 04:51 înregistrări.zip
+student@uso:~/archive$ ls -l
+-rw-rw-r-- 1 student student 14551040 oct 13 23:39 inregistrari.tar
+-rw-rw-r-- 1 student student 14517242 oct 14 00:11 inregistrari.zip
+...
 ```
 
-Arhiva `tar` are 9441280 octeți, iar arhiva `zip` are 9439072.
+Arhiva `tar` are 14551040 octeți, iar arhiva `zip` are 14517242.
 Observăm o mică diferență între cele două, varianta `zip` fiind mai mică.
 
 Mergem mai departe cu un experiment.
 Facem arhivare și comprimare a ierarhiei de directoare `/usr/bin` și comparăm dimensiunea:
 
 ``` bash
-student@uso:~$ ls -l
+student@uso:~/archive$ ls -l
 -rw-r--r-- 1 student student 100679680 Sep 29 04:46 usr_bin.tar
 -rw-r--r-- 1 student student  87282498 Sep 29 04:46 usr_bin.zip
-student@uso:~$ ls -lh
+student@uso:~/archive$ ls -lh
 -rw-r--r-- 1 student student 97M Sep 29 04:46 usr_bin.tar
 -rw-r--r-- 1 student student 84M Sep 29 04:46 usr_bin.zip
 ```
@@ -361,11 +374,11 @@ Pentru o mai bună înțelegere a comenzii de creare a arhivelor, inspectați ma
 Putem vizualiza conținutul arhivei astfel:
 
 ``` bash
-student@uso:~$ zip -sf înregistrări.zip
+student@uso:~/archive$ zip -sf inregistrari.zip
 Archive contains:
-  înregistrare_lab01.mov
-  înregistrare_lab02.mov
-  înregistrare_lab03.mov
+  inregistrare_lab01.mp4
+  inregistrare_lab02.mp4
+  inregistrare_lab03.mp4
 ```
 
 Pentru a vizualiza arhiva **fără** dezarhivare folosim opțiunea `-sf` (prescurtare de la *show-files*).
@@ -379,58 +392,48 @@ Pentru a vizualiza arhiva **fără** dezarhivare folosim opțiunea `-sf` (prescu
 
 În momentul în care dezarhivăm un fișier de tip *zip*, fișierele din cadrul arhivei vor fi create în directorul curent (dacă nu se specifică altfel).
 Cu alte cuvinte, ierarhia de fișiere pe care am arhivat-o se păstrează, iar în momentul dezarhivării aceasta va arăta la fel ca înainte de arhivare.
-Pentru a vedea mai clar efectul operației de dezarhivare, ștergem fișierele `înregistrare_lab01.mov`, `înregistrare_lab02.mov`, `înregistrare_lab03.mov`, adică fișierele care se află în arhiva *înregistrări.zip*.
+Pentru a vedea mai clar efectul operației de dezarhivare, ștergem fișierele `inregistrare_lab01.mp4`, `inregistrare_lab02.mp4`, `inregistrare_lab03.mp4`, adică fișierele care se află în arhiva *inregistrari.zip*.
 
 ``` bash
-student@uso:~$ ls -l
-total 29708
-drwxr-xr-x 3 student student    4096 Aug 19 12:15 dezarhivare
--rw-r--r-- 1 student student 5242880 Aug 19 11:55 înregistrare_lab01.mov
--rw-r--r-- 1 student student 3145728 Aug 19 11:55 înregistrare_lab02.mov
--rw-r--r-- 1 student student 1048576 Aug 19 11:55 înregistrare_lab03.mov
--rw-r--r-- 1 student student 7340032 Aug 19 12:35 înregistrare_lab04.mov
--rw-r--r-- 1 student student 9441280 Aug 19 17:56 înregistrări.tar
--rw-r--r-- 1 student student 4195250 Aug 19 18:00 înregistrări.zip
-student@uso:~$ rm înregistrări.zip
-```
-
-În primă instanță, ștergem arhiva `înregistrări.zip`.
-În continuare, recreăm arhiva `înregistrări.zip` și ștergem fișierele `înregistrare_lab01.mov`, `înregistrare_lab02.mov`, `înregistrare_lab03.mov`:
-
-``` bash
-student@uso:~$ zip înregistrări.zip înregistrare_lab01.mov înregistrare_lab02.mov  înregistrare_lab03.mov
-  adding: înregistrare_lab01.mov (deflated 0%)
-  adding: înregistrare_lab02.mov (deflated 0%)
-  adding: înregistrare_lab03.mov (deflated 0%)
-student@uso:~$ ls -l
+student@uso:~/archive$ ls -l
+total 57168
+drwxr-xr-x 3 student student    4096 oct 11 12:15 dezarhivare
+-rw-rw-r-- 1 student student 14551040 oct 13 23:39 inregistrari.tar
+-rw-rw-r-- 1 student student 14164824 oct 13 23:39 inregistrari.tar.gz
+-rw-r--r-- 1 student student  7032579 oct 11 02:23 inregistrare_lab01.mp4
+-rw-r--r-- 1 student student  2528132 oct 11 02:23 inregistrare_lab02.mp4
+-rw-r--r-- 1 student student  4979963 oct 11 02:23 inregistrare_lab03.mp4
+-rw-r--r-- 1 student student   399418 oct 11 02:23 inregistrare_lab04.mp4
+-rw-rw-r-- 1 student student 14517242 oct 14 00:11 inregistrari.zip
+student@uso:~/archive$ rm inregistrare_lab01.mp4 inregistrare_lab02.mp4  inregistrare_lab03.mp4
+student@uso:~/archive$ ls -l
 total 34828
-drwxr-xr-x 3 student student    4096 Aug 19 12:15 dezarhivare
--rw-r--r-- 1 student student 5242880 Aug 19 11:55 înregistrare_lab01.mov
--rw-r--r-- 1 student student 3145728 Aug 19 11:55 înregistrare_lab02.mov
--rw-r--r-- 1 student student 1048576 Aug 19 11:55 înregistrare_lab03.mov
--rw-r--r-- 1 student student 7340032 Aug 19 12:35 înregistrare_lab04.mov
--rw-r--r-- 1 student student 9441280 Aug 19 17:56 înregistrări.tar
--rw-r--r-- 1 student student 9439072 Aug 19 18:02 înregistrări.zip
-student@uso:~$ rm înregistrare_lab01.mov înregistrare_lab02.mov  înregistrare_lab03.mov
+drwxr-xr-x 3 student student    4096 oct 11 12:15 dezarhivare
+-rw-r--r-- 1 student student 7340032 oct 11 12:35 inregistrare_lab04.mp4
+-rw-r--r-- 1 student student 9441280 oct 11 17:56 inregistrari.tar
+-rw-r--r-- 1 student student 9406659 oct 11 17:56 inregistrari.tar.gz
+-rw-r--r-- 1 student student 9439072 oct 11 18:02 inregistrari.zip
 ```
 
-În momentul de față avem doar arhiva *zip* și urmează să obținem fișierele cu înregistrari, folosind utilitarul `unzip`:
+Pentru a dezarhiva o arhivă folosim utilitarul `unzip`.
+Puteți observa că am șters fișierele existente înainte de extragere.
 
 ``` bash
-student@uso:~$ unzip înregistrări.zip
-Archive:  înregistrări.zip
-  inflating: înregistrare_lab01.mov
-  inflating: înregistrare_lab02.mov
-  inflating: înregistrare_lab03.mov
-student@uso:~$ ls -lh
-total 35M
-drwxr-xr-x 3 student student 4.0K Aug 19 12:15 dezarhivare
--rw-r--r-- 1 student student 5.0M Aug 19 11:55 înregistrare_lab01.mov
--rw-r--r-- 1 student student 3.0M Aug 19 11:55 înregistrare_lab02.mov
--rw-r--r-- 1 student student 1.0M Aug 19 11:55 înregistrare_lab03.mov
--rw-r--r-- 1 student student 7.0M Aug 19 12:35 înregistrare_lab04.mov
--rw-r--r-- 1 student student 9.1M Aug 19 17:56 înregistrări.tar
--rw-r--r-- 1 student student 9.1M Aug 19 18:02 înregistrări.zip
+student@uso:~/archive$ unzip inregistrari.zip
+Archive:  inregistrari.zip
+  inflating: inregistrare_lab01.mp4
+  inflating: inregistrare_lab02.mp4
+  inflating: inregistrare_lab03.mp4
+student@uso:~/archive$ ls -l
+total 57168
+drwxr-xr-x 3 student student    4096 oct 11 12:15 dezarhivare
+-rw-rw-r-- 1 student student 14551040 oct 13 23:39 inregistrari.tar
+-rw-rw-r-- 1 student student 14164824 oct 13 23:39 inregistrari.tar.gz
+-rw-r--r-- 1 student student  7032579 oct 11 02:23 inregistrare_lab01.mp4
+-rw-r--r-- 1 student student  2528132 oct 11 02:23 inregistrare_lab02.mp4
+-rw-r--r-- 1 student student  4979963 oct 11 02:23 inregistrare_lab03.mp4
+-rw-r--r-- 1 student student   399418 oct 11 02:23 inregistrare_lab04.mp4
+-rw-rw-r-- 1 student student 14517242 oct 14 00:11 inregistrari.zip
 ```
 
 :::note
@@ -438,34 +441,35 @@ Observăm cum după operațiile de ștergere și dezarhivare, verificăm corecti
 
 :::
 
-Pentru a dezarhiva o arhivă folosim utilitarul `unzip`.
-Observați că am șters fișierele existente înainte de extragere.
-
 Putem extrage fișierele către o anumită cale:
 
 ``` bash
-student@uso:~$ mkdir dezarhivare/zip
-student@uso:~$ unzip înregistrări.zip -d dezarhivare/zip/
-Archive:  înregistrări.zip
-  inflating: dezarhivare/zip/înregistrare_lab01.mov
-  inflating: dezarhivare/zip/înregistrare_lab02.mov
-  inflating: dezarhivare/zip/înregistrare_lab03.mov
-student@uso:~$ tree -F
+student@uso:~/archive$ mkdir dezarhivare/zip
+student@uso:~/archive$ unzip inregistrari.zip -d dezarhivare/zip/
+Archive:  inregistrari.zip
+  inflating: dezarhivare/zip/inregistrare_lab01.mp4
+  inflating: dezarhivare/zip/inregistrare_lab02.mp4
+  inflating: dezarhivare/zip/inregistrare_lab03.mp4
+student@uso:~/archive$ tree
 .
-|-- dezarhivare/
-|   |-- tar/
-|   ``-- zip/
-|       |-- înregistrare_lab01.mov
-|       |-- înregistrare_lab02.mov
-|       ``-- înregistrare_lab03.mov
-|-- înregistrare_lab01.mov
-|-- înregistrare_lab02.mov
-|-- înregistrare_lab03.mov
-|-- înregistrare_lab04.mov
-|-- înregistrări.tar
-``-- înregistrări.zip
-
-3 directories, 9 files
+|-- dezarhivare
+|   |-- tar
+|   |   |-- inregistrare_lab01.mp4
+|   |   |-- inregistrare_lab02.mp4
+|   |   ``-- inregistrare_lab03.mp4
+|   ``-- zip
+|       |-- inregistrare_lab01.mp4
+|       |-- inregistrare_lab02.mp4
+|       ``-- inregistrare_lab03.mp4
+|-- inregistrare_lab01.mp4
+|-- inregistrare_lab02.mp4
+|-- inregistrare_lab03.mp4
+|-- inregistrare_lab04.mp4
+|-- inregistrari.tar
+|-- inregistrari.tar.gz
+``-- inregistrari.zip
+ 
+3 directories, 13 files
 ```
 
 :::note
@@ -478,27 +482,26 @@ Am folosit comanda `unzip -d destinație` pentru a extrage o arhivă *zip* la ca
 Putem dezarhiva *un singur* fișier/director din toată arhiva:
 
 ``` bash
-student@uso:~$ rm înregistrare_lab03.mov
-student@uso:~$ ls -lh
-total 34M
-drwxr-xr-x 4 student student 4.0K Aug 19 18:05 dezarhivare
--rw-r--r-- 1 student student 5.0M Aug 19 11:55 înregistrare_lab01.mov
--rw-r--r-- 1 student student 3.0M Aug 19 11:55 înregistrare_lab02.mov
--rw-r--r-- 1 student student 7.0M Aug 19 12:35 înregistrare_lab04.mov
--rw-r--r-- 1 student student 9.1M Aug 19 17:56 înregistrări.tar
--rw-r--r-- 1 student student 9.1M Aug 19 18:02 înregistrări.zip
-student@uso:~$ unzip înregistrări.zip înregistrare_lab03.mov
-Archive:  înregistrări.zip
-inflating: înregistrare_lab03.mov
-student@uso:~$ ls -lh
-total 35M
-drwxr-xr-x 4 student student 4.0K Aug 19 18:05 dezarhivare
--rw-r--r-- 1 student student 5.0M Aug 19 11:55 înregistrare_lab01.mov
--rw-r--r-- 1 student student 3.0M Aug 19 11:55 înregistrare_lab02.mov
--rw-r--r-- 1 student student 1.0M Aug 19 11:55 înregistrare_lab03.mov
--rw-r--r-- 1 student student 7.0M Aug 19 12:35 înregistrare_lab04.mov
--rw-r--r-- 1 student student 9.1M Aug 19 17:56 înregistrări.tar
--rw-r--r-- 1 student student 9.1M Aug 19 18:02 înregistrări.zip
+student@uso:~/archive$ rm inregistrare_lab03.mp4
+student@uso:~/archive$ ls -lh
+total 48M
+drwxr-xr-x 4 student student 4.0K oct 11 18:05 dezarhivare
+-rw-rw-r-- 1 student student  14M oct 13 23:39 inregistrari.tar
+-rw-r--r-- 1 student student 6.8M oct 11 02:23 inregistrare_lab01.mp4
+-rw-r--r-- 1 student student 2.5M oct 11 02:23 inregistrare_lab02.mp4
+-rw-r--r-- 1 student student 391K oct 11 02:23 inregistrare_lab04.mp4
+-rw-rw-r-- 1 student student  14M oct 14 00:11 inregistrari.zip
+student@uso:~/archive$ unzip inregistrari.zip inregistrare_lab03.mp4
+Archive:  inregistrari.zip
+inflating: inregistrare_lab03.mp4
+student@uso:~/archive$ ls -lh
+drwxr-xr-x 4 student student 4.0K oct 11 18:05 dezarhivare
+-rw-rw-r-- 1 student student  14M oct 13 23:39 inregistrari.tar
+-rw-r--r-- 1 student student 6.8M oct 11 02:23 inregistrare_lab01.mp4
+-rw-r--r-- 1 student student 2.5M oct 11 02:23 inregistrare_lab02.mp4
+-rw-r--r-- 1 student student 4.8M oct 11 02:23 inregistrare_lab03.mp4
+-rw-r--r-- 1 student student 391K oct 11 02:23 inregistrare_lab04.mp4
+-rw-rw-r-- 1 student student  14M oct 14 00:11 inregistrari.zip
 ```
 
 :::note
@@ -521,14 +524,14 @@ Puteți observa că am extras un singur fișier punând ca ultim parametru numel
 Putem adăuga un nou fișier la arhivă folosind comanda `zip -u`:
 
 ``` bash
-student@uso:~$ zip -u înregistrări.zip înregistrare_lab04.mov
-  adding: înregistrare_lab04.mov (deflated 0%)
-student@uso:~$ zip -sf înregistrări.zip
+student@uso:~/archive$ zip -u inregistrari.zip inregistrare_lab04.mp4
+  adding: inregistrare_lab04.mp4 (deflated 0%)
+student@uso:~/archive$ zip -sf inregistrari.zip
 Archive contains:
-  înregistrare_lab01.mov
-  înregistrare_lab02.mov
-  înregistrare_lab03.mov
-  înregistrare_lab04.mov
+  inregistrare_lab01.mp4
+  inregistrare_lab02.mp4
+  inregistrare_lab03.mp4
+  inregistrare_lab04.mp4
 Total 4 entries (16777216 bytes)
 ```
 
@@ -537,7 +540,7 @@ Observăm cum după comanda de adăugare de fișier la arhivă, am verificat cor
 
 :::
 
-În exemplul de mai sus am adăugat `înregistrare_lab04.mov` la arhivă.
+În exemplul de mai sus am adăugat `inregistrare_lab04.mp4` la arhivă.
 
 #### Exerciții - adăugarea unui fișier în arhivă
 

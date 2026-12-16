@@ -13,15 +13,19 @@ Linux ne oferă două utilitare, `locate` și `find`, care pot fi de ajutor în 
 Găsim toate fișierele de configurare ale serviciului `ssh` de pe sistem folosind comanda `find`:
 
 ``` bash
-student@uso:~/comenzi$ find / -iname "*ssh*conf"
+student@uso:~$ mkdir comenzi
+student@uso:~$ cd comenzi/
+student@uso:~/comenzi$ sudo find / -iname "*ssh*conf"
 /usr/share/upstart/sessions/ssh-agent.conf
 /usr/lib/tmpfiles.d/sshd.conf
 /etc/init/ssh.conf
 ```
 
 Am căutat în calea `/` (*root*) orice fișier ce conține `ssh` și se termină cu `conf`.
+Am folosit comanda `sudo` pentru că suntem un utilizator neprivilegiat și nu putem căuta în directorul (*root*).
 
-Utilitarul `find` caută în ierarhia de fișiere care începe de la calea dată ca parametru în jos. În cazul nostru, de la `/` (root) în jos, adică în tot sistemul de fișiere.
+Utilitarul `find` caută în ierarhia de fișiere care începe de la calea dată ca parametru în jos.
+În cazul nostru, de la `/` (root) în jos, adică în tot sistemul de fișiere.
 
 Mai multe informații și exemple de utilizări vom vedea în capitolul `Îmbunătățirea lucrului în linia de comandă`.
 
@@ -54,13 +58,18 @@ student@uso:~/comenzi$ locate "*ssh*conf"
 Actualizăm baza de date folosind `updatedb` și apoi căutăm fișierul de configurare cu utilitarul `locate`.
 Răspunsul comenzii este instant.
 
+Acum ne dorim să găsim toate arhivele de tip `tar` de pe stația noastră.
+Vom folosi iar utilitarul `locate` alături de șirul de caractere `*.tar`.
+
 ``` bash
 student@uso:~$ locate *.tar
-/home/student/inregistrari.tar
+/home/student/archive/inregistrari.tar
 /home/student/usr_bin.tar
 ```
 
 Am folosit utilitarul `locate` să căutăm în tot sistemul orice fișier se termină cu `.tar`.
+Acesta este un presupus output al utilitarului `locate`.
+Au fost găsite arhivele `inregistrari.tar` și `usr_bin.tar` pe care le aveam în sistemul de fișiere de la secțiunea anterioară.
 
 Găsim mai multe informații și exemple în capitolul `Îmbunătățirea lucrului în linia de comandă`.
 
@@ -87,6 +96,7 @@ $ echo $PATH
 
 Variabila `PATH` are patru căi din sistem, despărțite de caracterul `:`.
 Astfel, sistemul verifică dacă utilitarul este prezent în calea `/usr/local/bin`; dacă nu-l găsește, merge la următoarea cale: `/usr/bin`; dacă nu-l găsește, merge la următoarea cale: `/bin`; dacă nu-l găsește, merge la ultima cale: `/usr/games`.
+Dacă nu-l găsește nici acolo, va apărea în shell-ul curent un mesaj de eroare.
 
 :::note
 Un utilitar poate fi la mai multe căi din PATH, dar va fi executat utilitarul din cea mai din stânga cale (prima, dacă nu a doua, etc.).
