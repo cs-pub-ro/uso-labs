@@ -8,14 +8,14 @@ Este important de precizat faptul că encodarea **nu ascunde/securizează** info
 
 Folosind comanda **base64** fără niciun parametru putem să encodăm un text.
 
-``` bash
+``` shell-session
 student@uso:~$ echo -n "Base64 is not encryption!" | base64
 QmFzZTY0IGlzIG5vdCBlbmNyeXB0aW9uIQ==
 ```
 
 Utilizând parametrul **-d** putem decoda un text encodat.
 
-``` bash
+``` shell-session
 student@uso:~$ echo -n "QmFzZTY0IGlzIG5vdCBlbmNyeXB0aW9uIQ==" | base64 -d
 Base64 is not encryption!
 ```

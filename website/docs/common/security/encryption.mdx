@@ -19,7 +19,7 @@ Adică ele vor putea fi ulterior **decriptate**.
 
 Folosind utilitarul **openssl** putem să criptăm conținutul unui fișier.
 
-``` bash
+``` shell-session
 student@uso:~$ echo -n "plaintext content" > plaintext_file.txt
 student@uso:~$ openssl aes-256-cbc -in plaintext_file.txt -out encrypted_file.enc -pass pass:"uso rules"
 student@uso:~$ ls
@@ -28,7 +28,7 @@ encrypted_file.enc  plaintext_file.txt
 
 Utilizând parametrul **-d** putem decripta fișierul `encrypted_file.enc`.
 
-``` bash
+``` shell-session
 student@uso:~$ openssl aes-256-cbc -d -in encrypted_file.enc -out decrypted_file.txt -pass pass:"uso rules"
 student@uso:~$ cat decrypted_file.txt
 plaintext content

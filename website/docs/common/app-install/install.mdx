@@ -88,7 +88,7 @@ Dacă nu ar fi fost instalat, am fi accesat intrarea din imagine și apoi am fi 
 
 În linia de comandă, folosim utilitarul `apt` pentru a instala pachetul `inkscape`:
 
-``` bash
+``` shell-session
 student@uso:~$ sudo apt update
 [sudo] password for student:
 Hit:1 http://ro.archive.ubuntu.com/ubuntu bionic InRelease
@@ -114,7 +114,7 @@ Din acest motiv, cele două comenzi de mai sus sunt prefixate de comanda `sudo`.
 Avem nevoie de un player video și știm că [VLC](https://www.videolan.org/vlc/index.html) este unul dintre cele mai folosite playere.
 Pentru a-l folosi pe sistem, instalăm pachetul `vlc`:
 
-``` bash
+``` shell-session
 student@uso:~$ sudo apt install vlc
 [sudo] password for student:
 [...]
@@ -137,7 +137,7 @@ Pentru a monitoriza sistemul și procesele sistemului, putem folosi utilitarele 
 Utilitarul Glances rulează tot în linia de comandă și oferă o interfață mai complexă a sistemului, utilă mai ales pentru administratorii de sisteme.
 Instalăm pachetul `glances`:
 
-``` bash
+``` shell-session
 student@uso:~$ sudo apt install glances
 [...]
 Do you want to continue? [Y/n] Y
@@ -242,7 +242,7 @@ Pentru căutare, putem folosi interfața grafică a managerului de pachete, ca �
 
 În linia de comandă putem folosi șirul de căutare ca argument pentru comanda `apt search`:
 
-``` bash
+``` shell-session
 student@uso:~$ apt search e-book
 Sorting... Done
 Full Text Search... Done
@@ -258,7 +258,7 @@ fbreader/bionic 0.12.10dfsg2-2 amd64
 
 Putem folosi șirul de căutare `e-book manager` pentru a simplifica rezultatele obținute:
 
-``` bash
+``` shell-session
 student@uso:~$ apt search e-book manager
 Sorting... Done
 Full Text Search... Done
@@ -387,7 +387,7 @@ Dacă dorim actualizarea individuală a unui pachet, putem folosi interfața gra
 
 Altfel, putem folosi o comandă precum:
 
-``` bash
+``` shell-session
 student@uso:~$ sudo apt install inkscape
 [sudo] password for student:
 Reading package lists... Done
@@ -410,7 +410,7 @@ De obicei, utilizatorul va folosi interfața grafică în momentul primirii unei
 
 Pentru actualizarea sistemului din interfața în linia de comandă, vom folosi o comandă precum:
 
-``` bash
+``` shell-session
 student@uso:~$ sudo apt update
 [...]
 student@uso:~$ sudo apt upgrade
@@ -440,7 +440,7 @@ Această confirmare necesită intervenția utilizatorului.
 Utilizatorul poate opta să nu mai fie cerută confirmarea sau poate să considere adăugarea unei comenzi într-un script neinteractiv.
 Pentru aceasta, se poate folosi opțiunea `-y` la comandă, ca mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ sudo apt install -y neofetch
 student@uso:~$ sudo apt remove -y neofetch
 student@uso:~$ sudo apt upgrade -y

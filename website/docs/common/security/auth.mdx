@@ -11,7 +11,7 @@ Astfel, folosind două (sau mai multe) tipuri de autentificare, micșorăm șans
 
 În Linux informațiile despre utilizatori sunt reținute în fișierul `/etc/passwd` care este citibil de către toți utilizatorii.
 
-``` bash
+``` shell-session
 student@uso-demo:~/securitate/stocks$ cat /etc/passwd
 root:x:0:0:root:/root:/bin/bash
 daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
@@ -50,7 +50,7 @@ Chiar dacă fișierul se numește `passwd` acesta nu conține informații confid
 
 Informațiile despre parole sunt reținute în fișierul `/etc/shadow` care este citibil doar de procese privilegiate.
 
-``` bash
+``` shell-session
 student@uso-demo:~/securitate/stocks$ sudo cat /etc/shadow
 root:$6$8esr1Ey5$giBB2WfjBlEp2COdj.HO1J0vHA8Tm/n15.yA2d81GkgDnlezY84tCSK5uOWby/IuZYupYfIanj0ernAiPueoi/:16760:0:99999:7:::
 daemon:*:16760:0:99999:7:::
@@ -89,7 +89,7 @@ Observăm că în fișierul `/etc/shadow` parolele sunt reținute ca rezumat, nu
 
 Există diverse utilitare pentru generale de parole; cel mai uzual este utilitarul `pwgen`:
 
-``` bash
+``` shell-session
 student@uso-demo:~/securitate/stocks$ pwgen
 kiloo3Th uPh2goh5 Xae2xah9 ixu0fiaY Sai7oowa ohCh7aid nohBah8n Xiedae2f
 yoh6GaeJ IoPhae9f ooX6oquu Uangu7sh miu4ohC5 IeLah6Ea chieP3ra eir4Aevo
@@ -117,7 +117,7 @@ Observăm că am generat 160 parole a câte 8 caractere fiecare.
 
 În continuare generăm 2 parole a câte 17 caractere fiecare:
 
-``` bash
+``` shell-session
 student@uso-demo:~/securitate/stocks$ pwgen 17 2
 if5aerai1uc2giuJ1 maiTeiwahm9loo0li
 ```
@@ -126,7 +126,7 @@ Primul parametru se referă la numărul de caractere pentru fiecare parolă și 
 
 Putem adăuga complexitate parolelor pentru a fi mai sigure, folosind parametrul `-sync`:
 
-``` bash
+``` shell-session
 student@uso-demo:~/securitate/stocks$ pwgen -c 17 2
 yephaet5Heeh0IeYi choh2OuThu0ieGh0j
 student@uso-demo:~/securitate/stocks$ pwgen -nc 17 2

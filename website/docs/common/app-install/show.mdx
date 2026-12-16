@@ -9,7 +9,7 @@ Atunci când afișăm aplicațiile instalate, vedem dacă o aplicație este abse
 
 Dacă folosim `apt` pentru gestiunea pachetelor, folosim comanda de mai jos pentru afișarea pachetelor instalate:
 
-``` bash
+``` shell-session
 student@uso:~$ dpkg -l '*' | grep ^ii
 ii  accountsservice                            0.6.45-1ubuntu1                                  amd64        query and manipulate user account information
 ii  acl                                        2.2.52-3build1                                   amd64        Access control list utilities
@@ -32,7 +32,7 @@ Ca să afișăm doar pachetele instalate, filtrăm rezultatul cu ajutorul comenz
 Același lucru îl putem obține folosind comanda `apt list` ca mai jos.
 Doar că e o comandă mai nouă, marcată în manual ca `work-in-progress`; motiv pentru care, pe moment, preferăm folosirea comenzii `dpkg -l` ca mai sus.
 
-``` bash
+``` shell-session
 student@uso:~$ apt list --installed
 Listing...
 accountsservice/bionic,now 0.6.45-1ubuntu1 amd64 [installed]
@@ -51,7 +51,7 @@ alacarte/bionic,bionic,now 3.11.91-3 all [installed,automatic]
 
 Pentru afișarea pachetelor Snap instalate, folosim comanda:
 
-``` bash
+``` shell-session
 student@uso:~$ snap list
 Name                  Version                     Rev   Tracking         Publisher   Notes
 core                  16-2.46.1                   9993  latest/stable    canonical✓  core

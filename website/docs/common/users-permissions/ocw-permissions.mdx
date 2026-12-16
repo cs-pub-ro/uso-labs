@@ -34,7 +34,7 @@ Ordinea în care se aplică aceste permisiuni este următoarea:
 
 Pentru a inspecta permisiunile și deținătorii unui anumit director sau fișier folosim comanda ls, împreună cu argumentul `-l`.
 
-```bash
+```shell-session
 student@uso:~$ ls -l /home/student
 total 56
 drwxr-xr-x  2 student student 4096 aug  6 17:41 Desktop
@@ -53,7 +53,7 @@ drwxr-xr-x 14 student student 4096 aug 20 20:57 uso.git
 Dacă rulăm comanda pe un director, implicit se vor lista fișierele din director și nu vom vedea permisiunile acestuia.
 Pentru a vedea permisiunile directorului, putem folosi argumentul `-d` pentru comanda ls, împreună cu calea către director.
 
-```bash
+```shell-session
 student@uso:~$ ls -ld uso-lab.git/
 drwxr-xr-x 14 student student 4096 aug 20 20:57 uso-lab.git/
 ```
@@ -93,7 +93,7 @@ Permisiunile noi se pot specifica folosind comanda chmod, folosind oricare din c
     - Alfabetică: +/-[rwx] – o folosim de obicei atunci când dorim să modificăm o singură permisiune.
       De exemplu, ```+r``` permite accesul de citire, iar ```-w``` șterge accesul de scriere
 
-```bash
+```shell-session
 student@uso:~$ touch testfile.sh
 student@uso:~$ ls -l testfile.sh
 -rw-r--r-- 1 student student 0 sep 16 16:47 testfile.sh
@@ -104,7 +104,7 @@ Ne propunem să permitem execuția, folosind ambele metode.
 
 **#1**
 
-```bash
+```shell-session
 student@uso:~$ chmod +x testfile.sh
 student@uso:~$ ls -l testfile.sh
 -rwxr-xr-x 1 student student 0 sep 16 16:47 testfile.sh
@@ -116,7 +116,7 @@ student@uso:~$ ls -l testfile.sh
 
 **#2**
 
-```bash
+```shell-session
 student@uso:~$ ls -l testfile.sh
 -rw-r--r-- 1 student student 0 sep 16 16:47 testfile.sh
 student@uso:~$ chmod 755 testfile.sh

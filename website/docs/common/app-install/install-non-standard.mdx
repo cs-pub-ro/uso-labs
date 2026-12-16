@@ -47,7 +47,7 @@ Observăm că pachetul este proprietar (*proprietary*), adică nu este open sour
 Similar utilitarului `apt`, Snap oferă utilitarul `snap` pentru instalarea, dezinstalarea și gestiunea pachetelor în linia de comandă.
 Astfel, pentru a instala pachetul `pdftk` folosim comanda:
 
-``` bash
+``` shell-session
 student@uso:~$ sudo snap install pdftk
 [sudo] password for student:
 pdftk 2.02-4 from Scott Moser (smoser) installed
@@ -56,7 +56,7 @@ pdftk 2.02-4 from Scott Moser (smoser) installed
 Acum pachetul `pdftk` este instalat[^3].
 Un mod simplu de a verifica acest lucru este prin folosirea comenzii `pdftk`:
 
-``` bash
+``` shell-session
 student@uso:~$ pdftk
 SYNOPSIS
        pdftk <input PDF files | - | PROMPT>
@@ -93,7 +93,7 @@ Atunci când căutăm un anumit pachet Snap, avem două opțiuni:
 
 Pentru a valida instalarea pachetelor Snap, listăm pachetele instalate folosind comanda:
 
-``` bash
+``` shell-session
 student@uso:~$ snap list
 Name                  Version                     Rev   Tracking         Publisher   Notes
 core                  16-2.46.1                   9993  latest/stable    canonical✓  core
@@ -113,7 +113,7 @@ Comanda `snap list` afișează pachetele Snap instalate pe sistem și versiunea 
 
 Dacă dorim să afișăm informații despre un pachet Snap, indiferent dacă este instalat sau nu, folosim comanda:
 
-``` bash
+``` shell-session
 student@uso:~$ snap info rambox
 name:      rambox
 summary:   Rambox CE
@@ -127,7 +127,7 @@ contact:   https://github.com/ramboxapp/community-edition/issues
 
 Pentru a dezinstala un pachet Snap, folosim o comandă de forma:
 
-``` bash
+``` shell-session
 student@uso:~$ sudo snap remove pdftk
 [sudo] password for student:
 pdftk removed
@@ -171,7 +171,7 @@ Această opțiune duce la pornirea interfeței grafice de instalare a pachetului
 
 Alternativa este descărcarea pachetului și instalarea sa folosind comanda `dpkg`:
 
-``` bash
+``` shell-session
 student@uso:~$ sudo dpkg -i ~/Downloads/teams_1.3.00.16851_amd64.deb
 ```
 
@@ -189,7 +189,7 @@ Formatul oferit este al unei arhive sau al unui executabil sau al unui script de
 De exemplu, în cazul aplicației IDA, versiunea freeware a acesteia presupune descărcarea unui pachet specific (*custom*) de la [pagina de download IDA Freeware](https://www.hex-rays.com/products/ida/support/download_freeware/).
 Putem descărca acest pachet direct în linia de comandă, folosind utilitarul `wget`:
 
-``` bash
+``` shell-session
 student@uso:~/Downloads$ wget https://out7.hex-rays.com/files/idafree70_linux.run
 [...]
 2020-09-26 22:38:36 (11.8 MB/s) - ‘idafree70_linux.run’ saved [47645071/47645071]
@@ -197,7 +197,7 @@ student@uso:~/Downloads$ wget https://out7.hex-rays.com/files/idafree70_linux.ru
 
 Fișierul `idafree70_linux.run` a fost salvat în directorul curent, adică în `~/Downloads/`:
 
-``` bash
+``` shell-session
 student@uso:~/Downloads$ ls
 idafree70_linux.run  opensc-0.20.0  opensc-0.20.0.tar.gz
 ```
@@ -205,14 +205,14 @@ idafree70_linux.run  opensc-0.20.0  opensc-0.20.0.tar.gz
 Extensia `.run` a pachetului este un indiciu că acesta trebuie rulat în forma unui script.
 Înainte de a rula scriptul, trebuie să îi acordăm permisiuni de execuție folosind comanda `chmod`:
 
-``` bash
+``` shell-session
 student@uso:~/Downloads$ chmod a+x idafree70_linux.run
 ```
 
 În urma comenzii de mai sus, fișierul `idafree70_linux.run` este executabil[^4].
 Pentru rularea scriptului (și, astfel, instalarea pachetului) rulăm comanda:
 
-``` bash
+``` shell-session
 student@uso:~/Downloads$ sudo ./idafree70_linux.run
 ----------------------------------------------------------------------------
 Welcome to the IDA Freeware 7.0 Setup Wizard.
@@ -229,7 +229,7 @@ Setup has finished installing IDA Freeware 7.0 on your computer.
 În urma rulării comenzii de mai sus și furnizării răspunsurilor la întrebările din prompt, aplicația IDA este instalată în directorul `/opt/idafree-7.0`.
 Poate fi pornită folosind combinația de taste `Alt+F2` sau din linia de comandă:
 
-``` bash
+``` shell-session
 student@uso:~$ /opt/idafree-7.0/ida64
 ```
 

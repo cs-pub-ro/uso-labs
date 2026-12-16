@@ -6,26 +6,26 @@ Pentru a reduce timpul de brute-force al utilitarului **John** vom crea o listă
 
 Instalare **John The Ripper**
 
-``` bash
+``` shell-session
 student@uso:~$ sudo apt-get update
 student@uso:~$ sudo apt-get install john
 ```
 
 Copiem hash-urile parolelor în fișierul mypasswd.txt.
 
-``` bash
+``` shell-session
 student@uso:~$ sudo unshadow /etc/passwd /etc/shadow > mypasswd.txt
 ```
 
 Creăm o listă de cuvinte care ne-ar putea ajuta să ghicim parola unui calculator dintr-o universitate.
 
-``` bash
+``` shell-session
 student@uso:~$ echo -ne "school\nuniversity\nstudent" > wordlist.txt
 ```
 
 Rulăm utilitarul **John the Ripper**.
 
-``` bash
+``` shell-session
 student@uso:~$ john --wordlist=wordlist.txt mypasswd.txt
 Loaded 3 password hashes with 3 different salts (crypt, generic crypt(3) [?/64])
 Remaining 2 password hashes with 2 different salts
@@ -36,7 +36,7 @@ Session completed
 
 Pentru a vizualiza rezultatele rulăm următoarea comandă
 
-``` bash
+``` shell-session
 student@uso:~$ john --format=crypt mypasswd.txt
 [...]
 student@uso:~$ john --show mypasswd.txt

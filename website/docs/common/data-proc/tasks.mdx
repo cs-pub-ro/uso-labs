@@ -3,7 +3,7 @@
 Exercițiile de mai jos sunt aplicații practice ale noțiunilor și competențelor de prelucrare a datelor.
 Fișierele de suport pentru exerciții se găsesc în directorul `support/tasks/` din directorul acestui capitol:
 
-``` bash
+``` shell-session
 student@uso:~$ cd uso-lab-book/chapters/data-proc/support/tasks/
 
 student@uso:~/.../data-proc/support/tasks$ ls -F
@@ -16,7 +16,7 @@ Ne propunem să analizăm cursul valutar USD-EUR, prezentat la adresa [https://d
 
 Lucrăm în subdirectorul `01-exchange/`:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/tasks$ cd 01-exchange/
 
 student@uso:~/.../support/tasks/01-exchange$ ls -F
@@ -25,7 +25,7 @@ process_exchange.py*
 
 Pentru început, descărcăm fișierul CSV care cuprinde cursul valutar, folosind o comandă precum:
 
-``` bash
+``` shell-session
 student@uso:~/.../support/tasks/01-exchange$ wget https://proxy.hxlstandard.org/data/e6e27d/download/ECB_FX_USD-quote.csv
 [...]
 2021-08-28 12:11:38 (3.24 MB/s) - ‘ECB_FX_USD-quote.csv’ saved [3138594/3138594]
@@ -45,7 +45,7 @@ Ne dorim să aflăm următoarele informații:
 
 Pentru primele două informații, putem folosi one-linere:
 
-``` bash
+``` shell-session
 student@uso:~/.../support/tasks/01-exchange$ < ECB_FX_USD-quote.csv tail -n +3 | cut -d ',' -f 1,2 | sort -t ',' -k 2n | head -1
 2008-07-15,0.6253908692933083
 student@uso:~/.../support/tasks/01-exchange$ < ECB_FX_USD-quote.csv tail -n +3 | cut -d ',' -f 1,2 | sort -t ',' -k 2rn | head -1
@@ -68,7 +68,7 @@ Așa că vom folosi un script Python: `process_exchange.py`.
 În acest script Python vom integra aflarea tuturor informațiile, inclusiv cele două informații pe care le-am aflat cu one-linere.
 Rulăm scriptul Python și aflăm toate informațiile:
 
-``` bash
+``` shell-session
 student@uso:~/.../support/tasks/01-exchange$ ./process_exchange.py
 Highest exchange rate: 1.2118274357731458 (on 2000-10-26)
 Lowest exchange rate: 0.6253908692933083 (on 2008-07-15)
@@ -140,7 +140,7 @@ Veți realiza prelucrare interactivă în LibreOffice sau Google Spreadsheets.
 Lucrați în subdirectorul `02-gradebook/`.
 Directorul conține patru fișiere `.xlsx` reprezentând cataloagele din patru ani universitari diferiți:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/tasks$ cd 02-gradebook/
 
 student@uso:~/.../support/tasks/02-gradebook$ ls -F
@@ -163,7 +163,7 @@ Realizați aceleași prelucrări ca mai sus automat, folosind scripting.
 Pentru aceasta va trebui să convertiți fișierele din format `.xlsx` în format `.csv`.
 Realizați acest lucru cu o comandă de forma:
 
-``` bash
+``` shell-session
 student@uso:~/.../support/tasks/02-gradebook$ libreoffice --headless --convert-to csv SO\ 2014-2015\ -\ Catalog.xlsx
 student@uso:~/.../support/tasks/02-gradebook$ ls
 student@uso:~/.../support/tasks/02-gradebook$ ls -F
@@ -179,7 +179,7 @@ Urmăriți comentariile marcate cu `TODO` în cadrul scheletelor de script.
 
 La o rezolvare corectă, rezultatul rulării scriptului va fi:
 
-``` bash
+``` shell-session
 student@uso:~/.../support/tasks/02-gradebook$ ./process_gradebook.py SO\ 2014-2015\ -\ Catalog.csv | tail -8
 Average (Notă finală): 6.82
 Average (Punctaj final): 6.02
@@ -224,7 +224,7 @@ Ne interesează să analizăm cele mai urmărite repository-uri de pe GitHub, di
 
 Lucrați în subdirectorul `03-github/`:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/tasks$ cd 03-github/
 
 student@uso:~/.../support/tasks/03-github$ ls -F
@@ -241,7 +241,7 @@ Urmăriți comentariile marcate cu `TODO` în cadrul scheletelor de script.
 
 La o rezolvare corectă, rezultatul rulării scriptului va fi:
 
-``` bash
+``` shell-session
 student@uso:~/.../support/tasks/03-github$ ./top10lang.sh github-ranking-2021-08-24.csv C
 1,C,linux,116734,38510,C,https://github.com/torvalds/linux,torvalds,0,2021-08-23T17:02:25Z,Linux kernel source tree
 2,C,netdata,55684,5004,C,https://github.com/netdata/netdata,netdata,232,2021-08-24T00:33:27Z,"Real-time performance monitoring, done right! https://www.netdata.cloud"
@@ -274,7 +274,7 @@ Ne interesează să analizăm istoricul Bitcoin disponibil pe [Token Database](h
 Lucrați în subdirectorul `04-bicoin/`.
 În acest subdirector există descărcat în prealabil un fișier CSV (`btc-assets-vwap5.csv`) de la [Token Database](https://tokendatabase.com/).
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/tasks$ cd 04-bitcoin/
 
 student@uso:~/.../support/tasks/03-github$ ls -F
@@ -318,7 +318,7 @@ Aveți de ales din informații demografice, sportive, economice, geografice etc.
 
 Lucrați în subdirectorul `05-datahub/`:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/tasks$ cd 05-datahub/
 student@uso:~/.../support/tasks/05-datahub$
 ```
@@ -331,7 +331,7 @@ student@uso:~/.../support/tasks/05-datahub$
 Lucrați în subdirectorul `06-testssl/`.
 În acest subdirector se găsesc patru fișiere JSON obținute în urma investigației cu `testssl.sh` și un schelet de script Python pentru prelucrarea acestora:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/tasks$ cd 06-testssl/
 
 student@uso:~/.../support/tasks/06-testssl$ ls -F
@@ -347,7 +347,7 @@ Urmăriți comentariile marcate cu `TODO` în cadrul scheletului de script.
 
 La o rezolvare corectă, rezultatul rulării scriptului va fi:
 
-``` bash
+``` shell-session
 student@uso:~/.../support/tasks/06-testssl$ ./process_testssl.py balarama.lt.json
 final_score: 94, overall_grade: B
 
@@ -395,7 +395,7 @@ LUCKY13 (CVE-2013-0169) - LOW
 Avem colectate două fișiere în format CSV cu informații legate de apeluri de sistem (din cadrul proiectului [Unikraft](https://www.unikraft.org/)).
 Lucrați în subdirectorul `07-syscall/`:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/tasks$ cd 07-syscall/
 
 student@uso:~/.../support/tasks/07-syscall$ ls -F
@@ -427,7 +427,7 @@ Urmăriți comentariile marcate cu `TODO` în cadrul scheletului de script.
 
 La o rezolvare corectă, rezultatul rulării scriptului va fi:
 
-``` bash
+``` shell-session
 student@uso:~/.../support/tasks/07-syscall$ ./process_syscalls.py
 [...]
 158,arch_prctl,broken,30
@@ -449,7 +449,7 @@ Această funcționalitate este prezentată în tutorialul [Vi and Vim Macro Tuto
 
 Lucrați în subdirectorul `08-vim/`:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/tasks$ cd 08-vim/
 student@uso:~/.../support/tasks/08-vim$ ls
 contact.reference.csv  email.reference.txt  names.txt

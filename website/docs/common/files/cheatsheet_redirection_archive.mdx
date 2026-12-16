@@ -2,7 +2,7 @@
 
 ### Redirectări simple
 
-``` bash
+``` shell-session
 student@uso:~$ cd ~/redirection
 student@uso:~/redirection$ ls -lh
 total 6.1M
@@ -14,7 +14,7 @@ student@uso:~/redirection$ ls -lh > lista_materii.txt
 
 #### Redirectări prin anexare
 
-``` bash
+``` shell-session
 student@uso:~/redirection$ ls -l
 total 6.1M
 -rw-r--r-- 1 student student 1.1M Aug 19 11:55 EGC
@@ -39,7 +39,7 @@ USO
 
 #### Redirectări de eroare
 
-``` bash
+``` shell-session
 student@uso:~/redirection$ ls
 EGC lista_materii RL USO
 student@uso:~/redirection$ cat lista_materie
@@ -51,7 +51,7 @@ cat: SO2: No such file or directory
 
 ### Crearea arhivelor - tar
 
-``` bash
+``` shell-session
 student@uso:~$ cd ~/archive
 student@uso:~/archive$ ls -lh
 total 15M
@@ -74,7 +74,7 @@ total 19M
 
 #### Afișarea conținutului arhivelor - tar
 
-``` bash
+``` shell-session
 student@uso:~/archive$ tar tf inregistrari.tar
 inregistrare_lab01.mp4
 inregistrare_lab02.mp4
@@ -83,7 +83,7 @@ inregistrare_lab03.mp4
 
 #### Extragerea fișierelor din arhive - tar
 
-``` bash
+``` shell-session
 student@uso:~/archive$ tar xvf inregistrari.tar
 inregistrare_lab01.mp4
 inregistrare_lab02.mp4
@@ -99,7 +99,7 @@ total 29M
 
 #### Extragerea arhivelor la o cale specifică - tar
 
-``` bash
+``` shell-session
 student@uso:~/archive$ ls -l
 total 28808
 -rw-rw-r-- 1 student student 14551040 oct 13 23:39 inregistrari.tar
@@ -127,7 +127,7 @@ inregistrare_lab03.mp4
 
 #### Adăugarea de noi fișiere la arhive
 
-``` bash
+``` shell-session
 student@uso:~/archive$ tar -tf inregistrari.tar
 inregistrare_lab01.mp4
 inregistrare_lab02.mp4
@@ -143,7 +143,7 @@ inregistrare_lab04.mp4
 
 #### Comprimare tar.gz
 
-``` bash
+``` shell-session
 student@uso:~/archive$ tar -czvf inregistrari.tar.gz inregistrare_lab01.mp4 inregistrare_lab02.mp4 inregistrare_lab03.mp4
 inregistrare_lab01.mp4
 inregistrare_lab02.mp4
@@ -155,7 +155,7 @@ student@uso:~/archive$ ls -l
 
 ### Crearea arhivelor - zip
 
-``` bash
+``` shell-session
 student@uso:~/archive$ zip inregistrari.zip inregistrare_lab01.mp4 inregistrare_lab02.mp4 inregistrare_lab03.mp4
   adding: inregistrare_lab01.mp4 (deflated 0%)
   adding: inregistrare_lab02.mp4 (deflated 0%)
@@ -174,7 +174,7 @@ drwxr-xr-x 3 student student 4.0K oct 11 12:15 dezarhivare
 
 #### Afișarea conținutului arhivelor - zip
 
-``` bash
+``` shell-session
 student@uso:~/archive$ zip -sf inregistrari.zip
 Archive contains:
   inregistrare_lab01.mp4
@@ -184,7 +184,7 @@ Archive contains:
 
 #### Dezarhivarea arhivelor - zip
 
-``` bash
+``` shell-session
 student@uso:~/archive$ rm inregistrare_lab03.mp4
 student@uso:~/archive$ ls -lh
 total 48M
@@ -209,7 +209,7 @@ drwxr-xr-x 4 student student 4.0K oct 11 18:05 dezarhivare
 
 #### Adăugarea de noi fișiere la arhive - zip
 
-``` bash
+``` shell-session
 student@uso:~/archive$ zip -u inregistrari.zip inregistrare_lab04.mp4
   adding: inregistrare_lab04.mp4 (deflated 0%)
 student@uso:~/archive$ zip -sf inregistrari.zip

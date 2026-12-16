@@ -16,7 +16,7 @@ Mergem în directorul `~/redirection` rulând comanda `cd ~/redirection`.
 Acolo avem mai multe fișiere, câte unul pentru fiecare materie.
 Afișăm fișierele folosind comanda `ls`:
 
-``` bash
+``` shell-session
 student@uso:~$ cd ~/redirection
 student@uso:~/redirection$ ls -lh
 total 6.1M
@@ -27,7 +27,7 @@ total 6.1M
 
 Salvăm outputul comenzii `ls -lh` de mai sus folosind caracterul `>`, astfel:
 
-``` bash
+``` shell-session
 student@uso:~/redirection$ ls -lh > lista_materii
 student@uso:~/redirection$ ls
 EGC lista_materii RL USO
@@ -44,7 +44,7 @@ Prin direcționarea outputului, am creat fișierul `lista_materii`.
 
 Vizualizăm conținutul fișierului `lista_materii` folosind comanda `cat`:
 
-``` bash
+``` shell-session
 student@uso:~/redirection$ cat lista_materii
 total 6.1M
 -rw-r--r-- 1 student student 1.1M Aug 19 11:55 EGC
@@ -63,7 +63,7 @@ Odată direcționat într-un fișier, fluxul de informații nu mai apare la ecra
 
 Folosirea caracterului `>` suprascrie conținutul fișierului:
 
-``` bash
+``` shell-session
 student@uso:~/redirection$ mkdir -p comenzi/mkdir
 student@uso:~/redirection$ cd comenzi/mkdir
 student@uso:~/redirection/comenzi/mkdir$ cat lista_materii
@@ -104,7 +104,7 @@ Comanda `echo "cats" > lista_materii` suprascrie conținutul inițial al fișier
 Putem direcționa rezultatul comenzii, *fără* a suprascrie fișierul.
 Facem acest lucru folosind caracterele `>>` și fișierul creat anterior `lista_materii`:
 
-``` bash
+``` shell-session
 student@uso:~/redirection$ ls >> lista_materii
 student@uso:~/redirection$ ls
 EGC lista_materii RL USO
@@ -138,7 +138,7 @@ Atunci când direcționăm ieșirea unei comenzi folosind `>` sau `>>`, ne refer
 
 Folosim caracterele `2>` pentru a direcționa ieșirea de eroare către un fișier:
 
-``` bash
+``` shell-session
 student@uso:~/redirection$ ls
 EGC lista_materii RL USO
 student@uso:~/redirection$ cat lista_materie
@@ -150,7 +150,7 @@ Am primit informația *No such file or directory*, și aceasta este afișată su
 
 Direcționăm conținutul fișierului `SO2` în fișierul `materii`:
 
-``` bash
+``` shell-session
 student@uso:~/redirection$ cat SO2 > materii
 cat: SO2: No such file or directory
 ```
@@ -163,7 +163,7 @@ Fișierul materii a fost creat și este gol.
 
 :::
 
-``` bash
+``` shell-session
 student@uso:~/redirection$ cat SO2 2> materii
 student@uso:~/redirection$ cat materii
 cat: SO2: No such file or directory
@@ -175,7 +175,7 @@ Informațiile de eroare au fost direcționate în fișier.
 Redirectările de eroare și ieșire pot fi folosite simultan folosind caracterele specifice `>` pentru ieșire și `2>` pentru eroare.
 Putem folosi sintaxa `comanda > fișier_ieșire 2> fișier_erori` pentru a face acest lucru.
 
-``` bash
+``` shell-session
 student@uso:~/redirection$ cat USO SO2
 USO is the b3st!
 USO Rullz
@@ -190,7 +190,7 @@ Tot comanda `cat` a încercat să afișeze conținutul fișierului `SO2`, însă
 În continuare vom face o separare a fluxurilor: direcționăm ieșirea în fișierul `continut_materii` și erorile în fișierul `erori_comenzi`.
 Ca să redirectăm și outputul și erorile de la o comandă folosim și `>` și `2>` ca mai jos:
 
-``` bash
+``` shell-session
 student@uso:~/redirection$ cat USO SO2 > continut_materii 2> erori_comenzi
 student@uso:~/redirection$ cat continut_materii
 USO is the b3st!

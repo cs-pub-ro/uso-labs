@@ -8,14 +8,14 @@ Rezolvăm sarcini folosind utilitarele pe care le avem disponibile în linia de 
 Cel mai important utilitar pe care îl avem la dispoziție este `man`.
 Utilitarul `man` ne deschide pagina de manual în care este documentat un alt utilitar pe care dorim să-l folosim.
 
-``` bash
+``` shell-session
 student@uso:~$ man
 What manual page do you want?
 ```
 
 Putem consulta însăși pagina de manual a utilitarului `man`
 
-``` bash
+``` shell-session
 student@uso:~$ man man
 ```
 
@@ -268,7 +268,7 @@ Observăm că s-a căutat în secțiunea **(3)** din manual:
 Utilitarul `tldr` (too long, didn't read) oferă o versiune simplificată a paginilor de manual.
 Acesta ne va arăta un rezumat al utilizării unei comenzi cu opțiunile cele mai des folosite în comunitate.
 
-``` bash
+``` shell-session
 student@uso:~$ tldr ls
 ls
 List directory contents.
@@ -322,7 +322,7 @@ Instalați pachetul `tldr` pe mașina voastră.
 În mod implicit, utilitarul `ls` omite fișierele ascunse.
 Pentru a afișa fișierele ascunse folosim opțiunea `-a` (all).
 
-``` bash
+``` shell-session
 student@uso:~$ ls -a
 .              .emacs.d         .ssh                       Pictures
 ..             .gconf           .sudo_as_admin_successful  Public
@@ -346,7 +346,7 @@ Vom vorbi mai multe despre acestea în viitorul apropriat.
 De cele mai multe ori suntem interesați să aflăm mai multe informații despre fișiere: cum ar fi tipul fișierului, permisiuni, ownership, dimensiunea și data ultimei modificări.
 Toate acestea sunt afișate prin utilizarea opțiunii `-l`:
 
-``` bash
+``` shell-session
 student@uso:~$ ls -l
 total 60
 drwxr-xr-x  2 student student 4096 aug  6  2018 Desktop
@@ -423,7 +423,7 @@ drwxr-xr-x  2 student student 4096 aug  6  2018 Desktop
 
 Am observat că, în mod implicit, utilitarul `ls` ne afișează informații despre conținutul unui director atunci când primește calea către un director ca argument:
 
-``` bash
+``` shell-session
 student@uso:~$ ls -l Desktop/
 total 0
 -rw-r--r-- 1 student student 0 sep  2 19:39 todos.txt
@@ -431,7 +431,7 @@ total 0
 
 Pentru a-i specifica lui `ls` că suntem interesați de informații despre fișierul de tip director, și nu despre conținutul său, folosim opțiunea `-d`.
 
-``` bash
+``` shell-session
 student@uso:~$ ls -ld Desktop/
 drwxr-xr-x 2 student student 4096 sep  2 19:39 Desktop/
 ```
@@ -454,7 +454,7 @@ Să revenim la scenariul prezentat anterior: vrem să selectăm pozele din excur
 Ceea ce vrem să facem este să selectăm toate pozele al căror nume corespunde acestui tipar și să le mutăm într-un director separat.
 Pentru a face acest lucru, folosim **globbing**, ca în exemplul de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~/Pictures$ mv DCIM* excursie-Sinaia-2020/
 ```
 
@@ -467,7 +467,7 @@ Expresia `DCIM*` este un exemplu de globbing: adică o expresie care descrie un 
 În sintaxa globbing, caracterul `*` poate fi înlocuit cu orice caracter de oricâte ori, sau poate lipsi cu totul.
 În directorul nostru home (`~`), executăm următoarele comenzi:
 
-``` bash
+``` shell-session
 student@uso:~$ ls
 Desktop    Downloads  Pictures  Templates  examples.desktop  vm-actions-log.txt
 Documents  Music      Public    Videos     uso.git           workspace
@@ -487,7 +487,7 @@ Observăm că în cazul expresie `Music*`, `*` nu ține locul nici unui caracter
 În sintaxa globbing, caracterul `?` înlocuiește exact un caracter, oricare ar fi acela.
 În directorul nostru home (`~`), executăm următoarele comenzi:
 
-``` bash
+``` shell-session
 student@uso:~$ ls -d Musi?
 Music
 
@@ -506,7 +506,7 @@ Observăm că expresiile `Musi?` și `Mus??` s-au înlocuit cu succes cu numele 
 Această sintaxă înlocuiește exact un caracter din lista oferită.
 În directorul nostru home (`~`), executăm următoarele comenzi:
 
-``` bash
+``` shell-session
 student@uso:~$ ls -d Mus[ijk]c
 Music
 
@@ -522,7 +522,7 @@ Deoarece nu avem niciun fișier numit **Musac**, **Musbc** sau **Muscc**, comand
 Sintaxa `[]` nu ne limitează la a oferi enumarații de caractere, așa cum am făcut cu `[ijk]` sau `[abc]`.
 Sintaxa accepta și intervale, cum observăm în exemplul de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ ls -d Mus[A-Za-z0-9]c
 Music
 ```
@@ -532,7 +532,7 @@ Citim expresia `[A-Za-z0-9]` în următorul mod: această expresie înlocuiește
 :::tip
 Folosind sintaxa `[]` putem rescrie mutarea pozelor a.î. să o facem mai precisă:
 
-``` bash
+``` shell-session
 student@uso:~/Pictures$ mv DCIM[0-9][0-9][0-9][0-9] excursie-Sinaia-2020/
 ```
 
@@ -546,7 +546,7 @@ Cu expresia de mai sus vom muta toate pozele din intervalul **DCIM0000** - **DCI
 Această sintaxă înlocuiește exact un cuvânt din lista oferită.
 În directorul vostru home (`~`), executați următoarele comenzi:
 
-``` bash
+``` shell-session
 student@uso:~$ ls -d {Downloads,Music}
 Downloads  Music
 
@@ -562,7 +562,7 @@ Observăm că putem să combinăm orice elemente de globbing, așa cum am făcut
 Există cazuri când numele fișierelor conțin caractere speciale.
 Unele fișiere pot fi prefixate cu o categorie din care fac parte, ca în exemplul de mai jos din directorul `~/uso-lab.git/labs/05-cli/support`:
 
-``` bash
+``` shell-session
 student@uso:~/uso-lab.git/labs/05-cli/support$ ls tutorial/uni/
 '[USO] Course 01.pdf'  '[USO] Course 02.pdf'
 ```
@@ -571,7 +571,7 @@ student@uso:~/uso-lab.git/labs/05-cli/support$ ls tutorial/uni/
 Vrem să îi spunem sintaxei de globbing că în acest caz, șirul **\[USO\]** nu trebuie tratat ca o expresie, ci ca un șir de caractere normale.
 Pentru a face acest lucru, încadrăm șirul între ghilimele `"`:
 
-``` bash
+``` shell-session
 student@uso:~/uso-lab.git/labs/05-cli/support$ ls support-globbing/"[USO]"*
 'support-globbing/[USO] cursuri 1.ppt'   'support-globbing/[USO] slides 1.ppt'
 'support-globbing/[USO] cursuri 10.ppt'  'support-globbing/[USO] slides 10.ppt'
@@ -617,7 +617,7 @@ Există două utilitare care ne permit să căutăm în cadrul sistemului de fi�
 Utilitarul `locate` folosește o bază de date pentru a căuta în fișierele de pe sistem.
 Inspectăm pagina de manual a utilitarului pentru a vedea cum îl putem folosi, folosind comanda `man`:
 
-``` bash
+``` shell-session
 student@uso:~$ man locate
 
 SYNOPSIS
@@ -626,7 +626,7 @@ SYNOPSIS
 
 Observăm că `locate` primește ca argument un șir de caractere, **PATTERN**, care fac parte din numele fișierului pe care în căutăm, dar nu trebuie să-i dăm numele exact:
 
-``` bash
+``` shell-session
 student@uso:~$ locate todos.txt
 /home/student/Desktop/todos.txt
 student@uso:~$ locate todos
@@ -635,7 +635,7 @@ student@uso:~$ locate todos
 
 Putem să folosim și sintaxa globbing pentru a descrie numele fișierului căutat:
 
-``` bash
+``` shell-session
 student@uso:~$ locate "*.txt"
 /home/student/vm-actions-log.txt
 /home/student/.local/lib/python2.7/site-packages/Keras_Applications-1.0.8.dist-info/top_level.txt
@@ -654,7 +654,7 @@ Dacă vrem să reconstruim baza de date, folosim comanda `updatedb`.
 Hai să clonăm repository-ul **TheAlgorithms/C**.
 Acesta conține implementările diferitor algoritmi folosind limbajul de programare C.
 
-``` bash
+``` shell-session
 student@uso:~$ cd workspace
 student@uso:~/workspace$ git clone https://github.com/TheAlgorithms/C.git
 student@uso:~/workspace$ cd C
@@ -663,7 +663,7 @@ student@uso:~/workspace$ cd C
 Fiind vorba despre un repository care implementează algoritmi clasici, ne așteptăm să găsim și algoritmi de căutare, cum ar fi binary-search.
 Hai să căutăm după cuvântul cheie **search**.
 
-``` bash
+``` shell-session
 student@uso:~/workspace$ locate search | grep workspace/C
 student@uso:~/workspace$ 
 ```
@@ -671,7 +671,7 @@ student@uso:~/workspace$
 Observăm că nu am găsit nici un rezultat.
 Cum spuneam mai devreme, trebuie să reconstruim baza de date pentru a căuta în fișierele nou create.
 
-``` bash
+``` shell-session
 student@uso:~/workspace/C$ sudo updatedb
 [sudo] password for student: 
 ```
@@ -679,7 +679,7 @@ student@uso:~/workspace/C$ sudo updatedb
 Comanda `updatedb` trebuie executată în mod privilegiat, așa că folosim `sudo`.
 Parola utilizatorului **student**, pe mașina noastră virtuală, este **student**.
 
-``` bash
+``` shell-session
 student@uso:~/workspace/C$ locate search | grep workspace/C
 /home/student/workspace/C/searching
 /home/student/workspace/C/data_structures/binary_trees/binary_search_tree.c
@@ -713,7 +713,7 @@ Utilitarul `find` îndeplinește scopul evident de a căuta în fișierele de pe
 Acesta ne permite să căutăm fișiere după nume, permisiuni, tipul fișierelor, data ultimei modificări și multe altele.
 Inspectăm pagina de manual a utilitarului pentru a vedea cum îl putem folosi.
 
-``` bash
+``` shell-session
 student@uso:~$ man find
 
 SYNOPSIS
@@ -723,7 +723,7 @@ SYNOPSIS
 
 Să clonăm un repository cu algoritmi de sortare:
 
-``` bash
+``` shell-session
 student@uso:~$ mkdir workspace
 student@uso:~$ cd workspace
 student@uso:~/workspace$ git clone https://github.com/TheAlgorithms/C.git
@@ -733,7 +733,7 @@ student@uso:~/workspace$ cd C
 La o primă vedere, `find` poate părea complex și intimidant, dar lucrurile stau foarte simplu.
 Folosim `find` cu sintaxa `find [starting-point] [expression]`, ca în exemplul de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~/workspace/C$ cd ../..
 student@uso:~$ find . -name "*search*"
 ./workspace/C/searching
@@ -770,7 +770,7 @@ Trebuie să facem asta pentru ca sintaxa globbing să fie interpretată de cătr
 Utilitarul `find` are o lungă listă de opțiuni pe care le putem folosi în expresii de căutare.
 Una din opțiunile mai cunoscute este `-type` care ne oferă posibilitatea de a căuta după tipul unui fișier:
 
-``` bash
+``` shell-session
 student@uso:~$ find workspace/C -type f
 workspace/C/leetcode/src/226.c
 workspace/C/leetcode/src/700.c
@@ -790,7 +790,7 @@ Reminder: pentru a căuta în man folosim `/` pentru a intra în search mode și
 
 În cadrul unei căutări putem să combinăm opțiunile de căutare:
 
-``` bash
+``` shell-session
 student@uso:~$ find workspace/C -type f -name "*search*"
 workspace/C/searching/modified_binary_search.c
 workspace/C/searching/ternary_search.c
@@ -806,7 +806,7 @@ Atunci când folosim `-exec`, rezultatul căutării va înlocui șirul **'{}'** 
 
 Observăm exemplul de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ find workspace/C -type f -name "*search*" -exec ls -l {} \;
 -rw-r--r-- 1 student student 3312 sep 17 19:20 workspace/C/searching/modified_binary_search.c
 -rw-r--r-- 1 student student 1782 sep 17 19:20 workspace/C/searching/ternary_search.c

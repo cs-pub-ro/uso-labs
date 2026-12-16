@@ -57,7 +57,7 @@ Spre exemplu, în `README` se află informații despre ce funcționalități are
 Un fișier `README` este un fișier text.
 Îl putem crea și îi putem adăuga titlul `Sorting Algorithms for Beginners` folosind un editor sau, mai simplu și mai direct, folosind comanda de mai jos:
 
-```bash
+```shell-session
 student@uso:~/array-sorting-algorithms$ echo "# Sorting Algorithms for Beginners" > README.md
 student@uso:~/array-sorting-algorithms$ ls -a
 ./         ../        .git/      README.md
@@ -97,7 +97,7 @@ Ne interesează întotdeauna starea repository-ului pe care lucrăm.
 
 Pentru a verifica starea repository-ului folosim comanda `git status`:
 
-```bash
+```shell-session
 student@uso:~/array-sorting-algorithms$ git status
 On branch master
 
@@ -127,13 +127,13 @@ Acest pas de pregătire înseamnă să adăugăm (_add_) aceste modificări înt
 În cazul nostru, vrem să adăugăm fișierul `README.md` în _staging area_.
 Facem acest lucru folosind comanda `git add`:
 
-```bash
+```shell-session
 student@uso:~/array-sorting-algorithms$ git add README.md
 ```
 
 Verificăm ce s-a schimbat în urma adăugării fișierului `README.md` în staging folosind comanda `git status`:
 
-```bash
+```shell-session
 student@uso:~/array-sorting-algorithms$ git status
 On branch master
 
@@ -181,7 +181,7 @@ Pentru aceasta vom folosi un editor, precum nano, ca în imaginea de mai jos:
 
 Mai sus am creat un commit cu fișierul `bubble-sort.c` urmând pași similari cu cei din secțiunea `Crearea primului commit`:
 
-```bash
+```shell-session
 student@uso:~/array-sorting-algorithms$ git status
 (...)
 student@uso:~/array-sorting-algorithms$ git add bubble-sort.c

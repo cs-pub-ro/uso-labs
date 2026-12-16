@@ -9,7 +9,7 @@ Branch-ul `master` este branch-ul implicit cu care lucrăm, în care adăugăm c
 
 În acest moment istoricul de commituri este următorul:
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git log
 commit 66b7c5fabb93b521326e6cd9ff219a06a3aec064
 Author: Liza Babu <lizababu@example.com>
@@ -95,7 +95,7 @@ Având codul sursă, putem genera fișierele obiect și executabile pe sistemul 
 
 Verificăm branch-ul pe care ne aflăm folosind comanda `git branch`:
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git branch
 *  master
 ```
@@ -104,7 +104,7 @@ Caracterul `*` se află în dreptul branch-ului pe care ne aflăm, în cazul nos
 
 Creăm un nou branch numit `add-gitignore` folosind comanda `git branch` urmată de numele noului branch:
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git branch add-gitignore
 student@uso:~/array-sorting-algorithms$ git branch
 add-gitignore
@@ -115,7 +115,7 @@ Acum avem 2 branch-uri **add-gitignore** și **master** și ne aflăm pe branch-
 
 Trecem pe branch-ul **add-gitignore** folosind comanda `git checkout`:
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git checkout add-gitignore
 Switched to a new branch 'add-gitignore'
 student@uso:~/array-sorting-algorithms$ git branch
@@ -131,7 +131,7 @@ Când vom face schimbări (în formă de commituri), cele două branch-uri vor d
 Nu dorim să avem fișiere obiect în repository așa că vom configura Git să ignore aceste fișiere.
 Facem acest lucru prin adăugarea șirului `*.o` în fișierul `.gitignore`:
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ echo "*.o" > .gitignore
 student@uso:~/array-sorting-algorithms$ ls -a
 .  ..  bubble-sort.c  .git  .gitignore  merge-sort.c  radix-sort.c  README.md
@@ -147,7 +147,7 @@ nothing added to commit but untracked files present (use "git add" to track)
 
 Creăm un commit cu această modificare (`git add` și `git commit`) și îl publicăm (`git push`):
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git add .gitignore
 student@uso:~/array-sorting-algorithms$ git status
 On branch add-gitignore
@@ -200,14 +200,14 @@ Pentru a face acest lucru trebuie să fim pe branch-ul **master**, adică pe bra
 
 Trecem pe branch-ul **master** folosind comanda `git checkout`:
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git checkout master
 Switched to branch 'master'
 ```
 
 Suntem pe branch-ul **master** local și ne asigurăm că este sincronizat cu cel remote folosind comanda `git pull`:
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git pull origin master
 From https://github.com/lizababu/array-sorting-algorithmss
 * branch            master     -> FETCH_HEAD
@@ -217,7 +217,7 @@ Already up to date.
 Branch-ul **master** local este sincronizat cu cel remote (*Already up to date*).
 Integrăm branch-ul **add-gitignore** în branch-ul **master** folosind comanda `git merge`:
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git merge add-gitignore
 Updating 66b7c5f..988b188
 Fast-forward
@@ -254,7 +254,7 @@ Date:   Thu Sep 24 10:40:06 2020 -0700
 După integrarea branch-ului **add-gitignore** în branch-ul **master** vedem că ultimul commit (hash *988b188d2c6422a3162d1da25653f4682f7df6db*) se află în istoric.
 Îl publicăm în repository-ul origin folosind comanda `git push`:
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git push origin master
 Enumerating objects: 4, done.
 Counting objects: 100% (4/4), done.
@@ -282,7 +282,7 @@ Vom folosi noi ramuri de dezvoltare (*branch-uri*) pentru alte funcționalităț
 Trebuie să ne aflăm pe un branch diferit față de cel pe care vrem să-l ștergem.
 Verificăm branch-ul pe care ne aflăm folosind comanda `git branch`:
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git branch
   add-gitignore
 * master
@@ -291,7 +291,7 @@ student@uso:~/array-sorting-algorithms$ git branch
 Ne aflăm pe branch-ul **master**.
 Ștergem branch-ul **add-gitignore** din repository-ul local folosind comanda `git branch -d`:
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git branch -d add-gitignore
 Deleted branch add-gitignore (was 988b188).
 student@uso:~/array-sorting-algorithms$ git branch
@@ -301,7 +301,7 @@ student@uso:~/array-sorting-algorithms$ git branch
 Am șters branch-ul **add-gitignore** din repository-ul local și am rămas doar cu branch-ul **master**.
 Ștergem acum branch-ul **add-gitignore** și din repository-ul origin folosind comanda `git push`:
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git push origin --delete add-gitignore
 To https://github.com/lizababu/array-sorting-algorithms.git
 - [deleted]         add-gitignore
@@ -321,7 +321,7 @@ Vom adăuga o nouă linie în fișierul `.gitignore`, vom crea un commit cu acea
 
 Creăm un branch numit **update-gitiginore** și ne mutăm pe el.
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git branch update-gitignore
 student@uso:~/array-sorting-algorithms$ git checkout update-gitignore 
 Switched to branch 'update-gitignore'
@@ -340,13 +340,13 @@ Dezavantajul aici este că nu putem refolosi un fișier `.gitignore` de la un pr
 
 Putem face acest lucru folosind un editor text sau folosind următoarea comandă:
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ echo "build/" >> .gitignore
 ```
 
 Creăm un commit care să conțină modificarea din fișierul `.gitignore`.
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git status
 On branch update-gitignore
 Changes not staged for commit:
@@ -392,7 +392,7 @@ Am verificat istoricul de commituri și vedem că ultimul commit este cel cu ide
 
 Publicăm commitul și în repository-ul origin, pentru ca acesta să fie vizibil și celorlalți colaboratori ai proiectului, folosind comanda `git push`
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git push origin update-gitignore
 Counting objects: 3, done.
 Delta compression using up to 2 threads.
@@ -410,7 +410,7 @@ To https://github.com/lizababu/array-sorting-algorithms.git
 
 Revenim pe branch-ul **master** și efectuăm operația **merge** între branch-ul **update-gitignore** și **master**.
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git checkout master
 Switched to branch 'master'
 student@uso:~/array-sorting-algorithms$ git merge update-gitignore
@@ -431,7 +431,7 @@ To https://github.com/lizababu/array-sorting-algorithms
 
 Ștergem branch-ul **update-gitignore** în repository-ul local și în cel origin.
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git branch -d update-gitignore 
 Deleted branch update-gitignore (was 6d5189f).
 student@uso:~/array-sorting-algorithms$ git push origin --delete update-gitignore

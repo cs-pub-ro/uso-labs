@@ -58,7 +58,7 @@ Găsiți mai multe detalii pe [site-ul oficial](https://education.github.com/pac
 Ca să utilizăm Git, facem în primă fază niște pași de configurare.
 Adică vom configura numele și e-mail-ul nostru, ca mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ git config --global user.name "Prenume Nume"
 student@uso:~$ git config --global user.email "adresa_de_email@example.com"
 ```
@@ -67,7 +67,7 @@ student@uso:~$ git config --global user.email "adresa_de_email@example.com"
 Le înlocuiți cu datele voastre.
 De exemplu, pentru autorul acestei secțiuni, comenzile rulate sunt:
 
-``` bash
+``` shell-session
 student@uso:~$ git config --global user.name "Liza Babu"
 student@uso:~$ git config --global user.email "lizababu@example.com"
 ```
@@ -133,7 +133,7 @@ Creăm un director din ierarhia de fișiere în care vom inițializa repository-
 
 În acest tutorial creăm directorul `array-sorting-algorithms` în directorul home (adică `/home/student` sau `~`), folosind comenzile de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ pwd
 /home/student
 student@uso:~$ mkdir array-sorting-algorithms
@@ -168,7 +168,7 @@ Trebuie să le interconectăm pentru a lucra cu ele.
 În cazul în care suntem mai mulți membri în echipă, fiecare membru va conecta repository-ul său local, la repository-ul remote.
 Pentru conectarea celor două repository-uri folosim comanda de mai jos, dată în directorul unde este repository-ul local Git (în cazul nostru `/home/student/array-sorting-algorithms`):
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git remote add origin https://github.com/{username}/array-sorting-algorithms.git
 ```
 

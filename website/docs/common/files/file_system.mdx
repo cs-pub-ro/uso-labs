@@ -12,7 +12,7 @@ Linux ne oferă două utilitare, `locate` și `find`, care pot fi de ajutor în 
 În mod obișnuit, numele fișierelor de configurare pentru servicii se termină în extensia `conf`.
 Găsim toate fișierele de configurare ale serviciului `ssh` de pe sistem folosind comanda `find`:
 
-``` bash
+``` shell-session
 student@uso:~$ mkdir comenzi
 student@uso:~$ cd comenzi/
 student@uso:~/comenzi$ sudo find / -iname "*ssh*conf"
@@ -47,7 +47,7 @@ Partea negativă este că la fiecare căutare trebuie folosit utilitarul `update
 
 Încercăm să căutăm fișiere ce conțin `ssh` și se termină cu `conf` în sistemul de fișiere folosind `locate`:
 
-``` bash
+``` shell-session
 student@uso:~/comenzi$ sudo updatedb
 student@uso:~/comenzi$ locate "*ssh*conf"
 /etc/init/ssh.conf
@@ -61,7 +61,7 @@ Răspunsul comenzii este instant.
 Acum ne dorim să găsim toate arhivele de tip `tar` de pe stația noastră.
 Vom folosi iar utilitarul `locate` alături de șirul de caractere `*.tar`.
 
-``` bash
+``` shell-session
 student@uso:~$ locate *.tar
 /home/student/archive/inregistrari.tar
 /home/student/usr_bin.tar

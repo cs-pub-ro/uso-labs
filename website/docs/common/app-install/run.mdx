@@ -15,7 +15,7 @@ Fișierul executabil al unei aplicații este încărcat în memoria sistemului �
 De exemplu, aplicația Firefox (browser web) are asociat fișierul executabil `/usr/bin/firefox`; aplicația Vim (editor) are asociat fișierul executabil `/usr/bin/vim`; aplicația LibreOffice (suită office) are asociat fișierul executabil `/usr/bin/libreoffice`; aplicația nano (editor de text) are asociat fișierul executabil `/usr/bin/nano`.
 Putem identifica fișierul executabil al unei aplicații folosind comanda `which`, urmată de comanda pentru pornirea aplicației ca mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ which firefox
 /usr/bin/firefox
 student@uso:~$ which vim
@@ -39,7 +39,7 @@ De aceea, este util să investigăm procesele unui sistem și consumul de resurs
 Utilitarul `ps` afișează procesele curente în sistem (un *snapshot* al proceselor sistemului).
 La o rulare simplă, utilitarul `ps` afișează procesele din terminalul curent:
 
-``` bash
+``` shell-session
 student@uso:~$ ps
   PID TTY          TIME CMD
 14897 pts/4    00:00:00 bash
@@ -53,7 +53,7 @@ student@uso:~$ ps
 
 Pentru a afișa toate procesele sistemului, folosim opțiunea `-e` (pentru *everything*) a utilitarului `ps` ca în comanda de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ ps -e
   PID TTY          TIME CMD
     1 ?        00:00:19 systemd
@@ -78,7 +78,7 @@ Procesele sunt, așadar, parte dintr-o ierarhie.
 
 Pentru a vizualiza ierarhia de procese, folosim utilitarul `pstree`:
 
-``` bash
+``` shell-session
 student@uso:~$ pstree
 systemd-+-ModemManager---2*[{ModemManager}]
         |-NetworkManager-+-2*[dhclient]
@@ -120,7 +120,7 @@ Pentru a verifica existența mai multor procese, o să creăm mai multe procese 
 Pentru început, deschidem mai multe sesiuni de terminal, folosind, de exemplu, `Alt+F2` în mediul grafic și introducând comanda `gnome-terminal` în promptul creat.
 Apoi vizualizăm doar procesele create din executabilul `bash` rulând comanda:
 
-``` bash
+``` shell-session
 student@uso:~$ ps -e | grep bash
  2181 pts/1    00:00:00 bash
  2194 pts/2    00:00:00 bash
@@ -137,7 +137,7 @@ Sunt cinci procese, toate create din executabilul `bash`, cu cinci PID-uri difer
 Un proces are mai mult decât cele patru atribute afișate la o rulare simplă a utilitarului `ps`.
 Pentru a afișa mai multe atribute, folosim opțiunea `-f` (de la *full format*) sau opțiunea `-F` (de la *extra full format*), ca mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ ps -f
 UID        PID  PPID  C STIME TTY          TIME CMD
 student  14897 14896  0 17:12 pts/4    00:00:00 -bash
@@ -151,7 +151,7 @@ student  15027 14897  0  9728  3340   0 17:46 pts/4    00:00:00 ps -F
 
 Desigur, putem să combinăm aceste opțiuni cu opțiunea `-e` de afișare a tuturor proceselor:
 
-``` bash
+``` shell-session
 student@uso:~$ ps -ef
 UID        PID  PPID  C STIME TTY          TIME CMD
 root         1     0  0 Aug18 ?        00:00:19 /lib/systemd/systemd --system --deserialize 39
@@ -235,20 +235,20 @@ Nu este obligatoriu ca un semnal să omoare procesul care îl primește, dar est
 Ca să trimitem un semnal unui proces, trebuie să știm PID-ul acestuia și folosim utilitarul `kill` urmat de PID-ul procesului.
 Adică, dacă pornim într-un terminal un proces `sleep` folosind comanda de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ sleep 60
 ```
 
 în alt terminal vom afla PID-ul său (folosind `pidof`):
 
-``` bash
+``` shell-session
 student@uso:~$ pidof sleep
 9486
 ```
 
 și apoi îl vom omorî (folosind `kill`):
 
-``` bash
+``` shell-session
 student@uso:~$ kill 9486
 ```
 
@@ -256,7 +256,7 @@ Comanda `kill` primește ca argument PID-ul procesului de omorât, adică `9486`
 
 Verificăm din nou dacă există un proces `sleep` folosind `pidof`:
 
-``` bash
+``` shell-session
 student@uso:~$ pidof sleep
 student@uso:~$
 ```
@@ -265,7 +265,7 @@ Vedem din output că nu mai există procesul `sleep`, deci a fost omorât.
 
 În terminalul inițial, în care am rulat comanda `sleep`, apare un mesaj care indică omorârea procesului:
 
-``` bash
+``` shell-session
 student@uso:~$ sleep 60
 Terminated
 ```
@@ -277,7 +277,7 @@ Terminated
 Adică, amuzant spus, `SIGKILL` este o bombă nucleară, un glonț care trece prin vesta antiglonț, cianură de potasiu.
 Astfel, dacă pornim pe un terminal un proces `sleep` la fel ca mai sus, în alt terminal vom omorî procesul folosind semnalul `SIGKILL` ca mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ pidof sleep
 9834
 student@uso:~$ kill -KILL 9834
@@ -289,7 +289,7 @@ Secvența de comenzi este similară secvenței anterioare, cu excepția folosiri
 
 Efectul este similar, dar pe terminalul în care am rulat comanda `sleep`, apare un mesaj de forma:
 
-``` bash
+``` shell-session
 student@uso:~$ sleep 60
 Killed
 ```

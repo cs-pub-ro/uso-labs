@@ -145,7 +145,7 @@ Swap:        777300       37056      740244
 Pentru a porni aplicații / utilitare în linia de comandă, folosim comenzi care conțin nume de utilitare urmate, eventual, de argumente.
 Astfel, pentru a porni utilitarele `ls` sau `ps`, folosim comenzi precum cele de mai jos, simple sau cu argumente:
 
-``` bash
+``` shell-session
 student@uso:~$ ls
 Desktop  Documents  Downloads  examples.desktop  Music  Pictures  Public  snap  Templates  uso.git  Videos  vm-actions-log.txt
 student@uso:~$ ls -l
@@ -181,7 +181,7 @@ Adică folosesc date introduse de utilizator și își încheie execuția doar d
 De exemplu, utilitarul `less`, folosit pentru afișarea paginată a conținutului unui fișier, este interactiv.
 Îl folosim ca mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ less /etc/services
 ```
 
@@ -201,7 +201,7 @@ Acest lucru poate fi realizat și pentru aplicații grafice, așa cum am văzut 
 
 De exemplu, dacă folosim comanda `sleep 100`, care se va bloca pentru 100 de secunde, o vom opri folosind `Ctrl+c` ca mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ sleep 100
 ^C
 student@uso:~$
@@ -243,7 +243,7 @@ Acest mod nu este util pentru navigarea web, nefiind interactiv, dar este folosi
 
 Pentru pornirea Firefox în modul headless folosim, într-un terminal, comanda:
 
-``` bash
+``` shell-session
 student@uso:~$ firefox -headless
 *** You are running in headless mode.
 ```
@@ -252,7 +252,7 @@ Aplicația Firefox este pornită, fără interfață grafică.
 Ca să confirmăm că aplicația este pornită, investigăm existența unui proces Firefox.
 Pentru aceasta, putem rula, într-un alt terminal, comanda:
 
-``` bash
+``` shell-session
 student@uso:~$ ps -e | grep firefox
  9897 pts/5    00:00:02 firefox
 ```
@@ -268,7 +268,7 @@ Inkscape nu are propriu-zis un mod headless, dar poate fi folosită în mod nein
 Aplicația trebuie instalată dacă nu există deja.
 Pe sistemele Debian/Ubuntu folosim comenzi precum cele de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ sudo apt update
 student@uso:~$ sudo apt -y install inkscape
 ```
@@ -279,7 +279,7 @@ Vom detalia instalarea aplicațiilor în secțiunea **Instalarea și dezinstalar
 
 De exemplu, pentru a converti o imagine SVG în format PDF, folosim o comandă precum cea de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~/uso-lab-book$ inkscape chapters/app-install/support/Tux.svg --export-pdf Tux.pdf
 student@uso:~/uso-lab-book$ file Tux.pdf
 Tux.pdf: PDF document, version 1.4
@@ -287,7 +287,7 @@ Tux.pdf: PDF document, version 1.4
 
 În mod similar, pentru a converti o imagine SVG în format PNG, folosim o comandă precum cea de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~/uso-lab-book$ inkscape chapters/app-install/support/Tux.svg --export-png Tux.png
 Background RRGGBBAA: ffffff00
 Area 0:0:299.149:354.188 exported to 299 x 354 pixels (96 dpi)

@@ -47,7 +47,7 @@ Vom lucra pe un nou branch, diferit de branch-ul **master**.
 
 Creăm un branch numit **bubble-sort-implementation** folosind comanda `git branch`:
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git branch
 *  master
 student@uso:~/array-sorting-algorithms$ git branch bubble-sort-implementation
@@ -60,7 +60,7 @@ master
 
 Până la acest moment am făcut deja o serie de commituri în repository-ul nostru.
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git log
 commit 6d5189fd7095a19a6ad9bddb8c95491b37d9e828 (HEAD -> bubble-sort-implementation, origin/master, master)
 Author: Liza Babu <lizababu@example.com>
@@ -165,7 +165,7 @@ The algorithm is implemented in C.
 Creăm un **commit** cu schimbările făcute.
 Adăugăm întâi modificările în zona de lucru (*staging area*) folosind comanda `git add`:
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git status
 On branch bubble-sort-implementation
 Changes not staged for commit:
@@ -189,7 +189,7 @@ Changes to be committed:
 
 Creăm un commit cu modificările din staging area:
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git commit -m "Add Bubble Sort implementation, update README accordingly"
 [bubble-sort-implementation d400958] Add Bubble Sort implementation, update README accordingly
 2 files changed, 61 insertions(+), 11 deletions(-)
@@ -213,7 +213,7 @@ Acum ultimul commit din istoric pe branch-ul **bubble-sort-implementation** este
 
 Publicăm commitul în repository-ul origin folosind comanda `git push`:
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git push origin bubble-sort-implementation
 Counting objects: 4, done.
 Delta compression using up to 2 threads.
@@ -309,7 +309,7 @@ Am făcut operația **merge** în repository-ul remote (*origin*).
 Avem pe branch-ul **master** implementarea algoritmului Bubble Sort.
 Actualizăm și repository-ul local folosind comanda `git pull`:
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git checkout master
 Switched to branch 'master'
 student@uso:~/array-sorting-algorithms$ git pull origin master
@@ -338,7 +338,7 @@ Odată făcută operația `merge`, putem șterge branch-ul pe care am lucrat ap�
 Această operație va șterge branch-ul doar pe GitHub.
 Ca să ștergem branch-ul **bubble-sort-implementation** și din repository-ul local folosim comanda `git branch -d`:
 
-``` bash
+``` shell-session
 student@uso:~/array-sorting-algorithms$ git branch -d bubble-sort-implementation
 Deleted branch bubble-sort-implementation (was d400958).
 student@uso:~/array-sorting-algorithms$ git branch

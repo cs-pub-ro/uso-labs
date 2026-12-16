@@ -12,7 +12,7 @@ O aplicație se comportă diferit prin transmiterea de opțiuni și argumente î
 
 De exemplu, utilitarul `ls`, la fel ca majoritatea utilitarelor în linia de comandă, are comportament diferit în funcție de opțiuni, ca mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ ls
 Desktop  Documents  Downloads  examples.desktop  Music  Pictures  Public  snap  Templates  uso.git  Videos  vm-actions-log.txt
 
@@ -78,7 +78,7 @@ Nu ne interesează aici să înțelegem conținutul acestor fișiere de configur
 Fișierele de configurare pot fi editate cu un editor.
 Alternativ, pot fi editate cu ajutorul unui utilitar dedicat, precum e cazul Git, ca mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ cat .gitconfig
 [color]
     ui = auto
@@ -162,7 +162,7 @@ De exemplu, variabila de mediu `PATH` reține căile unde shellul caută fișier
 
 Putem modifica ordinea afișată de utilitare de afișare (precum `ls`) folosind variabila de mediu `LC_ALL`, ca mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ LC_ALL=en_US.UTF-8 ls
 Desktop  Documents  Downloads  examples.desktop  Music  Pictures  Public  snap  Templates  test.c  uso.git  Videos  vm-actions-log.txt
 

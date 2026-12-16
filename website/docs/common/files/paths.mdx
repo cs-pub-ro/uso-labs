@@ -20,7 +20,7 @@ De acolo cresc ramurile și frunzele sistemului de fișiere, formând ceea ce vo
 
 Putem vedea mai jos începutul ierarhiei din Linux:
 
-```bash
+```shell-session
 student@uso:/$ tree -F -L 1 /
 /
 |-- bin/
@@ -53,7 +53,7 @@ Pe nivelul următor, adică ramuri / copii ai directorului rădăcină, sunt dir
 
 Observăm conținutul directorului `home`:
 
-```bash
+```shell-session
 student@uso:/home$ tree -F -L 1 /home
 .
 `-- student/
@@ -70,7 +70,7 @@ Observăm cum se schimbă promptul de terminal:
 
 Avansăm în ierarhia de directoare către `student`:
 
-```bash
+```shell-session
 student@uso:~$ tree -F -L 2
 .
 |-- Desktop/
@@ -109,7 +109,7 @@ Lista de directoare intermediare de la rădăcina ierarhiei de fișiere (`/`) p�
 
 În linia de comandă afișăm calea până la directorul în care ne aflăm (*calea curentă*) folosind comanda `pwd` (*print working directory*):
 
-```bash
+```shell-session
 student@uso:~$ pwd
 /home/student
 ```
@@ -118,7 +118,7 @@ Aceasta afișează poziția noastră în sistemul de fișiere.
 
 Ne mutăm la calea `/usr/bin` folosind comanda `cd` (*change directory*):
 
-```bash
+```shell-session
 student@uso:~$ pwd
 /home/student
 student@uso:~$ cd /usr/bin/
@@ -165,7 +165,7 @@ Acesta indică începutul ierarhiei de fișiere.
 
 Afișăm fișierele `/usr/bin/touch` și `/etc/passwd` prin cale absolută, folosind `ls`:
 
-```bash
+```shell-session
 student@uso:~$ ls -l /usr/bin/touch
 lrwxrwxrwx 1 root root 10 Mar 14  2015 /usr/bin/touch -> /bin/touch
 student@uso:~$ ls -l /etc/passwd
@@ -180,7 +180,7 @@ Observăm că la începutul căilor este întotdeauna caracterul `/` (directorul
 
 Prin calea relativă ne referim la un fișier în funcție de calea curentă.
 
-```bash
+```shell-session
 student@uso:~$ ls -l uso-lab.git/labs/
 total 52
 drwxrwxr-x 4 student student 4096 nov  9  2021 00-intro
@@ -202,7 +202,7 @@ drwxrwxr-x 4 student student 4096 nov  9  2021 11-ctf
 
 Același rezultat îl obținem folosind calea absolută:
 
-```bash
+```shell-session
 student@uso:~$ ls -l /home/student/uso-lab.git/labs/
 total 52
 drwxrwxr-x 4 student student 4096 nov  9  2021 00-intro
@@ -229,7 +229,7 @@ Calea `/home/student/uso-lab.git/labs/` este validă oricare ar fi calea curent�
 
 Referim aceleași fișiere (`/usr/bin/touch` și `/etc/passwd`) prin cale relativă, folosind `ls`:
 
-```bash
+```shell-session
 student@uso:~$ pwd
 /home/student
 student@uso:~$ ls -l ../../usr/bin/touch
@@ -257,7 +257,7 @@ Este bine să ne referim la `..` ca *punct punct*, nu *două* puncte `:` pentru 
 Plasarea noastră într-un alt director decât cel curent înseamnă schimbarea căii curente.
 Facem acest lucru folosind comanda `cd` (*change directory*):
 
-```bash
+```shell-session
 student@uso:/etc$ pwd
 /etc
 student@uso:/etc$ cd /usr
@@ -282,7 +282,7 @@ Aceasta poate fi atât *relativă*, cât și *absolută*.
 
 Schimbăm calea curentă în `/home/student`, folosind `cd`:
 
-```bash
+```shell-session
 student@uso:/usr$ cd /home/student
 student@uso:~$ pwd
 /home/student
@@ -294,7 +294,7 @@ Cea de-a doua comandă, `pwd`, confirmă că am schimbat calea curentă.
 Acum ne aflăm la calea `/home/student`.
 O alternativă mai puțin eficientă este să facem schimbarea căii curente în doi pași, astfel:
 
-```bash
+```shell-session
 student@uso:~$ cd /home
 student@uso:/home$ pwd
 /home
@@ -305,7 +305,7 @@ student@uso:~$ pwd
 
 Schimbăm calea curentă la `/usr/bin` folosind cale relativă:
 
-```bash
+```shell-session
 student@uso:~$ pwd
 /home/student
 student@uso:~$ cd ../../usr/bin
@@ -323,7 +323,7 @@ Observăm cum am urcat în ierarhie folosind `..` până la `/` (*directorul ră
 
 În exemplul de mai jos, comanda de mai sus nu este valabilă:
 
-```bash
+```shell-session
 student@uso:~/Desktop$ pwd
 /home/student/Desktop
 student@uso:~/Desktop$ cd ../../usr/bin

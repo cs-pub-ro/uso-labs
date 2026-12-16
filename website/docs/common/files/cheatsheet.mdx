@@ -4,7 +4,7 @@
 
 ### Calea curentă
 
-```bash
+```shell-session
 student@uso:~$ pwd
 /home/student
 ```
@@ -13,21 +13,21 @@ student@uso:~$ pwd
 
 Cale relativă:
 
-```bash
+```shell-session
 student@uso:~$ ls -l uso-lab.git/labs/
 (...)
 ```
 
 Cale absolută:
 
-```bash
+```shell-session
 student@uso:~$ ls -l /home/student/uso-lab.git/labs/
 (...)
 ```
 
 ### Schimbarea căii curente
 
-```bash
+```shell-session
 student@uso:/etc$ pwd
 /etc
 student@uso:/etc$ cd /usr
@@ -39,7 +39,7 @@ student@uso:/usr$ pwd
 
 Caracterul `-`:
 
-```bash
+```shell-session
 student@uso:~$ pwd
 /home/student
 student@uso:~$ cd /usr/bin/
@@ -57,7 +57,7 @@ student@uso:~$ cd -
 
 Caracterul `~`:
 
-```bash
+```shell-session
 student@uso:/usr/bin$ cd /tmp/
 student@uso:/tmp$ pwd
 /tmp
@@ -76,7 +76,7 @@ student@uso:~$ pwd
 
 ### Ierarhie de fișiere
 
-```bash
+```shell-session
 student@uso:~$ tree -F -L 1 /
 /
 |-- bin/
@@ -106,12 +106,12 @@ student@uso:~$ tree -F -L 1 /
 
 ### Afișarea conținutului unui director
 
-```bash
+```shell-session
 student@uso:~/uso_lab02/Avengers$ ls
 Captain America  Iron Man  Thor
 ```
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ ls -l
 (...)
 -rw-rw-r-- 1 student student    0 Oct 13 13:02  cities
@@ -123,7 +123,7 @@ drwxr-xr-x 4 student student 4096 Oct  2 03:11  snap
 
 ### Crearea fișierelor
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ ls cities
 ls: cannot access 'cities': No such file or directory
 student@uso:~/uso_lab02$ touch cities
@@ -133,7 +133,7 @@ cities
 
 ### Crearea directoarelor
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ mkdir GameOfThrones
 student@uso:~/uso_lab02$ mkdir Avengers
 student@uso:~/uso_lab02$ ls -l
@@ -146,14 +146,14 @@ drwxr-xr-x 2 student student 4096 Sep 29 17:43 GameOfThrones
 
 ### Afișarea conținutului unui fișier
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ cat GameOfThrones/Arya
 A girl has no name
 ```
 
 ### Ștergerea fișierelor
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ ls Avengers/
 Captain America  Hulk  Iron Man  Thor
 student@uso:~/uso_lab02$ rm Avengers/Hulk
@@ -163,7 +163,7 @@ Captain America  Iron Man  Thor
 
 ### Ștergerea directoarelor
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ mkdir LordOfTheRings
 student@uso:~/uso_lab02$ ls -l
 total 12
@@ -179,7 +179,7 @@ drwxr-xr-x 2 student student 4096 Sep 29 17:44 GameOfThrones
 
 ### Redenumirea și mutarea fișierelor și directoarelor
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ ls
 GameOfThrones
 student@uso:~/uso_lab02$ mv GameOfThrones ThroneOfGames
@@ -189,7 +189,7 @@ ThroneOfGames
 
 ### Copierea fișierelor și directoarelor
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ cp Avengers/Thor /tmp/
 student@uso:~/uso_lab02$ ls /tmp/
 Thor  ssh-ApUMKI3HSJ
@@ -197,7 +197,7 @@ Thor  ssh-ApUMKI3HSJ
 
 ### Fișiere și directoare ascunse
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ ls -al
 total 8
 drwxr-xr-x 5 student student 4096 Sep 29 18:41 .
@@ -206,7 +206,7 @@ drwxr-xr-x 2 student student 4096 Sep 29 18:20 Avengers
 drwxr-xr-x 2 student student 4096 Sep 29 17:44 GameOfThrones
 ```
 
-```bash
+```shell-session
 student@uso:~/uso_lab02/Avengers$ ls -l
 total 0
 -rw-r--r-- 1 student student 0 Sep 29 18:20 Captain America
@@ -230,7 +230,7 @@ drwxr-xr-x 5 student student 4096 Sep 29 19:14 ..
 
 ### Afișarea tipului de fișier
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ file Picture.abc
 Picture.abc: PNG image data, 742 x 320, 8-bit/color RGBA, non-interlaced
 student@uso:~/uso_lab02$ file index.rst
@@ -241,7 +241,7 @@ archive.tar: POSIX tar archive (GNU)
 
 ### Legături (Links)
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ ln -s /home/student/uso_lab02/Avengers/Thor thor
 student@uso:~/uso_lab02$ ls -l
 total 0
@@ -250,7 +250,7 @@ lrwxrwxrwx 1 student student 28 Oct  6 17:58 thor -> /home/student/uso_lab02/Ave
 
 ## Execuția programelor
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ ./my_ls
 executie  mkdir  my_ls  touch
 ```

@@ -33,7 +33,7 @@ Se furnizează un prompt unde utilizatorul transmite credențialele.
 
 Un mod de a simula acest prompt în linia de comandă este cu ajutorul comenzii `login`, comandă care este apelată în momentul autentificării CLI:
 
-```bash
+```shell-session
 student@uso:~$ sudo login
 uso login: student
 Password:
@@ -45,7 +45,7 @@ E o abordare strict didactică, având acum un shell creat dintr-un shell existe
 
 Comanda `login` poate fi folosită și transmițând ca argument numele de utilizator:
 
-```bash
+```shell-session
 student@uso:~$ sudo login student
 Password:
 student@uso:~$
@@ -69,7 +69,7 @@ ceea ce ar fi o problemă de securitate în sistem.
 
 În Linux, baza de date de autentificare este în mod tipic fișierul `/etc/shadow`:
 
-```bash
+```shell-session
 razvan@uso:~$ ls -l /etc/shadow
 -rw-r----- 1 root shadow 1334 Jul  2  2020 /etc/shadow
 ```
@@ -88,7 +88,7 @@ Acest prim proces este configurabil, cel mai adesea este shellul (grafic sau CLI
 
 În cazul autentificării în linia de comandă, procesul creat este descris în fișierul `/etc/passwd`:
 
-```bash
+```shell-session
 student@uso:~$ grep student /etc/passwd
 student:x:1000:1000:Student User,,,:/home/student:/bin/bash
 ```
@@ -132,7 +132,7 @@ Așa cum am precizat în secțiunea [Identificarea utilizatorului](#identificare
 Un alt mod este de a parcurge direct conținutul fișierului `/etc/passwd`, fișier care este consultat și de aceste comenzi.
 Un mod mai simplu este folosirea comenzii `finger` care afișează informații detaliate:
 
-```bash
+```shell-session
 student@uso:~$ finger student
 Login: student                  Name: Student User
 Directory: /home/student                Shell: /bin/bash
@@ -149,7 +149,7 @@ Un utilizator își poate modifica 3 informații:
 Nu insistăm pe primele două, doar pe modificarea parolei.
 Un utilizator își poate schimba parola prin simpla invocare a comenzii `passwd`:
 
-```bash
+```shell-session
 student@uso:~$ passwd
 Changing password for student.
 (current) UNIX password:
@@ -177,7 +177,7 @@ Putem vizualiza evoluția proceselor (privilegiate, neprivilegiate) folosind com
 
 Comanda simplă `ps` afișează procesele din terminalul curent, în vreme ce comanda `ps -f` afișează inclusiv numele de utilizator:
 
-```bash
+```shell-session
 student@uso:~$ ps
   PID TTY          TIME CMD
 18900 pts/2    00:00:00 ps
@@ -192,7 +192,7 @@ Se afișează procesul shell (`bash`) și procesul `ps` însuși, ambele aparți
 
 Putem personaliza afișarea pentru a prezenta și UID-ul:
 
-```bash
+```shell-session
 student@uso:~$ ps -o uid,user,pid,ppid,cmd
   UID USER       PID  PPID CMD
  1000 student   19083 28892 ps -o uid,user,pid,ppid,cmd
@@ -203,7 +203,7 @@ Folosirea comenzii `ps` ajută la înțelegerea comenzilor `sudo` sau `su`.
 
 Atunci când creăm un shell privilegiat folosind `sudo bash`, avem următoarea situație:
 
-```bash
+```shell-session
 student@uso:~$ ps -f
 UID        PID  PPID  C STIME TTY          TIME CMD
 student   19153 28892  0 22:46 pts/2    00:00:00 ps -f
@@ -243,7 +243,7 @@ Comanda `pstree` afișează ierarhia de procese și schimbările de conturi de u
 
 O situație similară avem în cazul `sudo su`:
 
-```bash
+```shell-session
 student@uso:~$ sudo su
 
 root@uso:/home/student# ps -H

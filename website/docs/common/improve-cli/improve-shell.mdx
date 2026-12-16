@@ -15,7 +15,7 @@ Prin fișierul `.bashrc` utilizatorul poate modifica setul default astfel încâ
 
 Inspectăm conținutul fișierului `~/.bashrc` folosind comanda următoare:
 
-``` bash
+``` shell-session
 student@uso:~$ less ~/.bashrc
 ```
 
@@ -51,7 +51,7 @@ Pentru a afla mai multe despre valorile `HISTSIZE` și `HISTFILESIZE` accesați 
 
 Pentru a înțelege ce este un **alias**, rulăm comanda de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ alias ls
 alias ls='ls --color=auto'
 ```
@@ -63,7 +63,7 @@ Opțiunea `--color=auto` este cea care ne colorează rezultatul comenzii `ls`.
 
 Pentru a vedea toate aliasurile definite în instanța curentă de Bash, folosim comanda `alias`, ca în exemplul de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ alias
 alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
 alias boot-cli='systemctl set-default multi-user.target'
@@ -92,7 +92,7 @@ Astfel, pentru o organizare mai bună, este recomandat ca utilizatorul să-și d
 
 Putem observa acest lucru folosind comanda următoare:
 
-``` bash
+``` shell-session
 student@uso:~$ grep alias ~/.bashrc
 # enable color support of ls and also add handy aliases
     alias ls='ls --color=auto'
@@ -122,7 +122,7 @@ Adăugați linia `alias go='xdg-open'` în fișierul `~/.bash_aliases` și salva
 
 Dacă încercăm să folosim aliasul proaspăt definit, vom primi o eroare similară cu cea de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ go https://www.google.com
 
 Command 'go' not found, did you mean:
@@ -138,7 +138,7 @@ Command 'go' not found, did you mean:
 Acest lucru se întâmplă din cauză că fișierul `~/.bashrc` este citit atunci când pornim o instanță de Bash (când deschidem un terminal).
 Ca să recitim fișierul, și să aplicăm modificările, folosim comanda `source`, ca în exemplul de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ source ~/.bashrc
 student@uso:~$ go https://www.google.com
 ```
@@ -168,7 +168,7 @@ Atunci când își încheie execuția, orice proces întoarce un cod de ieșire 
 
 Pentru a vedea codul cu care și-a încheiat execuția o comandă folosim sintaxa `$?`, așa cum observăm în exemplul de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ ls Desktop/
 todos.txt
 student@uso:~$ echo $?
@@ -296,7 +296,7 @@ Am folosit de mai multe ori operatorul `|` până acum:
 Până acum, am efectuat procesări text pe rezultatul unor comenzi.
 Folosind operatorul `|` și utilitarul `xargs` putem să folosim rezultatul pe post de argument pentru altă comandă, ca în exemplul de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ find . -maxdepth 1 -type f | xargs ls -l
 -rw------- 1 student student    10992 nov  6 14:56 ./.ICEauthority
 -rw-r--r-- 1 student student      297 nov  7 00:18 ./.bash_aliases
@@ -314,7 +314,7 @@ Dacă folosim opțiunea `-p` a utilitarului `xargs`, acesta o să ne afișeze ce
 Este recomandat să folosiți opțiunea `-p` atunci când vă scrieți onelinerul, pentru a verifica dacă comanda pe care urmează să o executați este corectă.
 În exemplul următor ne dorim să mutăm toate fișierele `.c` în directorul `părinte`:
 
-``` bash
+``` shell-session
 student@uso:~/uso-lab.git/labs/06-scripting/support/02-one-liners/rename/src$ ls *.c | xargs -p mv ..
 mv .. casts.c endian.c ptr.c signed-unsigned-representation.c signed-unsigned.c test-hard-link.c use-__thread.c?...
 ```
@@ -324,7 +324,7 @@ Problema este că avem destinația (`..`) înaintea fișierelor care trebuie mut
 
 Pentru a rezolva această problemă folosim opțiunea `-I str`, ca mai jos:
 
-``` bash
+``` shell-session
 student@uso:~/uso-lab.git/labs/06-scripting/support/02-one-liners/rename/src$ ls *.c | xargs -I str -p mv str ..
 mv casts.c ..?...n
 mv endian.c ..?...n
@@ -390,7 +390,7 @@ Dacă fișierul destinație există, operatorul `>` va suprascrie conținutul ac
 
 Urmăm exemplul de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ ps -e -ouser,uid,pid,%mem,%cpu,rss,cmd --sort=-%mem | head -11
 USER       UID   PID %MEM %CPU   RSS CMD
 student   1000  7938 18.0  0.1 367952 /usr/bin/gnome-shell
@@ -412,7 +412,7 @@ Apoi am folosit sintaxa `1> top10-consumers` pentru a redirecta rezultatul în f
 
 Urmăm exemplul de mai jos pentru a redirecta erorile:
 
-``` bash
+``` shell-session
 student@uso:~$ ls D* F* > out 2> errs
 student@uso:~$ cat out
 Desktop:
@@ -465,7 +465,7 @@ Un astfel de scenariu întâlnim atunci când pornim browserul `firefox` în lin
 Ne dorim să pornim procesul `firefox` în background și să redirectăm STDOUT și STDERR a.î. să nu ne polueze inutil consola.
 Urmăm exemplul de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ firefox &> firefox-ignore &
 [1] 10349
 student@uso:~$ firefox > firefox-ignore 2>&1 &
@@ -535,7 +535,7 @@ Testăm o aplicație pentru că vrem să verificăm că nu avem buguri.
 Pentru aceasta putem să folosim seturi de date de intrare cât mai variate și mai aleatoare, adică inputuri random.
 Folosim utilitarul `dd` pentru a genera un fișier de 100 MB cu octeți random, ca în exemplul de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ dd if=/dev/urandom of=rand-100mb count=100 bs=1M
 100+0 records in
 100+0 records out

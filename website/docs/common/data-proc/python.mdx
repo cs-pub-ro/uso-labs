@@ -72,7 +72,7 @@ Particularitățile sintaxei Python sunt:
 Să urmărim câteva exemple simple pentru acomodare cu sintaxa Python.
 Fișierele de suport se găsesc în directorul `support/python/` din directorul acestui capitol:
 
-``` bash
+``` shell-session
 student@uso:~$ cd uso-lab-book/chapters/data-proc/support/python/
 
 student@uso:~/.../data-proc/support/python$ ls -F
@@ -95,14 +95,14 @@ Se va căuta în mediul de lucru (*environment*) interpretorul Python3.
 
 Pentru rularea scriptului, invocăm interpretorul Python:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/python$ python hello.py
 Hello, World!
 ```
 
 Putem verifica versiunea interpretorului:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/python$ python --version
 Python 3.6.9
 ```
@@ -110,7 +110,7 @@ Python 3.6.9
 Este recomandat ca, atunci când dezvoltăm cod Python, să facem o verificare a stilului codului.
 Pentru aceasta folosim utilitarul `pycodestyle`:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/python$ pycodestyle hello.py
 student@uso:~/.../data-proc/support/python$
 ```
@@ -146,7 +146,7 @@ Această construcție este utilă în cazul folosirii sistemului de module în P
 Un modul poate fi apelat direct (caz în care numele său este `__main__`) sau poate fi importat de alt modul.
 Această construcție duce la invocarea funcției `main` doar când modulul curent Python (`hello_main.py`) este apelat direct:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/python$ python hello_main.py
 Hello, World!
 ```
@@ -166,7 +166,7 @@ Rolul lor este de a documenta respectiva componentă.
 
 Fișierul `sum100.py` afișează suma primelor `100` de numere naturale:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/python$ python sum100.py
 sum(1,100): 5050
 ```
@@ -182,7 +182,7 @@ Construcția `range()` primește 2 argumente: elementul de start inclusiv (înce
 
 Ca de obicei, verificăm stilul programului:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/python$ pycodestyle sum100.py
 student@uso:~/.../data-proc/support/python$
 ```
@@ -193,7 +193,7 @@ student@uso:~/.../data-proc/support/python$
 Preferăm să trimitem limita (numărul de elemente pentru care se face suma) ca argument în linia de comandă.
 Facem acest lucru în fișierul `sum_n_arg.py`:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/python$ python sum_n_arg.py 10
 sum(1,10): 55
 student@uso:~/.../data-proc/support/python$ python sum_n_arg.py 100
@@ -249,7 +249,7 @@ except ValueError:
 
 Ca de obicei, verificăm stilul programului:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/python$ pycodestyle sum_n_arg.py
 student@uso:~/.../data-proc/support/python$
 ```
@@ -258,7 +258,7 @@ student@uso:~/.../data-proc/support/python$
 
 Fișierul `cat.py` afișează conținutul unui fișier primit ca argument și un mesaj de ajutor dacă nu este transmis un argument:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/python$ python cat.py
 Usage: cat.py <file>
 student@uso:~/.../data-proc/support/python$ python cat.py sum_n_arg.py
@@ -288,7 +288,7 @@ Pentru fiecare linie sunt eliminate spațiile albe (caracterele `newline`) de la
 
 Ca de obicei, verificăm stilul programului:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/python$ pycodestyle cat.py
 student@uso:~/.../data-proc/support/python$
 ```
@@ -297,7 +297,7 @@ student@uso:~/.../data-proc/support/python$
 
 Fișierul `num_lines.py` afișează numărul de linii ale unui fișier primit ca argument:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/python$ python num_lines.py num_lines.py
 Number of lines in num_lines.py is 32.
 student@uso:~/.../data-proc/support/python$ python num_lines.py cat.py
@@ -316,7 +316,7 @@ print("Number of lines in {} is {}.".format(fname, num))
 
 Ca de obicei, verificăm stilul programului:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/python$ pycodestyle num_lines.py
 student@uso:~/.../data-proc/support/python$
 ```
@@ -325,7 +325,7 @@ student@uso:~/.../data-proc/support/python$
 
 Fișierul `tac.py` afișează în linie inversă liniile unui fișier primit ca argument:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/python$ python tac.py num_lines.py
     main()
 if __name__ == "__main__":
@@ -344,7 +344,7 @@ lines = f.readlines()[::-1]
 
 Ca de obicei, verificăm stilul programului:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/python$ pycodestyle tac.py
 student@uso:~/.../data-proc/support/python$
 ```
@@ -357,7 +357,7 @@ Python este un limbaj puternic și util în zona de prelucrare a datelor datorat
 Mai jos arătăm exemple de declarare și folosire a structurilor de date Python.
 Pentru aceasta folosim consola interactivă Python, prin rularea comenzii `python`:
 
-``` bash
+``` shell-session
 student@uso:~/.../data-proc/support/python$ python
 [...]
 Type "help", "copyright", "credits" or "license" for more information.

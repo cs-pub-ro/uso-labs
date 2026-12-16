@@ -11,7 +11,7 @@ acțiunile considerate critice sau sensibile nu pot fi executate de un utilizato
 spunem că utilizatorul nu are permisiunile necesare;
 acest lucru îl putem observa în linia de comandă prin primirea unui mesaj de tipul `Permission denied`, ca atunci când utilizatorul `student` dorește vizualizarea conținutului fișierului `/etc/shadow`:
 
-```bash
+```shell-session
 student@uso:~$ cat /etc/shadow
 cat: /etc/shadow: Permission denied
 ```
@@ -30,7 +30,7 @@ Alte tipuri de permisiuni (și configurarea acestora) vor fi descrise mai târzi
 
 Cel mai direct mod de a vizualiza permisiunile în sistemul de fișiere este cu opțiunea `-l` (_long listing_) a comenzii `ls`, ca în cazul comenzii de mai jos:
 
-```bash
+```shell-session
 student@uso:~/.../users-permissions/support/permissions$ ls -l
 total 8
 -rw-rw-r-- 1 student student 34 Dec 26 18:34 hello.sh
@@ -63,7 +63,7 @@ Cele 3 caractere corespund celor 3 tipuri de permisiuni:
 Aceste permisiuni sunt aplicate în momentul în care executăm acțiuni concrete pe fișiere.
 Astfel, pentru a verifica în mod concret permisiunile pe fișiere, folosim comenzi precum cele de mai jos:
 
-```bash
+```shell-session
 student@uso:~/.../users-permissions/support/permissions$ cat readonly
 seeing is believing
 student@uso:~/.../users-permissions/support/permissions$ echo test > readonly
@@ -95,7 +95,7 @@ Observăm că în cazul unor comenzi eșuate din cauza lipsei de permisiuni, mes
 
 Pe lângă comanda `ls -l` un alt mod de a verifica permisiunile unui fișier este folosind comanda `stat`:
 
-```bash
+```shell-session
 student@uso:~/.../users-permissions/support/permissions$ stat writeonly
   File: writeonly
   Size: 5           Blocks: 8          IO Block: 4096   regular file
@@ -172,7 +172,7 @@ Verificăm permisiunile pe directoare folosind comenzile de mai jos:
 
 Astfel, verificăm permisiunile pe directoarele `read-exec-dir` și `read-write-dir` folosind comenzile de mai jos:
 
-```bash
+```shell-session
 student@uso:~/.../support/permissions/demo-dir$ ls exec-dir/
 ls: cannot open directory 'exec-dir/': Permission denied
 student@uso:~/.../support/permissions/demo-dir$ cat exec-dir/a.txt

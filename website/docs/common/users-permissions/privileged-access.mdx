@@ -23,7 +23,7 @@ De aceea, va trebui să accesăm utilizatorul privilegiat pentru realizarea acț
 Accesarea contului privilegiat se realizează cel mai simplu, în Linux, cu ajutorul comenzii `sudo`.
 De exemplu, dacă dorim să instalăm o aplicație din contul obișnuit, vom primi eroare:
 
-```bash
+```shell-session
 student@uso:~$ apt install nmap
 E: Could not open lock file /var/lib/dpkg/lock-frontend - open (13: Permission denied)
 E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), are you root?
@@ -31,7 +31,7 @@ E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), are y
 
 Această acțiune va reuși, însă, dacă prefixăm comanda cu `sudo`:
 
-```bash
+```shell-session
 student@uso:~$ sudo apt install nmap
 Reading package lists... Done
 Building dependency tree
@@ -75,7 +75,7 @@ Explicați de ce unele au nevoie de acces privilegiat.
 O confuzie frecventă apare între erorile de permisiuni și erorile de altă natură.
 De exemplu, atunci când afișăm conținutul unui fișier, putem avea următoarele situații:
 
-```bash
+```shell-session
 student@uso:~$ cat /var/log/boot.log
 cat: /var/log/boot.log: Permission denied
 
@@ -90,7 +90,7 @@ Doar erorile de permisiune sunt "rezolvabile" folosind contul privilegiat, care 
 Celelalte tipuri de erori nu sunt rezolvate astfel, trebuie găsită sursa problemei.
 Astfel că, dacă prefixăm cele două comenzi de mai sus cu `sudo`, pentru folosirea contului privilegiat, vom obține:
 
-```bash
+```shell-session
 student@uso:~$ sudo cat /var/log/boot.log
 [  OK  ] Started Show Plymouth Boot Screen.
 [  OK  ] Started Forward Password Requests to Plymouth Directory Watch.
@@ -154,7 +154,7 @@ Sunt două soluții:
 
 Pentru prima variantă, folosim comenzile:
 
-```bash
+```shell-session
 student@uso:~$ sudo su
 root@uso:/home/student# echo "All for the empire" > /etc/zealot.txt
 ```
@@ -165,7 +165,7 @@ Pentru a doua variantă, putem folosi comanda `tee` care primește ca argument u
 Prefixarea cu `sudo` va duce la rularea comenzii `tee` în mod privilegiat, adică și la deschiderea fișierului `/etc/zealot.txt` în mod privilegiat.
 Comanda folosită este:
 
-```bash
+```shell-session
 student@uso:~$ echo "All for the empire" | sudo tee /etc/zealot.txt
 All for the empire
 ```
@@ -177,7 +177,7 @@ Din acest motiv mesajul `All for the empire` apare **și** în fișierul `/etc/z
 În forma implicită de mai sus, comanda `tee` suprascrie conținutul fișierului primit ca argument.
 Dacă dorim să adăugăm conținut în fișier (_append_), folosim opțiunea `-a` a comenzii `tee`:
 
-```bash
+```shell-session
 student@uso:~$ echo "All for the empire" | sudo tee -a /etc/zealot.txt
 ```
 
@@ -247,7 +247,7 @@ Pentru siguranță, folosim comenzi dedicate pentru identificarea utilizatorului
 
 Cea mai directă comandă, pentru afișarea numelui utilizatorului curent (_username_) este comanda `whoami`:
 
-```bash
+```shell-session
 student@uso:~$ whoami
 student
 student@uso:~$ sudo whoami
@@ -262,7 +262,7 @@ Prefixarea comenzii cu `sudo` duce la afișarea numelui utilizatorului privilegi
 O comandă care permite afișarea de informații despre utilizatori este comanda `id`.
 O utilizare simplă a comenzii afișează informații extinse despre utilizatorul curent:
 
-```bash
+```shell-session
 student@uso:~$ id
 uid=1000(student) gid=1000(razvan) groups=1000(student),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),116(lpadmin),126(sambashare),128(kvm),130(docker)
 ```
@@ -287,7 +287,7 @@ este cazul utilizatorului `student` de mai sus.
 
 Putem folosi comanda `id` pentru a afișa informații și despre alți utilizatori ai sistemului, de exemplu despre utilizatorul privilegiat (`root`):
 
-```bash
+```shell-session
 razvan@uso:~$ id root
 uid=0(root) gid=0(root) groups=0(root)
 
@@ -330,7 +330,7 @@ Comanda `su` este folosită pentru schimbarea utilizatorului.
 Schimbarea unui utilizator va cere parola utilizatorului schimbat.
 Astfel, în cazul comenzii de mai jos, se va cere parola contului `root`:
 
-```bash
+```shell-session
 student@uso:~$ su
 Password:
 su: Authentication failure
@@ -342,7 +342,7 @@ Comanda `su` poate fi folosită pentru a schimba utilizatorul în cel al cărui 
 De exemplu, comanda de mai jos ar avea ca efect schimbarea utilizatorului curent în utilizatorul `daemon`.
 Din nou, necunoscând parola, nu vom reuși autentificarea:
 
-```bash
+```shell-session
 student@uso:~$ su daemon
 Password:
 su: Authentication failure
@@ -350,7 +350,7 @@ su: Authentication failure
 
 Atunci când prefixăm comanda `su` de comanda `sudo` se rulează `su` în mod privilegiat și nu mai este necesară parola contului `root`:
 
-```bash
+```shell-session
 student@uso:~$ sudo su
 root@uso:/home/student#
 ```
@@ -360,7 +360,7 @@ Această opțiune duce la crearea unui mediu de lucru specific unui utilizator c
 Cel mai vizibil efect este schimbarea directorului curent în directorul home al utilizatorului către care dorim schimbarea.
 De aceea, în comanda de mai jos, noul director este directorul home al utilizatorului privilegiat (`root`), adică `/root/`:
 
-```bash
+```shell-session
 razvan@uso:~$ sudo su -
 root@uso:~# pwd
 /root

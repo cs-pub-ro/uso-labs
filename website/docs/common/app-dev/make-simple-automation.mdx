@@ -21,7 +21,7 @@ După, vom crea un fișier Makefile pentru un proiect dat.
 
 Întrăm în directorul `~/support/simple-make` folosind comanda `cd`:
 
-``` bash
+``` shell-session
 student@uso:~$ cd ~/support/simple-make
 student@uso:~/support/simple-make$ ls
 hangman.c  Makefile
@@ -30,7 +30,7 @@ hangman.c  Makefile
 Avem în director un fișier cod sursă C, `hangman.c`, și un fișier Makefile existent, astfel că putem utiliza comanda `make`.
 Aceasta va rula scriptul scris în Makefile, care, în cazul nostru, urmărește compilarea fișierului hangman.c.
 
-``` bash
+``` shell-session
 student@uso:~/support/simple-make$ make
 gcc -c hangman.c
 gcc -o hangman hangman.o
@@ -79,7 +79,7 @@ Liniile din fișier sunt de două tipuri:
    Vom explica ce este o dependentă în secțiunea `Adăugarea de targeturi pentru crearea fișierelor obiect`
 O *regulă* din fișierul Makefile este, de fapt, un nume asociat unui unei comenzi.
 
-``` bash
+``` shell-session
 student@uso:~/support/simple-make$ make clean
 rm *.o hangman
 student@uso:~/support/simple-make$ ls

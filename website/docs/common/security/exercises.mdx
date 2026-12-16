@@ -16,7 +16,7 @@ Veți observa că el a fost deja spart.
 
 **[1c]** Generați un string de 10 caractere random ca în exemplul de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ head /dev/urandom | tr -dc A-Za-z0-9 | head -c 10 ; echo ''
 oargwZRgEv
 ```
@@ -35,7 +35,7 @@ Observați că un **Salt** întărește securitatea unui hash.
 
 Pe Linux, putem genera parole folosind utilitarul `pwgen`:
 
-``` bash
+``` shell-session
 student@uso:~$ pwgen
 ceigie4E phie3fuG ooQua8ch Quochu7A Wi2iesha fiena3Qu xohWah7w nahte9Ao
 Caem6Eis Jeiquo2f phahM1je oLou6ohb aishae2O bo1Eishu PhugeS1z Tang6oox
@@ -84,13 +84,13 @@ Dacă parola este suficient de lungă (peste 10-12 caractere) atunci ea este con
 Vom încerca să spargem parola arhivei zip `secret_brute_force.zip`.
 Pentru a face acest lucru, vom instala utilitarul **fcrackzip**:
 
-``` bash
+``` shell-session
 student@uso:~$ sudo apt-get install fcrackzip
 ```
 
 Știm faptul că arhiva are o parolă de maxim 4 caractere, deci este fezabil să rulăm un atac de tip brute-force:
 
-``` bash
+``` shell-session
 student@uso:~/.../labs/08-security/support$ fcrackzip -v -l 1-4 -u secret_brute_force.zip
 found file 'flag.txt', (size cp/uc     34/    22, flags 1, chk 6543)
 

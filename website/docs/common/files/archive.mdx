@@ -26,7 +26,7 @@ Acesta poate fi transmis foarte ușor și ulterior dezarhivat.
 
 Creăm o arhivă cu fișierele `inregistrare_lab01.mp4`, `inregistrare_lab02.mp4`, `inregistrare_lab03.mp4` numită `inregistrari.tar` folosind utilitarul `tar`:
 
-``` bash
+``` shell-session
 student@uso:~$ cd ~/archive
 student@uso:~/archive$ ls -lh
 total 15M
@@ -63,7 +63,7 @@ Fișierul de tipul *tar* nou creat nu ocupă mai puțin spațiu; din contră, oc
 
 Verificăm tipul fișierului folosind utilitarul `file`.
 
-``` bash
+``` shell-session
 student@uso:~/archive$ file inregistrari.tar
 inregistrari.tar: POSIX tar archive (GNU)
 ```
@@ -90,7 +90,7 @@ Putem să vedem ce fișiere conține, fără a o deschide.
 
 Facem acest lucru folosind utilitarul `tar`:
 
-``` bash
+``` shell-session
 student@uso:~/archive$ tar tf inregistrari.tar
 inregistrare_lab01.mp4
 inregistrare_lab02.mp4
@@ -113,7 +113,7 @@ Avem deja o arhivă de tip *tar* și vrem să extragem ierarhia din ea.
 Cu alte cuvinte, ierarhia de fișiere pe care am arhivat-o se păstrează, iar în momentul dezarhivării aceasta va arăta la fel ca înainte de arhivare.
 Pentru a vedea mai clar efectul operației de dezarhivare, ștergem fișierele `inregistrare_lab01.mp4`, `inregistrare_lab02.mp4`, `inregistrare_lab03.mp4`, adică fișierele care se află în arhiva `inregistrari.tar`.
 
-``` bash
+``` shell-session
 student@uso:~/archive$ rm inregistrare_lab01.mp4 inregistrare_lab02.mp4 inregistrare_lab03.mp4
 student@uso:~/archive$ ls
 inregistrari.tar
@@ -124,7 +124,7 @@ Am verificat că fișierele nu mai există.
 
 În continuare extragem fișierele din arhivă folosind `tar`:
 
-``` bash
+``` shell-session
 student@uso:~/archive$ tar xvf inregistrari.tar
 inregistrare_lab01.mp4
 inregistrare_lab02.mp4
@@ -151,7 +151,7 @@ Vrem să le dezarhivăm în directorul `~/archive/dezarhivare/tar`.
 
 Creăm un director `dezarhivare/tar` și extragem arhiva acolo folosind `tar`:
 
-``` bash
+``` shell-session
 student@uso:~/archive$ ls -l
 total 28808
 -rw-rw-r-- 1 student student 14551040 oct 13 23:39 inregistrari.tar
@@ -197,7 +197,7 @@ După cum observăm în exemplu de mai sus, pentru a extrage fișierele către o
 
 Putem extrage un singur fișier fără să fim obligați să dezarhivăm tot, folosind comanda `tar xvf` astfel:
 
-``` bash
+``` shell-session
 student@uso:~/archive$ rm inregistrare_lab01.mp4 inregistrare_lab02.mp4 inregistrare_lab03.mp4
 student@uso:~/archive$ ls
 dezarhivare  inregistrari.tar inregistrare_lab04.mp4
@@ -234,7 +234,7 @@ Am pus ca ultim parametru numele fișierului (`inregistrare_lab01.mp4`).
 
 Adăugăm un nou fișier la arhivă folosind comanda `tar`, astfel:
 
-``` bash
+``` shell-session
 student@uso:~/archive$ tar -tf inregistrari.tar
 inregistrare_lab01.mp4
 inregistrare_lab02.mp4
@@ -267,7 +267,7 @@ Observăm cum după comanda de adăugare de fișier la arhivă, am verificat cor
 Am văzut mai sus că pentru a pune o ierarhie de fișiere într-unul singur, folosim `tar`.
 Pentru a reduce dimensiunea arhivei folosim utilitarul `tar` astfel:
 
-``` bash
+``` shell-session
 student@uso:~/archive$ tar xvf inregistrari.tar inregistrare_lab02.mp4 inregistrare_lab03.mp4
 inregistrare_lab02.mp4
 inregistrare_lab03.mp4
@@ -302,7 +302,7 @@ Arhivarea este similară cu cea prezentată în subsecțiunea [Arhivare - tar](#
 
 Putem crea o arhivă folosind utilitarul `zip`, astfel:
 
-``` bash
+``` shell-session
 student@uso:~/archive$ zip inregistrari.zip inregistrare_lab01.mp4 inregistrare_lab02.mp4 inregistrare_lab03.mp4
   adding: inregistrare_lab01.mp4 (deflated 0%)
   adding: inregistrare_lab02.mp4 (deflated 0%)
@@ -332,7 +332,7 @@ De fapt, dacă ne uităm în detaliu, vom vedea că nu este așa.
 Mai sus afișarea dimensiunii este în format *human-readable* adică în *MegaBytes* (MegaOcteți).
 Afișăm dimensiunea în octeți:
 
-``` bash
+``` shell-session
 student@uso:~/archive$ ls -l
 -rw-rw-r-- 1 student student 14551040 oct 13 23:39 inregistrari.tar
 -rw-rw-r-- 1 student student 14517242 oct 14 00:11 inregistrari.zip
@@ -345,7 +345,7 @@ Observăm o mică diferență între cele două, varianta `zip` fiind mai mică.
 Mergem mai departe cu un experiment.
 Facem arhivare și comprimare a ierarhiei de directoare `/usr/bin` și comparăm dimensiunea:
 
-``` bash
+``` shell-session
 student@uso:~/archive$ ls -l
 -rw-r--r-- 1 student student 100679680 Sep 29 04:46 usr_bin.tar
 -rw-r--r-- 1 student student  87282498 Sep 29 04:46 usr_bin.zip
@@ -373,7 +373,7 @@ Pentru o mai bună înțelegere a comenzii de creare a arhivelor, inspectați ma
 
 Putem vizualiza conținutul arhivei astfel:
 
-``` bash
+``` shell-session
 student@uso:~/archive$ zip -sf inregistrari.zip
 Archive contains:
   inregistrare_lab01.mp4
@@ -394,7 +394,7 @@ Pentru a vizualiza arhiva **fără** dezarhivare folosim opțiunea `-sf` (prescu
 Cu alte cuvinte, ierarhia de fișiere pe care am arhivat-o se păstrează, iar în momentul dezarhivării aceasta va arăta la fel ca înainte de arhivare.
 Pentru a vedea mai clar efectul operației de dezarhivare, ștergem fișierele `inregistrare_lab01.mp4`, `inregistrare_lab02.mp4`, `inregistrare_lab03.mp4`, adică fișierele care se află în arhiva *inregistrari.zip*.
 
-``` bash
+``` shell-session
 student@uso:~/archive$ ls -l
 total 57168
 drwxr-xr-x 3 student student    4096 oct 11 12:15 dezarhivare
@@ -418,7 +418,7 @@ drwxr-xr-x 3 student student    4096 oct 11 12:15 dezarhivare
 Pentru a dezarhiva o arhivă folosim utilitarul `unzip`.
 Puteți observa că am șters fișierele existente înainte de extragere.
 
-``` bash
+``` shell-session
 student@uso:~/archive$ unzip inregistrari.zip
 Archive:  inregistrari.zip
   inflating: inregistrare_lab01.mp4
@@ -443,7 +443,7 @@ Observăm cum după operațiile de ștergere și dezarhivare, verificăm corecti
 
 Putem extrage fișierele către o anumită cale:
 
-``` bash
+``` shell-session
 student@uso:~/archive$ mkdir dezarhivare/zip
 student@uso:~/archive$ unzip inregistrari.zip -d dezarhivare/zip/
 Archive:  inregistrari.zip
@@ -481,7 +481,7 @@ Am folosit comanda `unzip -d destinație` pentru a extrage o arhivă *zip* la ca
 
 Putem dezarhiva *un singur* fișier/director din toată arhiva:
 
-``` bash
+``` shell-session
 student@uso:~/archive$ rm inregistrare_lab03.mp4
 student@uso:~/archive$ ls -lh
 total 48M
@@ -523,7 +523,7 @@ Puteți observa că am extras un singur fișier punând ca ultim parametru numel
 
 Putem adăuga un nou fișier la arhivă folosind comanda `zip -u`:
 
-``` bash
+``` shell-session
 student@uso:~/archive$ zip -u inregistrari.zip inregistrare_lab04.mp4
   adding: inregistrare_lab04.mp4 (deflated 0%)
 student@uso:~/archive$ zip -sf inregistrari.zip

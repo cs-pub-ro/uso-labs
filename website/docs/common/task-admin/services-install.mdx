@@ -48,7 +48,7 @@ Mașinile virtuale pot să ruleze și sisteme de operare diferite de sistemul de
 
 Pentru a porni o aplicație în interiorul unui container Docker folosim următoarea comandă:
 
-``` bash
+``` shell-session
 student@uso:~$ docker run -it ubuntu:18.04 bash
 Unable to find image 'ubuntu:18.04' locally
 18.04: Pulling from library/ubuntu
@@ -70,7 +70,7 @@ Comanda `docker` a fost rulată folosind următorii parametrii:
 
 Putem rula și o comandă neinteractivă în container în felul următor:
 
-``` bash
+``` shell-session
 student@uso:~$ docker run ubuntu:18.04 ps -ef
 UID          PID    PPID  C STIME TTY          TIME CMD
 root           1       0  0 12:01 ?        00:00:00 ps -ef
@@ -92,7 +92,7 @@ Dacă vrem să rulăm un script care nu poate fi rulat în mediul gazdă, iar ac
 
 Pentru a rula un script în fundal în cadrul unui container Docker vom folosi opțiunea `-d` a comenzii `docker run` în felul următor:
 
-``` bash
+``` shell-session
 student@lab-docker:~$ sudo docker run -d ubuntu:18.04 sleep 10000
 a63ee06826a33c0dfab825a0cb2032eee2459e0721517777ee019f59e69ebc02
 student@lab-docker:~$ sudo docker ps
@@ -115,7 +115,7 @@ Coloane relevante sunt:
 
 Pentru a ne conecta la un container care rulează în fundal, ne folosim de comanda `docker exec` împreună cu ID-ul containerului sau numele selectat folosind comanda `docker ps`:
 
-``` bash
+``` shell-session
 student@lab-docker:~$ sudo docker ps
 CONTAINER ID   IMAGE          COMMAND         CREATED         STATUS         PORTS     NAMES
 a63ee06826a3   ubuntu:18.04   "sleep 10000"   7 seconds ago   Up 5 seconds             wonderful_lewin
@@ -130,7 +130,7 @@ root@a63ee06826a3:/# exit
 
 Pentru a opri un container care rulează în fundal, utilizați comanda `docker stop` împreună cu ID-ul sau numele containerului, în felul următor:
 
-``` bash
+``` shell-session
 student@lab-docker:~$ sudo docker stop a63ee06826a3
 a63ee06826a3
 student@lab-docker:~$ sudo docker ps
@@ -173,7 +173,7 @@ Vom face asta folosind funcția de căutare oferită de platformă.
 
 Conform instrucțiunilor de instalare din pagina containerului, putem porni serviciul folosind comanda următoare:
 
-``` bash
+``` shell-session
 student@uso:~/.../labs/09-task-admin/lab-container$ sudo docker run -d -p 25565:25565 --name mc itzg/minecraft-server
 Unable to find image 'itzg/minecraft-server:latest' locally
 latest: Pulling from itzg/minecraft-server
@@ -219,7 +219,7 @@ Regăsim în lista containerelor imaginea cu numele `itzg/minecraft-server`.
 
 Pentru a verifica funcționarea containerului ne vom conecta la serverul de Minecraft folosind portul expus mai sus.
 
-``` bash
+``` shell-session
 student@uso:~/.../labs/09-task-admin/lab-container$ curl localhost:25565
 {"translate":"disconnect.genericReason","with":["Internal Exception: io.netty.handler.codec.DecoderException: java.lang.IndexOutOfBoundsException: Index 69 out of bounds for length 1"]}
 student@uso:~/.../labs/09-task-admin/lab-container$

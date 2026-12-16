@@ -132,6 +132,7 @@ const config: Config = {
       copyright: `Copyright © ${new Date().getFullYear()} USO Team.`,
     },
     prism: {
+      additionalLanguages: ['bash', 'shell-session'],
       theme: prismThemes.vsLight,
       darkTheme: prismThemes.dracula,
     },

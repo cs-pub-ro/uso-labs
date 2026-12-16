@@ -18,7 +18,7 @@ Prin simpla apăsare a tastei `Tab` în timp ce scriem numele unei comenzi, al u
 În imaginea de mai jos putem observa că pentru comanda `cd D` funcția de `Tab` completion a găsit mai multe opțiuni valide pentru auto-complete.
 În astfel de scenarii, cu mai multe opțiuni valide, apăsarea tastei `Tab` o singură dată nu produce niciun rezultat; trebuie să apăsăm tasta `Tab` de două ori consecutiv pentru a genera afișarea opțiunilor de auto-complete.
 
-``` bash
+``` shell-session
 student@uso:~$ cd D
 Desktop/   Documents/ Downloads/
 student@uso:~$ cd D
@@ -40,7 +40,7 @@ Shellul implementează funcția de a reține istoricul comenzilor pe care le-am 
 Pentru a vedea istoricul curent putem rula comanda `history`.
 Vom obține un rezultat asemănător cu cel de mai jos:
 
-``` bash
+``` shell-session
 student@uso:~$ history
 [...]
 21  ls
@@ -108,7 +108,7 @@ Atunci când rulăm comanda `history`, ca în subsecțiunea `Navigarea în istor
 
 Acest număr funcționează ca un index pe care îl putem folosi pentru a executa comanda care îi corespunde:
 
-``` bash
+``` shell-session
 student@uso:~$ !23
 ls -l
 total 60
@@ -130,7 +130,7 @@ Observăm că `!23` a fost înlocuit (expandat, în abuz de limbaj) cu comanda `
 
 Un caz particular, foarte des folosit, este `!!`, care se va înlocui textual cu ultima comandă executată:
 
-``` bash
+``` shell-session
 student@uso:~$ ls
 Desktop    Downloads  Pictures  Templates  examples.desktop  vm-actions-log.txt
 Documents  Music      Public    Videos     uso.git           workspace
@@ -154,7 +154,7 @@ Astfel nu doar că suntem mai rapizi, dar evităm și apariția unor probleme di
 
 Executăm următorul șir de comenzi:
 
-``` bash
+``` shell-session
 student@uso:~$ touch a/very/long/path/that-you-dont-want-to-retype
 student@uso:~$ ls -l !$
 ls -l a/very/long/path/that-you-dont-want-to-retype
@@ -164,7 +164,7 @@ Observăm că șirul `!$` din comanda `ls -l !$` a fost înlocuit cu ultimul arg
 
 Executăm următoarele comenzi:
 
-``` bash
+``` shell-session
 student@uso:~$ ls ~/Desktop ~/Documents ~/Downloads
 student@uso:~$ ls -l !^
 ```

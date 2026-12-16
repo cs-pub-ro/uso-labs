@@ -30,7 +30,7 @@ Componenta ce se ocupă de interpretarea comenzilor se numește **shell**.
 
 :::note
 Pentru exercițiile din acest capitol, asigurați-vă că sunteți în directorul `/home/student/uso_lab02` folosind comanda:
-```bash
+```shell-session
 student@uso:~$ mkdir /home/student/uso_lab02/
 student@uso:~$ cd /home/student/uso_lab02/
 student@uso:~/uso_lab02$ pwd
@@ -44,7 +44,7 @@ Un exemplu de ierarhie de fișiere este în secțiunea *Căi în ierarhia de fi�
 
 Pentru a vedea fișierele sub formă arborescentă, folosim comanda `tree`:
 
-```bash
+```shell-session
 student@uso:~$ tree -F -L 1 /
 /
 |-- bin/
@@ -90,7 +90,7 @@ Așa cum un dosar are mai multe foi în el, la fel și directoarele au mai multe
 
 Pentru a afișa conținutul unui director folosim comanda `ls`:
 
-```bash
+```shell-session
 student@uso:~$ ls
 Desktop    Downloads  Pictures  Templates  examples.desktop  vm-actions-log.txt
 Documents  Music      Public    Videos     uso-lab.git
@@ -98,7 +98,7 @@ Documents  Music      Public    Videos     uso-lab.git
 
 Vedem mai multe detalii despre fișierele și directoarele din directorul `/home/student` (adică directorul **home** al utilizatorului **student**, `~`) folosind comanda `ls -l`:
 
-```bash
+```shell-session
 student@uso:~$ ls -l
 total 56
 drwxr-xr-x  2 student student 4096 aug  6  2018 Desktop
@@ -142,7 +142,7 @@ Fișierele se creează folosind utilitarul `touch`.
 
 Creăm un fișier astfel:
 
-```bash
+```shell-session
 student@uso:~$ cd /home/student/uso_lab02/
 student@uso:~/uso_lab02$ pwd
 /home/student/uso_lab02
@@ -155,7 +155,7 @@ cities
 
 Dacă vrem să creăm un fișier cu numele `orașe romania`, adică vrem ca numele fișierului să conțină caracterul spațiu (space), folosim tot comanda `touch` ca în exemplul de mai jos:
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ touch cities romania
 student@uso:~/uso_lab02$ ls -l
 total 0
@@ -166,7 +166,7 @@ total 0
 Observăm că în comanda de mai sus am încercat să creăm un fișier numit `cities romania`, însă au fost create două fișiere.
 Pentru a crea un fișier cu *spații (space)* inclus în nume este nevoie să folosim ghilimelele la începutul și sfârșitul numelui astfel: `touch "cities in romania"`.
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ touch "cities in romania"
 student@uso:~/uso_lab02$ ls -l
 total 0
@@ -183,7 +183,7 @@ Ce se va întâmpla dacă executăm `touch` pe un fișier existent?
 
 Creăm un nou fișier cu numele `romania` folosind comanda `touch`:
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ ls -l
 total 0
 -rw-rw-r-- 1 student student 0 oct 12 01:05  cities
@@ -212,7 +212,7 @@ Etimologia comenzii provine din limba engleză - *make directory*.
 
 Creăm directoarele `GameOfThrones` și `Avengers` în directorul `~/uso_lab02` ca în exemplul de mai jos:
 
-```bash
+```shell-session
 student@uso:~$ cd ~/uso_lab02/
 student@uso:~/uso_lab02$ mkdir GameOfThrones
 student@uso:~/uso_lab02$ mkdir Avengers
@@ -227,7 +227,7 @@ Am creat 2 directoare noi: `Avengers` și `GameOfThrones`.
 
 :::note
 Pentru următoarele exerciții, asigurați-vă că sunteți în directorul `/home/student/uso_lab02` folosind comanda:
-```bash
+```shell-session
 student@uso:~$ cd /home/student/uso_lab02/
 student@uso:~/uso_lab02$ pwd
 /home/student/uso_lab02
@@ -249,7 +249,7 @@ De exemplu, la crearea unui fișier (`touch`) sau director (`mkdir`), executăm 
 
 Afișăm rapid conținutul fișierului `Arya` din directorul `GameOfThrones` folosind comanda `cat`:
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ cat GameOfThrones/Arya
 student@uso:~/uso_lab02$
 ```
@@ -258,7 +258,7 @@ Comanda `cat` nu a afișat nimic pentru că fișierul `Arya` este gol.
 
 Scriem textul `A girl has no name` în fișierul `Arya` folosind comanda `echo`:
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ echo "A girl has no name" > GameOfThrones/Arya
 student@uso:~/uso_lab02$ cat GameOfThrones/Arya
 A girl has no name
@@ -271,7 +271,7 @@ Vom detalia utilizarea unui editor de text în subsecțiunea *Editor de text*.
 
 Ștergem fișierul `Hulk` din directorul `Avengers` folosind utilitarul `rm`:
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ ls Avengers/
 Captain America  Hulk  Iron Man  Thor
 student@uso:~/uso_lab02$ rm Avengers/Hulk
@@ -290,7 +290,7 @@ Etimologia comenzii provine din engleză - *remove directory*.
 
 Creăm directorul `LordOfTheRings` folosind comanda `mkdir` după care îl ștergem folosind comanda `rmdir`:
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ mkdir LordOfTheRings
 student@uso:~/uso_lab02$ ls -l
 total 60
@@ -316,7 +316,7 @@ Am verificat crearea acestuia.
 Comanda `rmdir` pe un director care nu este gol (care conține cel puțin un alt fișier sau director) nu funcționează.
 :::
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ rmdir Avengers/
 rmdir: failed to remove 'Avengers/': Directory not empty
 ```
@@ -324,7 +324,7 @@ rmdir: failed to remove 'Avengers/': Directory not empty
 Pentru a șterge un director care **nu** este gol, adică un director care are cel puțin un fișier sau director în el, folosim utilitarul `rm` cu opțiunea de recursivitate `-r`: `rm -r`.
 Aceasta permite ștergerea întregii ierarhii de fișiere din director, pe scurt: ștergerea întregului director.
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ ls -l
 total 56
 drwxr-xr-x 2 student student 4096 Sep 29 18:02 Avengers
@@ -351,7 +351,7 @@ Fișierele și directoarele se redenumesc în mod similar, folosind comanda `mv`
 
 Redenumim fișierele și directoarele folosind comanda `mv`:
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ ls
 GameOfThrones
 student@uso:~/uso_lab02$ mv GameOfThrones ThroneOfGames
@@ -365,7 +365,7 @@ Un alt rol al comenzii `mv` este de a muta fișierele și directoarele, în iera
 
 Mutăm directorul `ThroneOfGames` (cu tot conținutul acestuia) la calea `/tmp/` folosind comanda `mv`:
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ ls
 Avengers  ThroneOfGames
 student@uso:~/uso_lab02$ mv ThroneOfGames/ /tmp/
@@ -380,7 +380,7 @@ Am verificat folosind `ls` că nu se mai află în directorul curent și că exi
 
 Mutăm înapoi directorul `ThroneOfGames` (cu tot conținutul acestuia) folosind cale relativă, pentru a indica directorul, și cale absolută, pentru a indica locul unde vrem să ajungă directorul folosind `mv`:
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ mv ../../../tmp/ThroneOfGames/ /home/student/uso_lab02
 student@uso:~/uso_lab02$ ls
 Avengers  ThroneOfGames
@@ -416,7 +416,7 @@ Observăm că putem folosi atât căi relative, cât și căi absolute ca argume
 
 Copiem fișierul `Thor` în directorul `/tmp/` folosind `cp`:
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ cp Avengers/Thor /tmp/
 student@uso:~/uso_lab02$ ls /tmp/
 Thor  ssh-ApUMKI3HSJ
@@ -425,7 +425,7 @@ Thor  ssh-ApUMKI3HSJ
 Sintaxa este similară comenzii `mv`.
 Acum fișierul `Thor` este atât în `/home/student/uso_lab02/Avengers/Thor`, cât și în `/tmp/Thor`.
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ cp Avengers/ /tmp/
 cp: omitting directory 'Avengers/'
 ```
@@ -434,7 +434,7 @@ Observăm că nu se poate copia un director ce conține alte fișiere sau direct
 
 Pentru a copia în altă parte un director care nu este gol, trebuie să folosim comanda `cp -r`:
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ cp -r Avengers/ /tmp/
 student@uso:~/uso_lab02$ ls -l /tmp/
 total 8
@@ -466,7 +466,7 @@ Există câteva motive pentru care vrem să ascundem un fișier sau director:
 
 Vedem fișiere și directoare ascunse folosind comanda `ls -a`:
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ ls -al
 total 56
 drwxr-xr-x 5 student student 4096 Sep 29 18:41 .
@@ -484,7 +484,7 @@ Directorul `.` este o referință la directorul curent, iar `..` este o referin�
 
 Afișăm conținutul directorului părinte folosind `ls -l`:
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ ls -l ..
 total 60
 drwxr-xr-x  2 student student 4096 aug  6  2018 Desktop
@@ -495,7 +495,7 @@ Directorul `..` este în cazul nostru echivalent cu `/home/student`.
 
 Creăm fișiere ascunse punând un punct (`.`) în fața numelui:
 
-```bash
+```shell-session
 student@uso:~/uso_lab02/Avengers$ ls -l
 total 0
 -rw-r--r-- 1 student student 0 Sep 29 18:20 Captain America
@@ -522,7 +522,7 @@ Observăm că acesta nu apare la execuția `ls -l`, dar apare la execuția comen
 
 Similar, creăm directoare ascunse punând un punct (`.`) în fața numelui:
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ mkdir .LordOfTheRings
 student@uso:~/uso_lab02$ ls
 Avengers  ThronesInTheGame
@@ -568,7 +568,7 @@ Fișierele pot fi de mai multe tipuri: text, binare, imagini, arhive, etc.
 
 Pentru a afla tipul fișierului folosim comanda `file`:
 
-```bash
+```shell-session
 student@uso:~$ file examples.desktop 
 examples.desktop: UTF-8 Unicode text
 student@uso:~$ file /usr/bin/touch 
@@ -654,7 +654,7 @@ Caracteristicile unei legături sunt:
 
 Creăm o legătură simbolică către fișierul `/home/student/uso_lab02/Avengers/Thor` folosind comanda `ln -s`:
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ ln -s /home/student/uso_lab02/Avengers/Thor thor
 student@uso:~/uso_lab02$ ls -l
 (...)
@@ -667,7 +667,7 @@ Mai mult, observăm că acest link este o scurtătură către calea `/home/stude
 
 Scriem textul `"Hello"` în fișierul `Avengers/Thor`:
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ echo "Hello" > Avengers/Thor
 student@uso:~/uso_lab02$ cat Avengers/Thor
 Hello
@@ -679,7 +679,7 @@ Vedem conținutul fișierului atât folosind o cale (relativă sau absolută), c
 
 Vedem în continuare ce se întâmplă dacă ștergem un fișier:
 
-```bash
+```shell-session
 student@uso:~$ cd /tmp
 student@uso:/tmp$ touch /home/student/uso_lab02/test
 student@uso:/tmp$ ls -l /home/student/uso_lab02
@@ -722,21 +722,21 @@ Putem rula un executabil folosind o cale relativă cum ar fi `./executabil` sau 
 
 Creăm un executabil (adică un program) numit `my_ls` care face același lucru ca și comanda `ls`:
 
-```bash
+```shell-session
 student@uso:~$ cd /home/student/uso_lab02
 student@uso:~/uso_lab02$ cp /bin/ls my_ls
 ```
 
 Executăm executabilul creat de noi ca mai jos:
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ ./my_ls
 (...) my_ls (...)
 ```
 
 Putem folosi atât calea relativă, cât și absolută:
 
-```bash
+```shell-session
 student@uso:~/uso_lab02$ ls -l
 (...)
 -rwxr-xr-x 1 student student 133792 Oct 13 14:01  my_ls
