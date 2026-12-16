@@ -1,6 +1,6 @@
 # Compilarea unui program din fișiere multiple
 
-În secțiunea anterioară, `app_dev_compile_source_file`, am creat și am compilat un sigur fișier cod sursă C, `is-prime.c`.
+În secțiunea anterioară, `Compilarea unui fișier cod sursă C`, am creat și am compilat un sigur fișier cod sursă C, `is-prime.c`.
 
 În această secțiune vom compila un program pornind de la mai multe fișiere cod sursă și fișiere header.
 Mai exact, vom crea un program care afișează factorialul și inversul unui număr întreg.
@@ -51,7 +51,7 @@ gimme number and i'll give you factorial: 12
 
 Acum, de fiecare dată când modificăm fișierul `main.c`, compilatorul va trece iar prin etapa de compilare pentru ambele fișiere cod sursă, chiar dacă `algorithms.c` nu a fost și el modificat; la fel și vice-versa.
 Acest lucru este ineficient atunci când lucrăm la un proiect mai mare, unde etapa de compilare durează mult[^1].
-În secțiunea următoare, `app_dev_object_files`, vedem cum scăpăm de această problemă.
+În secțiunea următoare, `Fișiere obiect`, vedem cum scăpăm de această problemă.
 
 Ștergem fișierul `algorithms` ca să avem directorul curat, folosind comanda `rm`.
 
@@ -61,7 +61,7 @@ student@uso:~/support/compile-multiple$ ls
 algorithms.c  algorithms.h  main.c
 ```
 
-Vom reface executabilul `algorithms` în secțiunea `app_dev_object_files`.
+Vom reface executabilul `algorithms` în secțiunea `Fișiere obiect`.
 
 ## Fișiere obiect
 
@@ -101,7 +101,7 @@ Nu este nevoie să regenerăm fișierul `algorithms.o` pentru că `algorithms.c`
 
 ### Compilarea fișierelor cod sursă în fișiere obiect
 
-În această subsecțiune vom trece prin pasul `1` din diagrama din secțiunea `app_dev_object_files`, adică pașii de *compilare*.
+În această subsecțiune vom trece prin pasul `1` din diagrama din secțiunea `Fișiere obiect`, adică pașii de *compilare*.
 
 Compilăm fișierul `main.c` într-un fișier obiect `main.o` folosind opțiunea `-c` a comenzii `gcc`:
 
@@ -125,7 +125,7 @@ Acum avem 2 fișiere obiect, `main.o` și `algorithms.o`, pe care urmează să l
 
 ### Legarea fișierelor obiect într-un fișier executabil
 
-În această subsecțiune vom trece prin pasul `2` din diagrama din secțiunea `app_dev_object_files`, adică pasul de *legare*.
+În această subsecțiune vom trece prin pasul `2` din diagrama din secțiunea `Fișiere obiect`, adică pasul de *legare*.
 
 Acum că avem 2 fișiere obiect, trebuie să le legăm pentru a obține executabilul final.
 Legăm fișierele obiect `main.o` și `algorithms.o` folosind comanda `gcc`:
@@ -137,7 +137,7 @@ algorithms  algorithms.c  algorithms.h  algorithms.o  main.c  main.o
 ```
 
 Am creat executabilul final `algorithms` din 2 fișiere obiect.
-Rulăm executabilul și vedem că are același comportament ca în secțiunea `app_dev_compile_multiple_sources`:
+Rulăm executabilul și vedem că are același comportament ca în secțiunea `Compilarea programului din surse multiple`:
 
 ``` bash
 student@uso:~/support/compile-multiple$ ./algorithms 
@@ -155,7 +155,7 @@ algorithms.c  algorithms.h  algorithms.o    main.c  main.o
 
 Plecând de la 2 fișiere obiect, `main.o` și `algorithms.o`, am obținut același executabil `algorithms`.
 
-Știind cum compilăm individual 2 fișiere cod sursă, vedem în secțiunea următoare, `app_dev_modify_recompile`, beneficiile compilării incrementale.
+Știind cum compilăm individual 2 fișiere cod sursă, vedem în secțiunea următoare, `Modificarea fișierelor sursă și recompilarea lor`, beneficiile compilării incrementale.
 Recompilăm *doar* fișierele care au fost modificate de la ultima compilare și refacem executabilul prin legarea fișierelor obiect vechi (nemodificate de la ultima compilare) cu cele noi (recompilate după modificarea fișierelor cod sursă).
 
 ### Modificarea fișierelor sursă și recompilarea lor

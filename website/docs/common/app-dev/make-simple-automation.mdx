@@ -43,7 +43,7 @@ Comanda `make` a rulat, de fapt, 2 comenzi:
 1.  De *compilare*: `gcc -c hangman.c`, comandă prin care am creat fișierul obiect `hangman.o`
 2.  De *legare*: `gcc -o hangman hangman.o`, comandă prin care am creat executabilul `hangman`.
 
-Practic, scriind doar comanda `make`, am trecut fișierul `hangman.c` prin toate etapele compilării și am obținut executabilul final, așa cum am făcut în secțiunea `app_dev_compile_multiple_sources` pentru fișierele `main.c` și `algorithms.c`.
+Practic, scriind doar comanda `make`, am trecut fișierul `hangman.c` prin toate etapele compilării și am obținut executabilul final, așa cum am făcut în secțiunea `Compilarea programului din surse multiple` pentru fișierele `main.c` și `algorithms.c`.
 
 Rulăm executabilul `hangman` ca să vedem că funcționează, ca în imaginea de mai jos:
 
@@ -53,7 +53,7 @@ Rulăm executabilul `hangman` ca să vedem că funcționează, ca în imaginea d
 
 ## Înțelegerea formatului Makefile
 
-În secțiunea anterioară, `app_dev_use_makefile`, am folosit fișierul `Makefile` ca să compilăm programul Hangman.
+În secțiunea anterioară, `Folosirea unui Makefile existent`, am folosit fișierul `Makefile` ca să compilăm programul Hangman.
 Ca să putem crea un Makefile pentru un proiect al nostru, trebuie să înțelegem formatul fișierului Makefile.
 În această secțiune vom folosi fișierul Makefile pe care l-am folosit anterior ca suport.
 
@@ -74,7 +74,7 @@ clean:
 
 Liniile din fișier sunt de două tipuri:
 
-#\. **Regulă**, care are formatul `regulă: <dependență>` (`all: hangman` sau `clean:`). Regula trebuie să existe, dependența este opțională. Vom explica ce este o dependentă în secțiunea `app_dev_dependency_makefile`
+#\. **Regulă**, care are formatul `regulă: <dependență>` (`all: hangman` sau `clean:`). Regula trebuie să existe, dependența este opțională. Vom explica ce este o dependentă în secțiunea `Adăugarea de targeturi pentru crearea fișierelor obiect`
 O *regulă* din fișierul Makefile este, de fapt, un nume asociat unui unei comenzi.
 
 ``` bash
@@ -167,7 +167,7 @@ Observăm că efectul compilării este același.
 
 ## Adăugarea de targeturi pentru crearea fișierelor obiect
 
-Am văzut în secțiunea `app_dev_use_makefile` că atunci când am compilat codul sursă pentru jocul Hangman, acesta a trecut mai întâi prin etapa de cod obiect și abia după am obținut fișierul executabil.
+Am văzut în secțiunea `Folosirea unui Makefile existent` că atunci când am compilat codul sursă pentru jocul Hangman, acesta a trecut mai întâi prin etapa de cod obiect și abia după am obținut fișierul executabil.
 
 Pentru a face acest lucru pentru proiectul TODO, vom crea mai întâi targeturi pentru crearea fișierelor obiect în fișierul Makefile. Creăm targetul <span className="title-ref">TODO.o</span> care are scopul de a compila fișierul <span className="title-ref">TODO.c</span> până în stadiul de fișier obiect.
 La fel facem și pentru celelalte fișiere cod sursă din proiect.
@@ -262,7 +262,7 @@ student@uso: make TODO
 gcc -o exec TODO.c
 ```
 
-Faptul că trebuie să dăm 2 comenzi în terminal pentru a compila un program nu este ideal. Ce ne facem dacă avem mai multe fișiere? În secțiunea următoare, `app_dev_advanced_makefile`, vom vedea cum adăugăm dependențe pentru reguli astfel încât în final, să folosim doar comanda <span className="title-ref">make</span> în terminal pentru a trece fișierul cod sursă prin toate etapele compilării.
+Faptul că trebuie să dăm 2 comenzi în terminal pentru a compila un program nu este ideal. Ce ne facem dacă avem mai multe fișiere? În secțiunea următoare, `Aprofundarea folosirii fișierelor Makefile`, vom vedea cum adăugăm dependențe pentru reguli astfel încât în final, să folosim doar comanda <span className="title-ref">make</span> în terminal pentru a trece fișierul cod sursă prin toate etapele compilării.
 
 Ștergem fișierele generate folosind comanda \`make clean\`:
 
