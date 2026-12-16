@@ -1,13 +1,10 @@
 # Gestionarea spațiului de stocare partajat
 
 :::warning
-Pentru a parcurge această secțiune este recomandat să descărcați ultima versiune a repository-ului laboratorului.
-Pentru a descărca ultima versiune a repository-ului, rulați comanda `git pull` în directorul `~/uso-lab/labs/09-task-admin/lab-container/`.
-
 Infrastructura laboratorului este bazată pe containere Docker ale căror imagini vor fi generate pe propriul calculator.
-Dacă nu aveți deja instalat Docker Engine pe sistem, scriptul `~/uso-lab/labs/09-task-admin/lab-container/lab_prepare.sh` vă va instala aplicația.
+Dacă nu aveți deja instalat Docker Engine pe sistem, scriptul `~/uso-lab.git/labs/09-task-admin/lab-container/lab_prepare.sh` vă va instala aplicația.
 
-După ce ați terminat de lucrat, vă recomandăm să opriți containerele rulând comanda `./lab_prepare.sh delete` în directorul `~/uso-lab/labs/09-task-admin/lab-container/`.
+După ce ați terminat de lucrat, vă recomandăm să opriți containerele rulând comanda `./lab_prepare.sh delete` în directorul `~/uso-lab.git/labs/09-task-admin/lab-container/`.
 
 :::
 
@@ -19,7 +16,7 @@ Soluția la această nevoie este să partajăm spațiul de stocare între server
 ## Stocare partajată folosind SSHFS
 
 :::warning
-Pentru rularea acestui demo, rulați în directorul `~/uso-lab/labs/09-task-admin/lab-container/` comanda `./lab_prepare.sh install remote` și comanda `./lab_prepare.sh install ssh-server`.
+Pentru rularea acestui demo, rulați în directorul `~/uso-lab.git/labs/09-task-admin/lab-container/` comanda `./lab_prepare.sh install remote` și comanda `./lab_prepare.sh install ssh-server`.
 Pentru a ne conecta la infrastructura pentru această secțiune, vom folosi comanda `./lab_prepare.sh connect local`.
 
 :::
@@ -170,7 +167,7 @@ Vom face acest lucru accesând linkul afișat de aplicație.
 ### Exercițiu: Stocarea partajată folosind Dropbox
 
 :::warning
-Pentru rezolvarea acestui exercițiu, rulați în directorul `~/uso-lab/labs/09-task-admin/lab-container/` comanda `./lab_prepare.sh install dropbox`.
+Pentru rezolvarea acestui exercițiu, rulați în directorul `~/uso-lab.git/labs/09-task-admin/lab-container/` comanda `./lab_prepare.sh install dropbox`.
 Pentru a ne conecta la infrastructura pentru această secțiune, vom folosi comanda `./lab_prepare.sh connect dropbox`.
 Aplicația dropbox este deja descărcată, trebuie doar să o porniți.
 

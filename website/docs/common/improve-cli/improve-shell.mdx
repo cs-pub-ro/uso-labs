@@ -315,7 +315,7 @@ Este recomandat să folosiți opțiunea `-p` atunci când vă scrieți onelineru
 În exemplul următor ne dorim să mutăm toate fișierele `.c` în directorul `părinte`:
 
 ``` bash
-student@uso:~/uso-lab/labs/06-scripting/support/02-one-liners/rename/src$ ls *.c | xargs -p mv ..
+student@uso:~/uso-lab.git/labs/06-scripting/support/02-one-liners/rename/src$ ls *.c | xargs -p mv ..
 mv .. casts.c endian.c ptr.c signed-unsigned-representation.c signed-unsigned.c test-hard-link.c use-__thread.c?...
 ```
 
@@ -325,7 +325,7 @@ Problema este că avem destinația (`..`) înaintea fișierelor care trebuie mut
 Pentru a rezolva această problemă folosim opțiunea `-I str`, ca mai jos:
 
 ``` bash
-student@uso:~/uso-lab/labs/06-scripting/support/02-one-liners/rename/src$ ls *.c | xargs -I str -p mv str ..
+student@uso:~/uso-lab.git/labs/06-scripting/support/02-one-liners/rename/src$ ls *.c | xargs -I str -p mv str ..
 mv casts.c ..?...n
 mv endian.c ..?...n
 mv ptr.c ..?...n

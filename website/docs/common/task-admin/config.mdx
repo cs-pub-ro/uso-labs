@@ -68,13 +68,13 @@ Vom folosi comanda `alias` pentru defini un alias.
 
 ```
 student@uso:~$ alias gs="git status"
-student@uso:~$ cd uso-lab/
-student@uso:~/uso-lab$ gs
+student@uso:~$ cd uso-lab.git/
+student@uso:~/uso-lab.git$ gs
 On branch master
 Your branch is up to date with 'origin/master'.
 
 nothing to commit, working tree clean
-student@uso:~/uso-lab$ alias
+student@uso:~/uso-lab.git$ alias
 [...]
 alias gs='git status'
 alias gti='git'
@@ -84,7 +84,7 @@ alias ll='ls -alF'
 alias ls='ls --color=auto'
 ```
 
-Am definit aliasul `gs` pentru comanda `git status` și am verificat-o în repository-ul `uso-lab`.
+Am definit aliasul `gs` pentru comanda `git status` și am verificat-o în repository-ul `uso-lab.git`.
 
 Pentru a verifica ce aliasuri sunt definite, vom folosi comanda `alias` fără parametri.
 
@@ -206,8 +206,8 @@ Pornind un nou shell, vedem că promptul s-a schimbat, acum nu mai este colorat.
 Când schimbăm directorul curent într-un repository Git, în prompt va apărea și branch-ul pe care este setată replica repository-ului.
 
 ```
-student@uso:~- cd uso-lab/
-student@uso:~/uso-lab-[master !?] check-language-support ^C
+student@uso:~- cd uso-lab.git/
+student@uso:~/uso-lab.git-[master !?] check-language-support ^C
 ```
 
 ### Exercițiu: Configurarea promptului

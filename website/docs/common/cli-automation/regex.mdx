@@ -45,7 +45,7 @@ Pentru căutarea și selectarea de linii din fișiere text folosim comanda `grep
 Astfel, dacă dorim să selectăm studenții care au litera `z` în numele lor, folosim comanda
 
 ``` bash
-student@uso:~/uso-lab/labs/06-scripting/support/00-basics$ grep 'z' students.txt 
+student@uso:~/uso-lab.git/labs/06-scripting/support/00-basics$ grep 'z' students.txt 
 GHECENCO F. Răzvan  312CC   8   8.75    4.67
 MARIN N. Răzvan 312CC   5   3.5 4.2
 ```
@@ -104,7 +104,7 @@ Doar că expresia `z` nu se potrivește (nu face *match*) pe litera `Z` (majuscu
 Pentru a selecta studenții al cărore nume conține atât litera `z`, cât și `Z` (majusculă) folosim expresia regulată `[zZ]` și comanda
 
 ``` bash
-student@uso:~/uso-lab/labs/06-scripting/support/00-basics$ grep '[zZ]' students.txt 
+student@uso:~/uso-lab.git/labs/06-scripting/support/00-basics$ grep '[zZ]' students.txt 
 PAJARCU Z.P. Raul-Constantin    312CC   2   0.5 1.7
 GHECENCO F. Răzvan  312CC   8   8.75    4.67
 MARIN N. Răzvan 312CC   5   3.5 4.2
@@ -118,7 +118,7 @@ Dacă vrem să selectăm studenții al căror nume de familie începe cu litera 
 Vom folosi, așadar, comanda de mai jos:
 
 ``` bash
-student@uso:~/uso-lab/labs/06-scripting/support/00-basics$ grep '^F' students.txt 
+student@uso:~/uso-lab.git/labs/06-scripting/support/00-basics$ grep '^F' students.txt 
 FLOREA N. Monica-Andreea    313CC   9   7.5 8.5
 FULGER P. Alexandru-Gabriel 315CC   7   4.25    5
 ```
@@ -129,7 +129,7 @@ Pentru început vom folosi expresia regulată `[ -]F` care face match pe caracte
 Comanda aferentă este:
 
 ``` bash
-student@uso:~/uso-lab/labs/06-scripting/support/00-basics$ grep '[ -]F' students.txt 
+student@uso:~/uso-lab.git/labs/06-scripting/support/00-basics$ grep '[ -]F' students.txt 
 ONEA I. Flavia-Katilina 311CC   7   6.5 4.33
 PLEȘEA Fl. Alexandru    311CC   9   9.25    7.9
 GHECENCO F. Răzvan  312CC   8   8.75    4.67
@@ -168,7 +168,7 @@ Găsiți această precizare în pagina de manual a comenzii `grep`; căutați ș
 Astfel, comanda `grep` pentru a extrage studenții al căror prenume începe cu litera `F` este
 
 ``` bash
-student@uso:~/uso-lab/labs/06-scripting/support/00-basics$ grep '[ -]F[a-z]\+[^\.]' students.txt 
+student@uso:~/uso-lab.git/labs/06-scripting/support/00-basics$ grep '[ -]F[a-z]\+[^\.]' students.txt 
 ONEA I. Flavia-Katilina 311CC   7   6.5 4.33
 EPURE P. Andi-Florin    314CC   8   9.5 3.67
 NEACȘU C. Florin-Mărgărit   314CC   10  9   9

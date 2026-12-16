@@ -1,0 +1,32 @@
+---
+sidebar_position: 0
+sidebar_label: "Pregătirea mediului de lucru"
+title: "Pregătirea mediului de lucru"
+---
+
+# Pregătirea mediului de lucru
+
+Majoritatea laboratoarelor folosesc fișiere de suport și scripturi din [repository-ul `uso-lab`](https://github.com/systems-cs-pub-ro/uso-lab).
+Pe mașina virtuală dedicată laboratorului, repository-ul se găsește deja în directorul `~/uso-lab.git`.
+
+## Verificarea repository-ului
+
+Verificați că directorul există:
+
+```
+student@uso:~$ ls ~/uso-lab.git/labs/
+```
+
+Dacă directorul lipsește, fie pentru că l-ați șters din greșeală, fie pentru că lucrați pe sistemul nativ, descărcați-l rulând comanda:
+
+```
+student@uso:~$ git clone https://github.com/systems-cs-pub-ro/uso-lab ~/uso-lab.git
+```
+
+## Actualizarea repository-ului
+
+Înainte de a începe un laborator, aduceți repository-ul la ultima versiune:
+
+```
+student@uso:~$ git -C ~/uso-lab.git pull
+```

@@ -560,10 +560,10 @@ Observăm că putem să combinăm orice elemente de globbing, așa cum am făcut
 ### Extra: Folosirea ad-litteram a caracterelor speciale
 
 Există cazuri când numele fișierelor conțin caractere speciale.
-Unele fișiere pot fi prefixate cu o categorie din care fac parte, ca în exemplul de mai jos din directorul `~/uso-lab/labs/05-cli/support`:
+Unele fișiere pot fi prefixate cu o categorie din care fac parte, ca în exemplul de mai jos din directorul `~/uso-lab.git/labs/05-cli/support`:
 
 ``` bash
-student@uso:~/uso-lab/labs/05-cli/support$ ls tutorial/uni/
+student@uso:~/uso-lab.git/labs/05-cli/support$ ls tutorial/uni/
 '[USO] Course 01.pdf'  '[USO] Course 02.pdf'
 ```
 
@@ -572,7 +572,7 @@ Vrem să îi spunem sintaxei de globbing că în acest caz, șirul **\[USO\]** n
 Pentru a face acest lucru, încadrăm șirul între ghilimele `"`:
 
 ``` bash
-student@uso:~/uso-lab/labs/05-cli/support$ ls support-globbing/"[USO]"*
+student@uso:~/uso-lab.git/labs/05-cli/support$ ls support-globbing/"[USO]"*
 'support-globbing/[USO] cursuri 1.ppt'   'support-globbing/[USO] slides 1.ppt'
 'support-globbing/[USO] cursuri 10.ppt'  'support-globbing/[USO] slides 10.ppt'
 'support-globbing/[USO] cursuri 2.ppt'   'support-globbing/[USO] slides 2.ppt'
@@ -591,7 +591,7 @@ Termenul vine de la cuvântul **escape** (a scăpa), și exprimă faptul că sc�
 
 ### Exerciții
 
-Pentru exercițiile următoare vom folosi fișierele din directorul de suport `~/uso-lab/labs/05-cli/support/support-globbing`.
+Pentru exercițiile următoare vom folosi fișierele din directorul de suport `~/uso-lab.git/labs/05-cli/support/support-globbing`.
 
 1.  Creați un director numit `pdfs`.
     Mutați toate fișierele cu extensia `.pdf` din directorul curent în directorul `pdfs`.

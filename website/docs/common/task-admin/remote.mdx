@@ -1,13 +1,10 @@
 # Conectarea la workstation
 
 :::warning
-Pentru a parcurge această secțiune este recomandat să descărcați ultima versiune a repository-ului laboratorului.
-Pentru a descărca ultima versiune a repository-ului, rulați comanda `git pull` în directorul `~/uso-lab/labs/09-task-admin/lab-container/`.
-
 Infrastructura laboratorului este bazată pe containere Docker ale căror imagini vor fi generate pe propriul calculator.
-Dacă nu aveți deja instalat Docker Engine pe sistem, scriptul `~/uso-lab/labs/09-task-admin/lab-container/lab_prepare.sh` va instala aplicația.
+Dacă nu aveți deja instalat Docker Engine pe sistem, scriptul `~/uso-lab.git/labs/09-task-admin/lab-container/lab_prepare.sh` va instala aplicația.
 
-După ce ați terminat de lucrat, vă recomandăm să opriți containerele rulând comanda `./lab_prepare.sh delete` în directorul `~/uso-lab/labs/09-task-admin/lab-container/`.
+După ce ați terminat de lucrat, vă recomandăm să opriți containerele rulând comanda `./lab_prepare.sh delete` în directorul `~/uso-lab.git/labs/09-task-admin/lab-container/`.
 
 :::
 
@@ -25,7 +22,7 @@ Nu vom aborda soluția bazată pe DDNS, deoarece aceasta presupune că avem o ad
 ## Problema adreselor IP private
 
 :::warning
-Pentru rularea acestui demo, rulați în directorul `~/uso-lab/labs/09-task-admin/lab-container/` comanda `./lab_prepare.sh install remote` și comanda `./lab_prepare.sh install local` Pentru a ne conecta la infrastructura pentru această secțiune, vom folosi comanda `./lab_prepare.sh connect` având ca parametru numele mașinii la care vrem să ne conectăm, `local` sau `remote`.
+Pentru rularea acestui demo, rulați în directorul `~/uso-lab.git/labs/09-task-admin/lab-container/` comanda `./lab_prepare.sh install remote` și comanda `./lab_prepare.sh install local` Pentru a ne conecta la infrastructura pentru această secțiune, vom folosi comanda `./lab_prepare.sh connect` având ca parametru numele mașinii la care vrem să ne conectăm, `local` sau `remote`.
 
 :::
 
@@ -80,7 +77,7 @@ Pentru a recapitula funcționalitatea utilitarului `ping`, revizitați capitolul
 
 :::warning
 Pentru acest demo vom lucra pe stația `remote`.
-Pentru a ne conecta la stația `remote` vom rula comanda `./lab_prepare.sh connect remote` în directorul `~/uso-lab/labs/09-task-admin/lab-container/`.
+Pentru a ne conecta la stația `remote` vom rula comanda `./lab_prepare.sh connect remote` în directorul `~/uso-lab.git/labs/09-task-admin/lab-container/`.
 
 :::
 
@@ -282,7 +279,7 @@ Pentru aceasta putem folosi infrastructura pe care am prezentat-o în capitolul 
 ## Conectarea folosind un tunel SSH
 
 :::warning
-Pentru rularea acestui demo, rulați în directorul `~/uso-lab/labs/09-task-admin/lab-container/` comanda `./lab_prepare.sh install ssh-server`.
+Pentru rularea acestui demo, rulați în directorul `~/uso-lab.git/labs/09-task-admin/lab-container/` comanda `./lab_prepare.sh install ssh-server`.
 Pentru a ne conecta la infrastructura pentru această secțiune, vom folosi comanda `./lab_prepare.sh connect` având ca parametrul numele mașinii la care vrem să ne conectăm, `local`, `remote` sau `ssh-server`.
 
 :::

@@ -16,16 +16,16 @@ Din acest motiv putem spune că sed este un tr mai avansat, tr++ :).
 Spre exemplu, folosind atât **tr**, cât și **sed**, să înlocuim caracterul ',' cu `TAB` în `student.csv`:
 
 ```
-student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ cat students.csv | tr , "\t" > students.out
-student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ cat students.out 
+student@ubuntu:~/uso-lab.git/labs/06-scripting/support/00-basics$ cat students.csv | tr , "\t" > students.out
+student@ubuntu:~/uso-lab.git/labs/06-scripting/support/00-basics$ cat students.out 
 VLĂDUȚU I. Liviu-Alexandru  311CC   6   3.5 5.22
 GEORGIU V. Alexandra-Maria  311CC   10  10  9.67
 PĂUNOIU N. Gabriel  311CC   7   6.5 3.5
 BĂCÎRCEA A. Andrei  311CC   7   5.5 4.44
 [...]
  
-student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ sed 's/,/\t/g' students.csv > students.out 
-student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ cat students.out 
+student@ubuntu:~/uso-lab.git/labs/06-scripting/support/00-basics$ sed 's/,/\t/g' students.csv > students.out 
+student@ubuntu:~/uso-lab.git/labs/06-scripting/support/00-basics$ cat students.out 
 VLĂDUȚU I. Liviu-Alexandru  311CC   6   3.5 5.22
 GEORGIU V. Alexandra-Maria  311CC   10  10  9.67
 PĂUNOIU N. Gabriel  311CC   7   6.5 3.5
@@ -38,16 +38,16 @@ Pentru a înlocui șiruri de caractere, tr nu mai oferă funcționalitatea dorit
 În exemplul de mai jos, `1` este translatat în `2` indiferent unde apare, iar `C` în `A`:
 
 ```
-student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ cat students.csv | tr "311CC" "312CA" > students.out
-student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ cat students.out 
+student@ubuntu:~/uso-lab.git/labs/06-scripting/support/00-basics$ cat students.csv | tr "311CC" "312CA" > students.out
+student@ubuntu:~/uso-lab.git/labs/06-scripting/support/00-basics$ cat students.out 
 VLĂDUȚU I. Liviu-Alexandru,322AA,6,3.5,5.22
 GEORGIU V. Alexandra-Maria,322AA,20,20,9.67
 PĂUNOIU N. Gabriel,322AA,7,6.5,3.5
 BĂAÎRAEA A. Andrei,322AA,7,5.5,4.44
 [...]
  
-student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ sed "s/311CC/312CA/g" students.csv > students.out
-student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ cat students.out 
+student@ubuntu:~/uso-lab.git/labs/06-scripting/support/00-basics$ sed "s/311CC/312CA/g" students.csv > students.out
+student@ubuntu:~/uso-lab.git/labs/06-scripting/support/00-basics$ cat students.out 
 VLĂDUȚU I. Liviu-Alexandru,312CA,6,3.5,5.22
 GEORGIU V. Alexandra-Maria,312CA,10,10,9.67
 PĂUNOIU N. Gabriel,312CA,7,6.5,3.5
@@ -60,7 +60,7 @@ BĂCÎRCEA A. Andrei,312CA,7,5.5,4.44
 Am văzut în laboratoarele precedente cum putem extrage informații structurate pe linii și coloane folosind utilitarul **cut**.
 
 ```
-student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ cat /etc/passwd | cut -d':' -f1,6 | head -3
+student@ubuntu:~/uso-lab.git/labs/06-scripting/support/00-basics$ cat /etc/passwd | cut -d':' -f1,6 | head -3
 root:/root
 daemon:/usr/sbin
 bin:/bin
@@ -70,19 +70,19 @@ Utilitarul [awk](https://linux.die.net/man/1/awk) permite aceleași acțiuni ca 
 Spre exemplu, awk poate folosi o expresie regulată ca delimitator, pe când cut acceptă un singur caracter:
 
 ```
-student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ netstat -i
+student@ubuntu:~/uso-lab.git/labs/06-scripting/support/00-basics$ netstat -i
 Kernel Interface table
 Iface   MTU Met   RX-OK RX-ERR RX-DRP RX-OVR    TX-OK TX-ERR TX-DRP TX-OVR Flg
 eth0       1500 0      1955      0      0 0           521      0      0      0 BMRU
 lo        65536 0       359      0      0 0           359      0      0      0 LRU
  
-student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ netstat -i | cut -d' ' -f1,2
+student@ubuntu:~/uso-lab.git/labs/06-scripting/support/00-basics$ netstat -i | cut -d' ' -f1,2
 Kernel Interface
 Iface 
 eth0 
 lo 
  
-student@ubuntu:~/uso-lab/labs/06-scripting/support/00-basics$ netstat -i | awk -F' *' '{print $1,$2,$4}'
+student@ubuntu:~/uso-lab.git/labs/06-scripting/support/00-basics$ netstat -i | awk -F' *' '{print $1,$2,$4}'
 Kernel Interface 
 Iface MTU RX-OK
 eth0 1500 1955
@@ -101,7 +101,7 @@ Există script-uri awk complexe ce se aseamănă programelor C. Printre altele, 
 Dacă dorim să sortăm studenții din fișier în ordinea numelor vom folosi comanda `sort`:
 
 ```
-student@uso:~/uso-lab/labs/06-scripting/00-basics$ sort students.csv 
+student@uso:~/uso-lab.git/labs/06-scripting/00-basics$ sort students.csv 
 ALECU C. Ionuț-Gabriel,312CC,7,4.5,6.4
 ASĂVOAEI P. Cătălin,315CC,8,6.75,7
 BADEA P. Bogdan,314CC,4,2.75,1.56
@@ -133,7 +133,7 @@ Dorim să facem o sortare numerică descrescătoare după notă, urmată de o so
 Astfel, pentru a sorta intrările în ordinea notei, vom folosi separatorul `,` (virgulă, *comma*) și coloana a 3-a pentru cheie:
 
 ```
-student@uso:~/uso-lab/labs/06-scripting/support/00-basics$ sort -t ',' -k 3,3nr -k 2,2 students.csv
+student@uso:~/uso-lab.git/labs/06-scripting/support/00-basics$ sort -t ',' -k 3,3nr -k 2,2 students.csv
 GEORGIU V. Alexandra-Maria,311CC,10,10,9.67
 MUȘATESCU V. Alexandru-Petrișor,311CC,10,8.5,9
 RADU L. Alina,311CC,10,10,7.89
@@ -154,11 +154,11 @@ BENE D. Adrian,312CC,9,10,5
 ```
 
 ```
-student@uso:~/uso-lab/labs/06-scripting/support/00-basics$ sort -t ',' -k 3,3nr -k 2,2 students.csv | wc -l
+student@uso:~/uso-lab.git/labs/06-scripting/support/00-basics$ sort -t ',' -k 3,3nr -k 2,2 students.csv | wc -l
 93
-student@uso:~/uso-lab/labs/06-scripting/support/00-basics$ sort -t ',' -k 3,3nr -k 2,2 students.csv | uniq | wc -l
+student@uso:~/uso-lab.git/labs/06-scripting/support/00-basics$ sort -t ',' -k 3,3nr -k 2,2 students.csv | uniq | wc -l
 92
-student@uso:~/uso-lab/labs/06-scripting/support/00-basics$ uniq students.csv | wc -l
+student@uso:~/uso-lab.git/labs/06-scripting/support/00-basics$ uniq students.csv | wc -l
 93
 ```
 
