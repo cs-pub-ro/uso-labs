@@ -7,7 +7,7 @@ De regulă, suntem interesați de două categorii de informații:
 
 1.  Din punct de vedere al sistemului de operare, vrem să aflăm distribuția pe care rulăm (Ubuntu), versiunea distribuției (18.04) și versiunea de kernel a sistemului (4.15.0-118-generic).
     Vrem să știm dacă sistemul nostru are aplicate ultimele patch-uri de securitate sau nu.
-2.  Din punctul de vedere al specificațiilor hardware ale mașinii pe care rulăm suntem interasați să aflăm modelul și arhitectura procesorului pe care rulăm și cantitatea memoriei RAM de pe sistem.
+2.  Din punctul de vedere al specificațiilor hardware ale mașinii pe care rulăm suntem interesați să aflăm modelul și arhitectura procesorului pe care rulăm și cantitatea memoriei RAM de pe sistem.
     Vrem să știm dacă putem rula o anumită aplicație pe sistemul nostru sau nu.
 
 ## Inspectarea sistemului de operare
@@ -16,7 +16,7 @@ De regulă, suntem interesați de două categorii de informații:
 
 Pentru a afișa informații despre numele și versiunea distribuției avem două opțiuni:
 
-1.  Folosind utilitarul `lsb_realease`:
+1.  Folosind utilitarul `lsb_release`:
 
     ``` bash
     student@uso:~$ lsb_release -a
@@ -125,7 +125,7 @@ Pentru a afișa informații despre tipul și arhitectura procesorului pe care î
     [...]
     ```
 
-Observăm că ambele metode afișează aceeleași informații.
+Observăm că ambele metode afișează aceleași informații.
 Pentru a afla dacă putem rula o aplicație, de interes pentru noi este arhitectura procesorului, care în exemplul de mai sus este **x86_64**.
 
 ### Afișarea informațiilor despre memorie
@@ -157,11 +157,11 @@ Pentru a afișa informații despre cantitatea de memorie instalată și memorie 
     [...]
     ```
 
-Utilitarul `free` parsează și afișază conținutul fișierului `/proc/meminfo`.
+Utilitarul `free` parsează și afișează conținutul fișierului `/proc/meminfo`.
 Este de preferat utilizarea utilitarului deoarece putem folosi opțiunea `-h`.
 
 :::note
-Informațiile aișate prin oricare din cele două metode reprezintă un snap shot al stării sistemului în momentul în care am executat una din cele două metode.
+Informațiile afișate prin oricare din cele două metode reprezintă un snap shot al stării sistemului în momentul în care am executat una din cele două metode.
 Pentru a obține informații în mod interactiv putem folosi utilitarul `top` sau `htop`.
 
 :::

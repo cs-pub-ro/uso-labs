@@ -214,7 +214,7 @@ Pentru a înlănțui comenzi în shellul Bash avem trei operatori disponibili:
   -bash: cd: operators/demo: No such file or directory
   ```
 
-  În exemplul de mai sus, comanda `mkdir` a eșuat deoarece nu a găsit directorul `operators` în care să creeze directorul `demo`. Cu toate acestea, operatorul `;` doar separă comenzile între ele, așa că și comanda `cd operators/demo` a fost executată, și și aceasta a eșuat deoarece nu există calea `operators/demo`.
+  În exemplul de mai sus, comanda `mkdir` a eșuat deoarece nu a găsit directorul `operators` în care să creeze directorul `demo`. Cu toate acestea, operatorul `;` doar separă comenzile între ele, așa că și comanda `cd operators/demo` a fost executată, și aceasta a eșuat deoarece nu există calea `operators/demo`.
 
   Folosim operatorul `;` pentru a înlănțui comenzi care sunt independente unele de altele, și deci execuția lor nu depinde de succesul unei comenzi precedente.
 
@@ -261,7 +261,7 @@ O astfel de înlănțuire de comenzi este numită **oneliner**.
 
 Așa cum am descoperit în secțiunile și capitolele anterioare, în mediul Linux avem multe utilitare care rezolvă o nevoie specifică: `ls` afișează informații despre fișiere, `ps` despre procese, `grep` filtrează, etc.
 Toate acestea au la bază filozofia mediului Linux: "do one thing and do it well".
-Ca întodeauna, frumusețea stă în simplitate: avem o suită de unelte la dispoziție, fiecare capabilă să rezolve rapid o sarcină dată; pentru a rezolva o problemă mai complexă trebuie doar să îmbinăm uneltele.
+Ca întotdeauna, frumusețea stă în simplitate: avem o suită de unelte la dispoziție, fiecare capabilă să rezolve rapid o sarcină dată; pentru a rezolva o problemă mai complexă trebuie doar să îmbinăm uneltele.
 
 Operatorul `|` (pipe) ne ajută să facem acest lucru.
 Atunci când folosim operatorul `|` preluăm rezultatul comenzii din stânga operatorului și îl oferim ca intrare comenzii aflate în dreapta operatorului.
@@ -311,7 +311,7 @@ Comanda din exemplul de mai sus afișează informații în format lung despre to
 
 Dacă folosim opțiunea `-p` a utilitarului `xargs`, acesta o să ne afișeze ce comandă urmează să execute și așteaptă confirmarea noastră prin apăsarea tastei `y` (yes) sau `n` (no).
 Este recomandat să folosiți opțiunea `-p` atunci când vă scrieți onelinerul, pentru a verifica dacă comanda pe care urmează să o executați este corectă.
-În exemplul următor ne dorim să mutăm toate fisierele `.c` în directorul `părinte`:
+În exemplul următor ne dorim să mutăm toate fișierele `.c` în directorul `părinte`:
 
 ``` bash
 student@uso:~/uso-lab/labs/06-scripting/support/02-one-liners/rename/src$ ls *.c | xargs -p mv ..
@@ -433,7 +433,7 @@ Observăm că am folosit sintaxa `2> errs` pentru a redirecta erorile în fișie
 Observăm că pentru a redirecta ieșirea standard putem omite descriptorul de fișier, așa cum am făcut cu `> out`.
 
 Atunci când rulăm o comandă, redirectăm erorile într-un fișier pentru că vrem să verificăm că totul s-a executat cu succes.
-De cele mai multe ori suntem în rumătorul scenariu:
+De cele mai multe ori suntem în următorul scenariu:
 
 1.  Urmează să executăm o comandă care durează mai mult timp și pentru care nu putem să ținem pasul, cu ochiul liber, cu fluxul de afișare a datelor pe ecran.
     Un exemplu este compilarea unui proiect mai mare.
@@ -518,7 +518,7 @@ Pe sistemele Linux găsim un număr de fișiere speciale pe care le putem folosi
   Utilitarul `xxd` afișează în hexazecimal textul primit la STDIN.
   Trecem rezultatul lui `cat` prin `xxd` deoarece valoarea **0** nu este un caracter printabil.
   Cu alte cuvinte nu este un caracter obișnuit, ca cele de pe tastatură, deoarece nu are un echivalent grafic.
-  Folosim `Ctrl+c` pentru a opri execția.
+  Folosim `Ctrl+c` pentru a opri execuția.
 
   **Exercițiu**: Rulați comanda `cat /dev/zero` pentru a înțelege nevoia utilitarului `xxd` din exemplul de mai sus.
 

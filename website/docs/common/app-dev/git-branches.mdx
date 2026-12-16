@@ -68,7 +68,7 @@ Crearea unui commit nou pe un *alt* branch va modifica istoricul ca în imaginea
 În acest moment, pe repository-ul nostru aveți un singur branch - **master**.
 În continuare vom lucra la proiectul nostru `array-sorting-algorithms`, dar vom face schimbări de pe alte branch-uri.
 
-În următoarea secțiune vom adăuga un fișier `.gitignore` proiectului și vom adăuga implementarea pentru agloritmul Merge Sort.
+În următoarea secțiune vom adăuga un fișier `.gitignore` proiectului și vom adăuga implementarea pentru algoritmul Merge Sort.
 
 :::note
 În general adăugăm fișierul `.gitignore` la un proiect de pe branch-ul master.
@@ -179,7 +179,7 @@ Am publicat commitul în repository-ul remote pe branch-ul `add-gitignore`.
 Odată cu publicarea commitului pe GitHub, a fost creat și branch-ul `add-gitignore` în repository-ul remote.
 
 :::note
-Orice operație trebuie să fie urmată de o operație de verficare.
+Orice operație trebuie să fie urmată de o operație de verificare.
 Din grabă sau neatenție, putem face operații incorecte și este mai ușor să le remediem pe loc decât mai târziu.
 Spre exemplu, după crearea unui commit, verificăm **statusul repository-ului** și **istoricul de commituri**.
 
@@ -277,7 +277,7 @@ Vedem commitul și pe GitHub ca în imaginea de mai jos pe branch-ul **master**:
 După ce terminăm lucrul pe un branch, îl ștergem.
 Vom folosi noi ramuri de dezvoltare (*branch-uri*) pentru alte funcționalități, deci nu vom mai avea nevoie de branch-urile vechi.
 
-În acestă secțiune vom șterge branch-ul **add-gitignore** atât din repository-ul local cât și din interfața GitHub.
+În această secțiune vom șterge branch-ul **add-gitignore** atât din repository-ul local cât și din interfața GitHub.
 
 Trebuie să ne aflăm pe un branch diferit față de cel pe care vrem să-l ștergem.
 Verificăm branch-ul pe care ne aflăm folosind comanda `git branch`:
@@ -299,7 +299,7 @@ student@uso:~/array-sorting-algorithms$ git branch
 ```
 
 Am șters branch-ul **add-gitignore** din repository-ul local și am rămas doar cu branch-ul **master**.
-Ștergem acum branch-ul **add-gitiginore** și din repository-ul origin folosind comanda `git push`:
+Ștergem acum branch-ul **add-gitignore** și din repository-ul origin folosind comanda `git push`:
 
 ``` bash
 student@uso:~/array-sorting-algorithms$ git push origin --delete add-gitignore
@@ -330,7 +330,7 @@ Switched to branch 'update-gitignore'
 Suntem pe branch-ul **update-gitignore** și adăugăm linia `build/` în fișierul `.gitignore`.
 
 :::note
-De obicei, într-un proiect vom avea un director în care punem fișierele generate (spre exemplu, fișierele excutabile).
+De obicei, într-un proiect vom avea un director în care punem fișierele generate (spre exemplu, fișierele executabile).
 Astfel, punem doar numele directorului în `.gitginore` și toate fișierele din el vor fi ignorate de Git.
 
 Alternativa ar fi să adăugăm numele tuturor fișierelor executabile pe care le generăm în `.gitignore`.
@@ -344,7 +344,7 @@ Putem face acest lucru folosind un editor text sau folosind următoarea comandă
 student@uso:~/array-sorting-algorithms$ echo "build/" >> .gitignore
 ```
 
-Creăm un commit care să conțină modificărea din fișierul `.gitignore`.
+Creăm un commit care să conțină modificarea din fișierul `.gitignore`.
 
 ``` bash
 student@uso:~/array-sorting-algorithms$ git status

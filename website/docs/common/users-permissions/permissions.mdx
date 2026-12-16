@@ -7,7 +7,7 @@ Permisiunile (sau drepturile sau privilegiile) se referă la acțiuni pe care ut
 aceste acțiuni se vor efectua prin intermediul unor procese aparținând utilizatorului.
 Utilizatorul privilegiat (superuser, `root`) are permisiuni complete în sistem și poate realiza orice acțiuni.
 Un utilizator neprivilegiat (așa cum este utilizatorul `student`) poate executa doar un subset al acestora;
-acțiunile considerate critice sau sensibile nu pot fi executate de un utilizator neprvilegiat;
+acțiunile considerate critice sau sensibile nu pot fi executate de un utilizator neprivilegiat;
 spunem că utilizatorul nu are permisiunile necesare;
 acest lucru îl putem observa în linia de comandă prin primirea unui mesaj de tipul `Permission denied`, ca atunci când utilizatorul `student` dorește vizualizarea conținutului fișierului `/etc/shadow`:
 
@@ -81,7 +81,7 @@ bash: ./hello.sh: Permission denied
 
 Am folosit, în comenzile de mai sus:
 
-- comanda `cat` pentru a afișa continutul unui fișier și pentru a verifica, astfel, permisiunea de citire.
+- comanda `cat` pentru a afișa conținutul unui fișier și pentru a verifica, astfel, permisiunea de citire.
   Putem vizualiza conținutul fișierului `readonly`, care are permisiune de citire, dar nu al fișierelor `writeonly` și `noperm` care nu au permisiune de citire.
 - redirectarea ieșirii comenzii `echo test` pentru a scrie conținut într-un fișier și pentru a verifica, astfel, permisiunea de scriere.
   Putem scrie conținut în fișierul `writeonly`, care are permisiune de scriere, dar nu în fișierele `readonlyonly` și `noperm` care nu au permisiune de scriere.
@@ -89,7 +89,7 @@ Am folosit, în comenzile de mai sus:
   Fișierul `hello.sh` nu are permisiune de execuție, astfel câ încercarea de a îl executa va eșua.
   La fel ar fi cazul și celorlalte fișiere, nici unul dintre care nu are permisiune de execuție.
 
-Observăm că în cazul unor comenzi eșuate din cauza lipsei de permisiuni, mesajul afîșat este mereu același: _Permission denied_\*.
+Observăm că în cazul unor comenzi eșuate din cauza lipsei de permisiuni, mesajul afișat este mereu același: _Permission denied_\*.
 
 #### Alte moduri de vizualizare a permisiunilor
 

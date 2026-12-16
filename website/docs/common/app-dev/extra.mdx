@@ -13,13 +13,13 @@ De acestea ne vom ajuta să înțelegem practic cele două tipuri de biblioteci 
 ## Ce sunt bibliotecile
 
 Aceeași utilitate pe care o au și funcțiile din limbajul C, aceea de a permite scrierea unui cod modularizat și reutilizabil, în același sens funcționează și bibliotecile, permit reutilizarea codului sursă.
-Pe scurt, bibliotecile reprezintă un pachet de funcțîi precompilate care te ajută în dezvoltarea mai rapidă a programelor, pentru că tu să nu rescrii acele funcțîi de la zero. Printre cele mai cunoscute biblioteci de C reamintim: stdio.h, strîng.h, stdlib.h, math.h.
+Pe scurt, bibliotecile reprezintă un pachet de funcții precompilate care te ajută în dezvoltarea mai rapidă a programelor, pentru că tu să nu rescrii acele funcții de la zero. Printre cele mai cunoscute biblioteci de C reamintim: stdio.h, string.h, stdlib.h, math.h.
 Însă, este de avut în vedere faptul că bibliotecile nu sunt executabile, ci doar fișiere de tip header ce includ în procesul de linkeditare fișierul obiect asociat lor, permițându-ți să foloseșți conținutul acestora.
 
 În limbajul C, regăsim două tipuri de biblioteci: _statice_ și _dinamice_.
 \* Diferența majoră dintre ele este faptul că cele statice sunt incluse în fișierul executabil final în compile-time, combinând munca ta cu librăria, în timp ce bibliotecile dinamice sunt combinate la run-time, astfel că nu au nevoie de recompilare sau relink-uire.
 \* O altă diferență rezultată din prima este faptul că bibliotecile statice sunt mai rapide, deoarece codul binar este inclus direct în cod, dar rezultă și dezavantajul faptului că executabilul final va avea o dimensiune mult mai mare. În schimb, în cazul bibliotecilor dinamice, ele 'trăiesc' independent de program și doar oferă funcțiile care sunt apelate, rezultând un executabil de dimensiuni mai mici,
-cu costul timpului care va fi mai mare, datorită faptului că acea funcție trebuie căutată în acesta librărie de fiecare dată.
+cu costul timpului care va fi mai mare, datorită faptului că acea funcție trebuie căutată în această librărie de fiecare dată.
 \* În final, avantajul folosirii unei biblioteci dinamice este faptul că poate fi folosită de mai multe procese în același timp, în timp ce o bibliotecă statică este legată de un singur proces.
 
 ## Crearea unei biblioteci statice și utilizarea eia

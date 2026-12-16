@@ -50,12 +50,12 @@ SYNOPSIS
 Observăm că ultima linie din terminal, **Manual page man(1) line 1 (press h for help or q to quit)**, ne oferă mai multe informații:
 
 - Ne aflăm pe prima linie din prima pagină a manualului
-- Putem apăsa tasta `h` pentru a acesa meniul de ajutor
+- Putem apăsa tasta `h` pentru a accesa meniul de ajutor
 - Putem apăsa tasta `q` pentru a ieși din manual
 
 ### Navigarea prin paginile manualului
 
-Navigăm cu câte o linie de terminal în joș și în sus folosind folosind tastele `Ctrl+n` și `Ctrl+p`.
+Navigăm cu câte o linie de terminal în joș și în sus folosind tastele `Ctrl+n` și `Ctrl+p`.
 Putem folosi tastele `Ctrl+f` și `Ctrl+b` pentru a naviga, cu câte un ecran de terminal, în jos și în sus în pagină.
 Mai simplu, putem folosi tasta `Enter` pentru a naviga cu câte o linie în jos și tasta `Space` pentru a naviga cu câte un ecran în jos.
 Navigăm la începutul paginii folosind tasta `g`.
@@ -67,7 +67,7 @@ Astfel suntem mai rapizi pentru că nu ne mai mutăm mâna de pe tastele caracte
 
 :::
 
-Folosim `man` ca să vedem dacă un utilitar oferă o anumită funcționaltiate.
+Folosim `man` ca să vedem dacă un utilitar oferă o anumită funcționalitate.
 Citim întreaga pagină de manual ca să vedem toate funcționalitățile sau căutăm o funcționalitate folosind cuvinte cheie.
 Pașii pentru căutarea unui cuvânt cheie sunt următorii:
 
@@ -421,7 +421,7 @@ drwxr-xr-x  2 student student 4096 aug  6  2018 Desktop
 
 #### Afișarea informațiilor extinse despre un fișier de tip director
 
-Am observat că, în mod implicit, utilitarul `ls` ne afișază informații despre conținutul unui director atunci când primește calea către un director ca argument:
+Am observat că, în mod implicit, utilitarul `ls` ne afișează informații despre conținutul unui director atunci când primește calea către un director ca argument:
 
 ``` bash
 student@uso:~$ ls -l Desktop/
@@ -602,7 +602,7 @@ Pentru exercițiile următoare vom folosi fișierele din directorul de suport `~
 ## Căutarea unui fișier în sistem
 
 De multe ori ne aflăm în situația în care căutăm un fișier pe disc: ex. doar ce am clonat un proiect de pe GitHub și vrem să inspectăm fișierul **Makefile** pentru a vedea cum compilăm și rulăm proiectul.
-Un alt exemplu poate fi că vrem să vedem cum arată fișierele de test existente în proiect; de multe ori, ințelegem mai bine proiectul doar prin simpla inspectare a testelor.
+Un alt exemplu poate fi că vrem să vedem cum arată fișierele de test existente în proiect; de multe ori, înțelegem mai bine proiectul doar prin simpla inspectare a testelor.
 
 Există două utilitare care ne permit să căutăm în cadrul sistemului de fișiere: `locate` și `find`.
 
@@ -809,7 +809,7 @@ student@uso:~$ find workspace/C -type f -name "*search*" -exec ls -l {} \;
 -rw-r--r-- 1 student student 867 sep 17 19:20 workspace/C/searching/other_binary_search.c
 ```
 
-În exemplul de mai sus, argumetul opțiunii `exec` este `ls -l {} \;`.
+În exemplul de mai sus, argumentul opțiunii `exec` este `ls -l {} \;`.
 În cuvinte, pentru fiecare fișier text care conține șirul **search** vom afișa informații în format lung (`ls -l {}`).
 Observăm că `-exec` se încheie cu `\;`: este nevoie să escapăm caracterul `;` pentru ca acesta să fie interpretat de către utilitarul `find` și nu de către terminalul în care rulăm, exact ca în cazul `-name PATTERN`.
 
