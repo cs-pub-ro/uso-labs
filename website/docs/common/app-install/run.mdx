@@ -5,17 +5,25 @@ O aplicație care rulează, adică folosește resursele sistemului pentru a exec
 Atunci când pornim o aplicație, se creează un proces; atunci când oprim aplicația sau când își încheie execuția, ne referim la încheierea execuției procesului.
 
 Procesul este pornit dintr-un fișier executabil care conține codul (instrucțiunile) și datele aplicației.
-Fișierul executabil este un **program** și mai este numit și **imaginea procesului**.
-Spunem că procesul este un program aflat în execuție[^1].
+Fișierul executabil este un **program** și mai este numit **imaginea procesului**.
+Spunem că procesul este un program aflat în execuție.
 
-### Identificarea fișierului executabil al unei aplicații
+<details>
+<summary>Load-time și run-time</summary>
+
+Momentul creării unui proces dintr-un fișier executabil, prin încărcarea codului și a datelor fișierului executabil în memorie, se numește **load-time**.
+Rularea procesului și folosirea resurselor sistemului se numește **run-time**.
+
+</details>
+
+## Identificarea fișierului executabil al unei aplicații
 
 Fișierul executabil al unei aplicații este încărcat în memoria sistemului și codul este executat; din acest moment spunem că aplicația **rulează**.
 
 De exemplu, aplicația Firefox (browser web) are asociat fișierul executabil `/usr/bin/firefox`; aplicația Vim (editor) are asociat fișierul executabil `/usr/bin/vim`; aplicația LibreOffice (suită office) are asociat fișierul executabil `/usr/bin/libreoffice`; aplicația nano (editor de text) are asociat fișierul executabil `/usr/bin/nano`.
-Putem identifica fișierul executabil al unei aplicații folosind comanda `which`, urmată de comanda pentru pornirea aplicației ca mai jos:
+Putem identifica fișierul executabil al unei aplicații folosind comanda `which`, urmată de comanda pentru pornirea aplicației, ca mai jos:
 
-``` shell-session
+```shell-session
 student@uso:~$ which firefox
 /usr/bin/firefox
 student@uso:~$ which vim
@@ -24,22 +32,24 @@ student@uso:~$ which libreoffice
 /usr/bin/libreoffice
 ```
 
-**Exercițiu**: Identificați fișierul executabil al aplicațiilor / utilitarelor Shutter, Gedit, `ls`, `df`.
+## Exerciții: identificarea fișierului executabil
 
-### Investigarea proceselor
+1. Identificați fișierul executabil al aplicațiilor / utilitarelor Shutter, Gedit, `ls`, `df`.
+
+## Investigarea proceselor
 
 Un sistem de operare are de obicei mai multe aplicații care rulează, deci mai multe procese.
 Prea multe procese pot duce la o încărcare prea mare a sistemului, încetinind sau împiedicând funcționarea acestuia.
 Anumite procese pot consuma excesiv resurse, afectând celelalte procese.
 De aceea, este util să investigăm procesele unui sistem și consumul de resurse al acestora.
 
-#### Listarea proceselor
+## Listarea proceselor
 
 În scop didactic, putem vizualiza lista de procese a unui sistem.
 Utilitarul `ps` afișează procesele curente în sistem (un *snapshot* al proceselor sistemului).
 La o rulare simplă, utilitarul `ps` afișează procesele din terminalul curent:
 
-``` shell-session
+```shell-session
 student@uso:~$ ps
   PID TTY          TIME CMD
 14897 pts/4    00:00:00 bash
@@ -48,12 +58,12 @@ student@uso:~$ ps
 
 În terminalul curent (indicat de coloana `TTY` din afișare, adică terminalul `pts/4`) sunt două procese:
 
-1.  procesul shell (`bash`) în care rulăm comenzi care creează noi procese;
-2.  procesul de listare (`ps`) pe care tocmai l-am lansat prin comanda `ps`; practic se afișează pe sine.
+1. procesul shell (`bash`), în care rulăm comenzi care creează noi procese;
+2. procesul de listare (`ps`), pe care tocmai l-am lansat prin comanda `ps`; practic se afișează pe sine.
 
 Pentru a afișa toate procesele sistemului, folosim opțiunea `-e` (pentru *everything*) a utilitarului `ps` ca în comanda de mai jos:
 
-``` shell-session
+```shell-session
 student@uso:~$ ps -e
   PID TTY          TIME CMD
     1 ?        00:00:19 systemd
@@ -68,7 +78,7 @@ student@uso:~$ ps -e
 [...]
 ```
 
-#### Ierarhia proceselor
+## Ierarhia proceselor
 
 Un proces este creat de un alt proces.
 De exemplu, mai sus, procesul `ps` a fost creat dintr-un proces shell (`bash`).
@@ -78,7 +88,7 @@ Procesele sunt, așadar, parte dintr-o ierarhie.
 
 Pentru a vizualiza ierarhia de procese, folosim utilitarul `pstree`:
 
-``` shell-session
+```shell-session
 student@uso:~$ pstree
 systemd-+-ModemManager---2*[{ModemManager}]
         |-NetworkManager-+-2*[dhclient]
@@ -98,29 +108,38 @@ systemd-+-ModemManager---2*[{ModemManager}]
 
 În vârful ierarhiei de procese este procesul numit clasic `init`.
 În listarea de mai sus vedem că procesul din vârful ierarhiei este `systemd`.
-`systemd`[^2] este implementarea de `init` prezentă în cea mai mare parte a distribuțiilor Linux curente[^3].
+[`systemd`](https://freedesktop.org/wiki/Software/systemd/) este implementarea de `init` prezentă în cea mai mare parte a distribuțiilor Linux curente.
 
-#### Atributele proceselor
+:::note
+Procesul `init` va exista în permanență în vârful ierarhiei de procese, indiferent de faptul că se va numi `systemd`, `init`, `upstart` sau altfel.
+:::
+
+## Atributele proceselor
 
 Utilitarul `ps` are o afișare tabelară a proceselor, fiecare coloană corespunzând unui atribut al proceselor.
 La o rulare simplă, așa cum am văzut mai sus, sunt afișate patru coloane:
 
-- `PID`: reprezentând identificatorul procesului
-- `TTY`: terminalul în care rulează procesul (apare `?` pentru un proces care nu are terminal - în general, procesele de tip serviciu, numite și procese daemon, nu au terminal)
-- `TIME`: timpul de rulare pe procesor (în ore, minute, secunde)
-- `CMD`: numele comenzii care a pornit procesul (uzual numele executabilului / programului din care a fost creat procesul)
+- `PID`: identificatorul procesului;
+- `TTY`: terminalul în care rulează procesul (apare `?` pentru un proces care nu are terminal; în general, procesele de tip serviciu, numite și procese daemon, nu au terminal);
+- `TIME`: timpul de rulare pe procesor (în ore, minute, secunde);
+- `CMD`: numele comenzii care a pornit procesul (uzual numele executabilului / programului din care a fost creat procesul).
 
-#### Identificarea unui proces
+## Identificarea unui proces
 
 `PID` (*Process Id*) este atributul esențial al procesului, un index care identifică procesul la nivelul sistemului.
 Un proces este identificat după PID, nu după numele executabilului (`CMD`).
-Putem avea mai multe procese create din același executabil, fiecare proces având PID-ul său[^4].
+Putem avea mai multe procese create din același executabil, fiecare proces având PID-ul său.
 
-Pentru a verifica existența mai multor procese, o să creăm mai multe procese shell.
+:::note
+Este impropriu să spunem "procesul bash"; corect este "un proces creat din programul / executabilul bash" sau "procesul cu PID-ul XY".
+Cu toate acestea, vom folosi, în general, expresia "procesul bash" pentru că reiese din context despre ce proces este vorba.
+:::
+
+Pentru a verifica existența mai multor procese, vom crea mai multe procese shell.
 Pentru început, deschidem mai multe sesiuni de terminal, folosind, de exemplu, `Alt+F2` în mediul grafic și introducând comanda `gnome-terminal` în promptul creat.
 Apoi vizualizăm doar procesele create din executabilul `bash` rulând comanda:
 
-``` shell-session
+```shell-session
 student@uso:~$ ps -e | grep bash
  2181 pts/1    00:00:00 bash
  2194 pts/2    00:00:00 bash
@@ -132,12 +151,12 @@ student@uso:~$ ps -e | grep bash
 Obținem un rezultat precum cel de mai sus.
 Sunt cinci procese, toate create din executabilul `bash`, cu cinci PID-uri diferite: `2181`, `2194`, `2205`, `14750`, `14897`.
 
-#### Afișarea atributelor unui proces
+## Afișarea atributelor unui proces
 
 Un proces are mai mult decât cele patru atribute afișate la o rulare simplă a utilitarului `ps`.
 Pentru a afișa mai multe atribute, folosim opțiunea `-f` (de la *full format*) sau opțiunea `-F` (de la *extra full format*), ca mai jos:
 
-``` shell-session
+```shell-session
 student@uso:~$ ps -f
 UID        PID  PPID  C STIME TTY          TIME CMD
 student  14897 14896  0 17:12 pts/4    00:00:00 -bash
@@ -151,7 +170,7 @@ student  15027 14897  0  9728  3340   0 17:46 pts/4    00:00:00 ps -F
 
 Desigur, putem să combinăm aceste opțiuni cu opțiunea `-e` de afișare a tuturor proceselor:
 
-``` shell-session
+```shell-session
 student@uso:~$ ps -ef
 UID        PID  PPID  C STIME TTY          TIME CMD
 root         1     0  0 Aug18 ?        00:00:19 /lib/systemd/systemd --system --deserialize 39
@@ -168,15 +187,15 @@ root        11     2  0 Aug18 ?        00:00:00 [watchdog/0]
 
 Opțiunile `-f` și `-F` afișează și alte atribute ale procesului, precum:
 
-- `UID`: numele utilizatorului care deține procesul
-- `PPID`: identificatorul procesului părinte
-- `C`: procentul de procesor ocupat
-- `STIME`: timpul de pornire (*start time*)
-- `RSS`: memoria RAM ocupată (*resident set size*)
+- `UID`: numele utilizatorului care deține procesul;
+- `PPID`: identificatorul procesului părinte;
+- `C`: procentul de procesor ocupat;
+- `STIME`: timpul de pornire (*start time*);
+- `RSS`: memoria RAM ocupată (*resident set size*).
 
-Astfel de atribute sunt utile pentru a vedea care sunt procesele care consumă cel mai multe resurse (de exemplu procesor sau memorie).
+Astfel de atribute sunt utile pentru a vedea care sunt procesele care consumă cele mai multe resurse (de exemplu procesor sau memorie).
 
-### Monitorizarea proceselor
+## Monitorizarea proceselor
 
 Utilitarul `ps` afișează procesele și atributele acestora la un moment dat, un *snapshot* al proceselor sistemului.
 De multe ori ne interesează și evoluția în timp a proceselor: schimbarea în consumul de resurse, apariția de noi procese.
@@ -186,7 +205,7 @@ Monitorizarea proceselor înseamnă obținerea periodică de informații despre 
 Evident, un mod simplu de monitorizare este să rulăm utilitarul `ps` periodic.
 Există, însă, utilitare dedicate pentru monitorizare.
 
-#### Monitorizarea folosind top
+## Monitorizarea folosind `top`
 
 Utilitarul `top` este utilitarul de bază de monitorizare a proceselor în lumea Linux.
 Este echivalent cu Task Manager din Windows.
@@ -198,11 +217,21 @@ Imaginea de mai jos este o fereastră de terminal cu rularea `top`:
 `top` afișează informații periodice despre procese **și** despre starea sistemului: consum de procesor, de memorie.
 La fiecare perioadă (implicit `2` secunde), informația afișată este reîmprospătată.
 
-La fel ca în cazul utilitarului `less`, ieșirea din utilitarul `top` se realizează folosind tasta `q`[^5].
+La fel ca în cazul utilitarului `less`, ieșirea din utilitarul `top` se realizează folosind tasta `q`.
 
-#### Utilitarul htop
+<details>
+<summary>Comenzi interactive în `top`</summary>
 
-Un utilitar similar `top`, ceva mai prietenos, este utilitarul `htop`[^6].
+`top` este un utilitar interactiv.
+Adică, în timpul rulării sale, utilizatorul poate interacționa cu procesele sau poate modifica informațiile afișate.
+De exemplu, folosirea tastei `M` într-o rulare `top` afișează procesele sortate după consumul de memorie.
+Un sumar al comenzilor interactive din `top` se obține folosind tasta `?`.
+
+</details>
+
+## Utilitarul `htop`
+
+Un utilitar similar cu `top`, ceva mai prietenos, este utilitarul `htop`.
 La fel ca în cazul `top`, utilitarul `htop` rulează în linia de comandă prin introducerea comenzii `htop` și pornește, în terminal, o fereastră interactivă, ca în imaginea de mai jos:
 
 ![Utilitarul htop](_assets/img/htop.png)
@@ -210,7 +239,20 @@ La fel ca în cazul `top`, utilitarul `htop` rulează în linia de comandă prin
 `htop` este, de asemenea, un utilitar interactiv, un sumar al comenzilor ce pot fi folosite fiind prezentat în bara de jos a ferestrei sale.
 De exemplu, așa cum vedem și în imaginea de mai sus, cu ajutorul tastei `F6` putem alege un atribut după care să sortăm procesele.
 
-### Oprirea proceselor. Semnale
+<details>
+<summary>Alte utilitare de monitorizare a proceselor</summary>
+
+Monitorizarea proceselor este o activitate foarte importantă în administrarea unui sistem de calcul.
+Un proces care, intenționat sau nu, consumă abuziv resursele sistemului va duce la o proastă funcționare sau chiar la blocarea sistemului.
+De aceea, utilitarele de monitorizare a sistemului (și a proceselor) sunt diverse.
+Amintim:
+
+- `iotop`: utilitar pentru monitorizarea consumului de I/O al proceselor;
+- `sysstat`: o suită de utilitare pentru monitorizarea sistemului (procese, memorie, I/O, rețea).
+
+</details>
+
+## Oprirea proceselor. Semnale
 
 Odată pornit, un proces rulează și consumă resursele sistemului.
 După ce execută codul din executabilul corespunzător, procesul își încheie execuția și eliberează resursele consumate.
@@ -219,14 +261,14 @@ La fel, anumite programe (de exemplu un browser web) sunt interactive și își 
 
 Deosebim, astfel, între următoarele tipuri de oprire a unui proces:
 
-1.  Procesul ajunge la sfârșitul codului programului și își încheie execuția.
-2.  Un comportament neașteptat sau o eroare în funcționarea programului cauzează încheierea execuției acestuia (*crash*).
-3.  Utilizatorul execută o acțiune interactivă care trimite comanda de încheiere a execuției procesului: de exemplu folosirea tastei `q` pentru a încheia un proces `top` sau folosirea butonului `x` dintr-o aplicație grafică pentru a încheia execuția acesteia.
-4.  Utilizatorul sau sistemul de operare decide că un proces nu rulează corespunzător și decide terminarea acestuia.
+1. Procesul ajunge la sfârșitul codului programului și își încheie execuția.
+2. Un comportament neașteptat sau o eroare în funcționarea programului cauzează încheierea execuției acestuia (*crash*).
+3. Utilizatorul execută o acțiune interactivă care trimite comanda de încheiere a execuției procesului: de exemplu folosirea tastei `q` pentru a încheia un proces `top` sau folosirea butonului `x` dintr-o aplicație grafică pentru a încheia execuția acesteia.
+4. Utilizatorul sau sistemul de operare decide că un proces nu rulează corespunzător și decide terminarea acestuia.
 
-Ultimul punct din pasul de mai sus, numit și terminarea unui proces (sau, informal, omorârea unui proces), este realizat, în Linux, prin folosirea **semnalelor**.
+Ultimul punct din lista de mai sus, numit și terminarea unui proces (sau, informal, omorârea unui proces), este realizat, în Linux, prin folosirea **semnalelor**.
 
-#### Folosirea semnalelor pentru omorârea proceselor
+## Folosirea semnalelor pentru omorârea proceselor
 
 Ca să terminăm forțat (omorâm) un proces folosim semnale.
 Un semnal este o notificare trimisă de utilizator sau de sistemul de operare către un proces.
@@ -235,20 +277,20 @@ Nu este obligatoriu ca un semnal să omoare procesul care îl primește, dar est
 Ca să trimitem un semnal unui proces, trebuie să știm PID-ul acestuia și folosim utilitarul `kill` urmat de PID-ul procesului.
 Adică, dacă pornim într-un terminal un proces `sleep` folosind comanda de mai jos:
 
-``` shell-session
+```shell-session
 student@uso:~$ sleep 60
 ```
 
 în alt terminal vom afla PID-ul său (folosind `pidof`):
 
-``` shell-session
+```shell-session
 student@uso:~$ pidof sleep
 9486
 ```
 
 și apoi îl vom omorî (folosind `kill`):
 
-``` shell-session
+```shell-session
 student@uso:~$ kill 9486
 ```
 
@@ -256,28 +298,28 @@ Comanda `kill` primește ca argument PID-ul procesului de omorât, adică `9486`
 
 Verificăm din nou dacă există un proces `sleep` folosind `pidof`:
 
-``` shell-session
+```shell-session
 student@uso:~$ pidof sleep
 student@uso:~$
 ```
 
-Vedem din output că nu mai există procesul `sleep`, deci a fost omorât.
+Vedem din rezultat că nu mai există procesul `sleep`, deci a fost omorât.
 
 În terminalul inițial, în care am rulat comanda `sleep`, apare un mesaj care indică omorârea procesului:
 
-``` shell-session
+```shell-session
 student@uso:~$ sleep 60
 Terminated
 ```
 
-#### Folosirea semnalului SIGKILL
+## Folosirea semnalului SIGKILL
 
 În anumite situații, folosirea utilitarului `kill` nu duce la omorârea procesului țintă.
 În această situație, vom transmite procesului țintă semnalul `SIGKILL`, care omoară garantat procesul.
 Adică, amuzant spus, `SIGKILL` este o bombă nucleară, un glonț care trece prin vesta antiglonț, cianură de potasiu.
 Astfel, dacă pornim pe un terminal un proces `sleep` la fel ca mai sus, în alt terminal vom omorî procesul folosind semnalul `SIGKILL` ca mai jos:
 
-``` shell-session
+```shell-session
 student@uso:~$ pidof sleep
 9834
 student@uso:~$ kill -KILL 9834
@@ -289,104 +331,66 @@ Secvența de comenzi este similară secvenței anterioare, cu excepția folosiri
 
 Efectul este similar, dar pe terminalul în care am rulat comanda `sleep`, apare un mesaj de forma:
 
-``` shell-session
+```shell-session
 student@uso:~$ sleep 60
 Killed
 ```
 
 Mesajul `Killed` este afișat atunci când un proces primește semnalul `SIGKILL`.
 
-#### Exerciții: Oprirea proceselor
+## Exerciții: oprirea proceselor
 
-1.  Porniți în trei terminale diferite trei procese `sleep`.
-    Omorâți-le pe toate cu o singură comandă.
+1. Porniți în trei terminale diferite trei procese `sleep`.
+   Omorâți-le pe toate cu o singură comandă.
+2. PID-ul shellului curent poate fi aflat folosind comanda:
 
-2.  PID-ul shellului curent poate fi aflat folosind comanda:
+   ```shell-session
+   student@uso:~$ echo $$
+   9477
+   ```
 
-    ``` bash
-    student@uso:~$ echo $$
-    9477
-    ```
+   Omorâți shellul curent.
+3. Porniți aplicațiile `shutter`, `libreoffice`, `firefox` și `transmission-gtk`.
+   Omorâți aceste procese folosind utilitarul `kill`.
+4. Porniți aplicațiile `vim`, `htop` și `firefox`.
+   Omorâți aceste procese folosind utilitarul `kill` într-o singură comandă.
 
-    Omorâți shellul curent.
+   :::note
+   Observați cum Firefox a pornit multiple procese pentru o singură pagină.
+   Firefox folosește o caracteristică numită multiprocesare: în loc să ruleze totul într-un singur proces, diferite componente ale browserului sunt împărțite în procese separate.
+   :::
 
-3.  Porniți o aplicație `shutter`.
-    Porniți o aplicație `libreoffice`.
-    Porniți o aplicație `firefox`.
-    Porniți o aplicație `transmission-gtk`.
-    Omorâți aceste procese folosind utilitarul `kill`.
+5. Creați un fișier `cpu_hog` cu următorul conținut:
 
-4.  Porniți o aplicație `vim`.
-    Porniți o aplicație `htop`.
-    Porniți o aplicație `firefox`.
-    Omorâți aceste procese folosind utilitarul `kill` într-o singură comandă.
+   ```bash
+   #!/bin/bash
 
-:::note
-Observați cum Firefox a pornit multiple procese pentru o singură pagină.
-Firefox folosește o caracteristică numită multiprocesare: în loc să ruleze totul într-un singur proces, diferite componente ale browserului sunt împărțite în procese separate.
-:::
+   (
+   nohup dd if=/dev/zero of=/dev/null bs=8M > /dev/null 2>&1 &
+   )
+   ```
 
-#### Exercițiu: Proces abuziv
+6. Folosiți scriptul `cpu_hog` pentru a porni un proces care consumă mult procesor, folosind comenzile:
 
-Creați un fișier `cpu_hog` cu următorul conținut:
+   ```shell-session
+   student@uso:~$ chmod +x cpu_hog
+   student@uso:~$ ./cpu_hog
+   ```
 
-``` bash
-#!/bin/bash
+   Scriptul `cpu_hog` pornește un proces care execută o buclă infinită.
 
-(
-nohup dd if=/dev/zero of=/dev/null bs=8M > /dev/null 2>&1 &
-)
-```
+   :::note
+   Rulăm `chmod +x cpu_hog` pentru a putea **executa** scriptul `cpu_hog`.
+   **Nu** trebuie să rulăm această comandă de fiecare dată când pornim scriptul; o dată este suficient.
+   :::
 
-Folosiți scriptul `cpu_hog` pentru a porni un proces care consumă mult procesor.
-Îl porniți folosind o comandă de forma:
+   :::note
+   După rulare, promptul de comandă nu va reapărea imediat și nu se va afișa nimic în terminal.
+   Acest lucru este normal.
+   Scriptul rulează în fundal (*background*) și lucrează activ.
+   Continuați cu următorul pas.
+   :::
 
-``` bash
-$ chmod +x cpu_hog
-$ ./cpu_hog
-```
-
-Scriptul `cpu_hog` pornește un proces care execută o buclă infinită.
-
-Observați, cu ajutorul comenzii `top` sau `htop`, că procesorul este încărcat.
-Identificați procesul cel mai consumator de resurse și omorâți-l (uitați-vă după comanda care a declanșat procesul).
-Observați, tot cu ajutorul comenzii `top` sau `htop`, că acum procesorul nu mai este încărcat.
-
-:::note
-Dăm `chmod +x cpu_hog` pentru a putea **executa** scriptul `cpu_hog`.
-**Nu** trebuie să o dăm de fiecare dată când rulăm scriptul, o dată este suficient.
-:::
-
-:::note
-După rulare, promptul de comandă nu va reapărea imediat și nu se va afișa nimic în terminal.
-Acest lucru este normal.
-Scriptul rulează în fundal (background) și lucrează activ.
-Continuați cu următorul pas.
-:::
-
-------------------------------------------------------------------------
-
-*Note de subsol*
-
-[^1]: Momentul creării unui proces dintr-un fișier executabil, prin încărcarea codului și a datelor fișierului executabil în memorie, se numește **load-time**.
-    Rularea procesului și folosirea resurselor sistemului se numește **run-time**.
-
-[^2]: [https://freedesktop.org/wiki/Software/systemd/](https://freedesktop.org/wiki/Software/systemd/)
-
-[^3]: Procesul `init` va exista în permanență în vârful ierarhiei de procese, indiferent de faptul că se va numi `systemd`, `init`, `upstart` sau altfel.
-
-[^4]: Este impropriu să spunem "procesul bash"; corect este "un proces creat din programul / executabilul bash" sau "procesul cu PID-ul XY".
-    Cu toate acestea, vom folosi, în general expresia "procesul bash" pentru că reiese din context despre ce proces este vorba.
-
-[^5]: `top` este un utilitar interactiv.
-    Adică, în timpul rulării sale, utilizatorul poate interacționa cu procesele sau poate modifica informațiile afișate.
-    De exemplu, folosirea tastei `M` într-o rulare `top` afișează procesele sortate după consumul de memorie.
-    Un sumar al comenzilor interactive din `top` se obține folosind tasta `?`.
-
-[^6]: Monitorizarea proceselor este o activitate foarte importantă în administrarea unui sistem de calcul.
-    Un proces care, intenționat sau nu, consumă abuziv resursele sistemului va duce la o proastă funcționare sau chiar la blocarea sistemului.
-    De aceea, utilitarele de monitorizare a sistemului (și a proceselor) sunt diverse.
-    Amintim:
-
-    - `iotop`: utilitar pentru monitorizarea consumului de I/O al proceselor
-    - `sysstat`: o suită de utilitare pentru monitorizarea sistemului (procese, memorie, I/O, rețea)
+7. Observați, cu ajutorul comenzii `top` sau `htop`, că procesorul este încărcat.
+8. Identificați procesul cel mai consumator de resurse (uitați-vă după comanda care a declanșat procesul) și omorâți-l.
+9. Observați, tot cu ajutorul comenzii `top` sau `htop`, că acum procesorul nu mai este încărcat.

@@ -1,0 +1,127 @@
+
+### Scenarii avansate
+
+#### Studiu de caz: Emacs: Aplicație hibridă
+
+Aplicația Emacs (un editor) poate rula cu interfață grafică și cu interfață în linia de comandă.
+Dacă pornim aplicația Emacs în linia de comandă, folosind comanda `emacs`, se va crea un proces cu interfața grafică, așa cum apare în imaginea de mai jos:
+
+![Emacs cu interfața grafică](_assets/img/emacs-gui.png)
+
+Putem opta să folosim interfața în linia de comandă a aplicației Emacs, nu interfața grafică, din rațiuni de resurse consumate, pornire mai rapidă sau interfață universală.
+Pentru a face acest lucru, folosim comanda `emacs -nw` (`nw` de la *no window system*), ca mai jos:
+
+![Emacs cu interfață în linia de comandă](_assets/img/emacs-nw.png)
+
+Aplicația este interactivă.
+În interfața grafică poate fi oprită folosind butonul de închidere a ferestrei sau combinația de taste `Alt+F4`.
+În linia de comandă (și în interfața grafică) poate fi oprită folosind combinația de taste specifică pentru oprirea aplicației: `Ctrl+x` urmat de `Ctrl+c`.
+
+#### Pornirea aplicațiilor grafice în modul headless
+
+Atunci când lucrăm la distanță (*remote connection*)[^3], e posibil să nu avem acces facil la interfață grafică.
+Sau, chiar când lucrăm pe sistemul local, nu vrem să complicăm mediul de lucru cu încă o aplicație grafică.
+Dorim să rulăm o aplicație în background fără interfață grafică.
+Nu interacționăm cu aplicația direct, cu butoane, meniuri, clickuri, ci indirect, prin comenzi specializate.
+Anumite aplicații grafice au acest mod, numit mod *headless*, de rulare fără interfață grafică.
+
+De exemplu, Firefox are modul headless.
+Acest mod nu este util pentru navigarea web, nefiind interactiv, dar este folosit pentru testarea sa automată folosind, de exemplu, [Selenium](https://www.selenium.dev/).
+
+Pentru pornirea Firefox în modul headless folosim, într-un terminal, comanda:
+
+``` shell-session
+student@uso:~$ firefox -headless
+*** You are running in headless mode.
+```
+
+Aplicația Firefox este pornită, fără interfață grafică.
+Ca să confirmăm că aplicația este pornită, investigăm existența unui proces Firefox.
+Pentru aceasta, putem rula, într-un alt terminal, comanda:
+
+``` shell-session
+student@uso:~$ ps -e | grep firefox
+ 9897 pts/5    00:00:02 firefox
+```
+
+Pentru a opri procesul Firefox pornit în modul headless, folosim, în primul terminal, combinația de taste `Ctrl+c`.
+
+#### Folosirea Inkscape fără interfață grafică
+
+Aplicația Inkscape este folosită pentru crearea și editarea de imagini în format SVG (*Scalable Vector Graphics*).
+Inkscape nu are propriu-zis un mod headless, dar poate fi folosită în mod neinteractiv pentru exportarea fișierelor într-un anumit format și chiar editarea acestora[^4].
+
+:::note
+Aplicația trebuie instalată dacă nu există deja.
+Pe sistemele Debian/Ubuntu folosim comenzi precum cele de mai jos:
+
+``` shell-session
+student@uso:~$ sudo apt update
+student@uso:~$ sudo apt -y install inkscape
+```
+
+Vom detalia instalarea aplicațiilor în secțiunea **Instalarea și dezinstalarea aplicațiilor**.
+
+:::
+
+De exemplu, pentru a converti o imagine SVG în format PDF, folosim o comandă precum cea de mai jos:
+
+``` shell-session
+student@uso:~/uso-lab-book$ inkscape chapters/app-install/support/Tux.svg --export-pdf Tux.pdf
+student@uso:~/uso-lab-book$ file Tux.pdf
+Tux.pdf: PDF document, version 1.4
+```
+
+În mod similar, pentru a converti o imagine SVG în format PNG, folosim o comandă precum cea de mai jos:
+
+``` shell-session
+student@uso:~/uso-lab-book$ inkscape chapters/app-install/support/Tux.svg --export-png Tux.png
+Background RRGGBBAA: ffffff00
+Area 0:0:299.149:354.188 exported to 299 x 354 pixels (96 dpi)
+Bitmap saved as: Tux.png
+student@uso:~/uso-lab-book$ file Tux.png
+Tux.png: PNG image data, 299 x 354, 8-bit/color RGBA, non-interlaced
+```
+
+**Exercițiu**: Căutați pe Internet și descărcați un fișier imagine SVG.
+Folosiți Inkscape fără interfață grafică pentru a converti imaginea în format PDF și în format PNG.
+
+#### Exercițiu: Folosirea Emacs Daemon
+
+:::warning
+Acest exercițiu are dificultate sporită.
+
+:::
+
+Emacs este o aplicație consumatoare de resurse.
+Pentru a reduce timpul de pornire, este ideal să fie pornită o singură dată și apoi să fie folosită acea instanță.
+Pentru a nu încărca interfața grafică, Emacs are o formă de server, numită Emacs Daemon.
+În forma de server, procesul Emacs este pornit, dar fără interfață grafică.
+Pentru a folosi Emacs, se folosește o aplicație minimală (*lightweight*) numită `emacsclient`.
+
+Realizați următoarele:
+
+1.  Porniți Emacs Daemon.
+2.  Verificați folosind `ps` sau GNOME System Monitor că procesul Emacs există.
+3.  Conectați-vă la Emacs Daemon folosind `emacsclient`.
+4.  Deconectați-vă de la Emacs Daemon.
+5.  Conectați-vă din nou la Emacs Daemon.
+6.  Opriți Emacs Daemon.
+7.  Verificați folosind `ps` sau GNOME System Monitor că procesul Emacs nu mai există.
+
+------------------------------------------------------------------------
+
+*Note de subsol*
+
+[^1]: Spre deosebire de scenariul folosirii `Alt+F2`, când folosim aplicații CLI în linia de comandă, mesajele vor fi vizibile.
+    Acest lucru se întâmplă pentru că linia de comandă înseamnă existența unui terminal unde putem vizualiza mesajele.
+
+[^2]: Pentru anumite aplicații, combinația de taste `Ctrl+c` poate să nu funcționeze.
+    În acest caz, putem folosi combinația de taste `Ctrl+\`, mai puternică.
+    Dacă nici `Ctrl+\` nu funcționează, va trebui să trimitem aplicației un semnal mai puternic care să o oprească.
+    Vom discuta despre semnale în secțiunea **Oprirea proceselor. Semnale**.
+
+[^3]: De exemplu, folosind o conexiune SSH.
+    Vom prezenta SSH în secțiunea `Accesul la distanță în linie de comandă`.
+
+[^4]: [https://wiki.inkscape.org/wiki/index.php/Using_the_Command_Line](https://wiki.inkscape.org/wiki/index.php/Using_the_Command_Line)
