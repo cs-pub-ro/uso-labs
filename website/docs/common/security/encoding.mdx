@@ -1,19 +1,24 @@
-#### Encodare
+## Encodare
 
 **Encodarea** este folosită când dorim să prezentăm o serie de date sub o altă formă.
-De exemplu, când există caractere neprintabile în datele noastre, nu le putem afișa sub forma unui string.
+De exemplu, protocolul folosit pentru trimiterea e-mailurilor a fost gândit inițial să transporte doar text.
+Atunci când atașăm unui e-mail o imagine sau un fișier PDF, conținutul binar al acestuia este encodat ca text pentru a putea fi transmis, iar clientul de e-mail al destinatarului îl decodează înapoi în fișierul original.
+
+:::warning
+Encodarea **nu securizează** informații, ci doar le prezintă sub o altă formă.
+Oricine poate decoda datele, fără a avea nevoie de o cheie sau de o parolă.
+:::
+
 **Base64** este un cunoscut exemplu de algoritm de encodare pentru că transformă orice vector de octeți într-un string de caractere printabile.
 
-Este important de precizat faptul că encodarea **nu ascunde/securizează** informații, ci doar le prezintă sub o altă formă.
+Folosind comanda **base64** fără niciun parametru putem să encodăm un text astfel:
 
-Folosind comanda **base64** fără niciun parametru putem să encodăm un text.
-
-``` shell-session
+```shell-session
 student@uso:~$ echo -n "Base64 is not encryption!" | base64
 QmFzZTY0IGlzIG5vdCBlbmNyeXB0aW9uIQ==
 ```
 
-Utilizând parametrul **-d** putem decoda un text encodat.
+Utilizând parametrul `-d` putem decoda un text encodat astfel:
 
 ``` shell-session
 student@uso:~$ echo -n "QmFzZTY0IGlzIG5vdCBlbmNyeXB0aW9uIQ==" | base64 -d
