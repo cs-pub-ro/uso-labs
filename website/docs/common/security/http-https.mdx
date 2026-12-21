@@ -1,4 +1,4 @@
-### HTTP vs HTTPS
+## HTTP vs HTTPS
 
 Protocolul de rețea **HTTP** aduce beneficii din multe puncte de vedere.
 Unul dintre dezavantajele lui este faptul că toate datele sunt trimise în clar.
@@ -9,3 +9,21 @@ Acest start suplimentar necesar de criptare este adus de **HTTPS**, detaliat mai
 <figure>
 ![HTTP vs HTTPS](_assets/image_https.png)
 </figure>
+
+## Exerciții: site-uri considerate sigure
+
+Putem folosi [ssllabs](https://www.ssllabs.com/ssltest/) pentru a verifica [certificatul](https://www.techopedia.com/definition/29743/website-security-certificate) unui site HTTPS.
+
+1. Introduceți **Hostname-ul** `youtube.com` și observați ce notă primește:
+
+   <figure>
+   ![Nota primită de youtube.com pe ssllabs](_assets/ssllabs_youtube.png)
+   </figure>
+
+2. Introduceți apoi **Hostname-ul** `expired.badssl.com` ce are certificatul expirat:
+
+   <figure>
+   ![Nota primită de expired.badssl.com pe ssllabs](_assets/ssllabs_expired.png)
+   </figure>
+
+[ssllabs](https://www.ssllabs.com/ssltest/) este un bun utilitar pentru a verifica dacă un site este sigur sau nu.

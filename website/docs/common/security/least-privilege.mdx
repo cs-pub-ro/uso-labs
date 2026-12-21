@@ -1,4 +1,4 @@
-### Least privilege
+## Least privilege
 
 **Principle of least privilege** se referă la faptul că un utilizator, program, modul, etc va putea accesa doar informațiile și resursele necesare pentru desfășurarea activității **intenționate**.
 
@@ -8,7 +8,7 @@ Cu alte cuvinte, utilizatorul **student** va putea accesa doar fișierele și di
 Ne amintim de suita de comenzi `chown`, `chgrp`, `chmod` din laboratoarele trecute.
 Dorim de exemplu să îi dăm drepturi doar utilizatorului student pe directorul său de home:
 
-``` shell-session
+```shell-session
 student@uso:~$ sudo chown student /home/student/
 student@uso:~$ sudo chgrp student /home/student/
 student@uso:~$ sudo chmod 700 /home/student/

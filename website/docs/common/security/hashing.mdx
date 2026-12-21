@@ -1,20 +1,124 @@
-#### Hashing
+## Hashing
 
-**Hash-ul** este o funcție [one-way](https://en.wikipedia.org/wiki/One-way_function).
-Ea primește un input oricât de mare (1 byte, un cuvânt, un fișier, un întreg HDD, etc) și returnează un string de o dimensiune fixă în funcție de tipul de hash folosit.
-Hash-urile sunt rezistente la **coliziuni**, adică este extrem de greu de găsit 2 input-uri care să producă același hash.
-Mai mult, un singur bit schimbat în input va genera un output complet diferit.
-Exemple de algoritmi de hashing: md5 (învechit), SHA-1, SHA-256.
+**Hashing-ul** este folosit când dorim să obținem o „amprentă” unică a unor date, din care nu mai putem reconstrui mesajul original.
+Funcția de hash este o funcție [one-way](https://en.wikipedia.org/wiki/One-way_function) - este ușor să calculăm hash-ul unor date, dar practic imposibil să obținem datele inițiale pornind de la hash.
 
-Hash-urile sunt folosite pentru verificarea integrității unui fișier (dacă chiar și un bit diferă, atunci va avea alt hash) și la stocarea parolelor.
-
-Folosind comanda **md5sum** fără niciun parametru putem să generăm hash-ul unui text.
-
-``` shell-session
-student@uso:~$ echo -n "plaintext content" | md5sum
-f88d6c9eab9c6a2ef3cfd3c59832b4d6  -
-```
+Această funcție primește un input oricât de mare (1 byte, un cuvânt, un fișier, un întreg hard disk, etc) și returnează un string de o dimensiune fixă în funcție de algoritm de hash folosit.
+Un singur bit schimbat în input va genera un hash complet diferit.
+Hash-urile sunt rezistente la coliziuni, adică este extrem de greu de găsit 2 input-uri care să producă același hash.
 
 <figure>
 ![Hash-uri: un singur bit schimbat produce un hash complet diferit](_assets/lab10_hash1.png)
 </figure>
+
+Hash-urile sunt folosite pentru verificarea integrității unui fișier (dacă chiar și un bit diferă, atunci va avea alt hash) sau la stocarea parolelor.
+
+Exemple de algoritmi de hashing sunt SHA-1, SHA-256, sau MD5.
+
+
+Folosind comanda `sha1sum` fără niciun parametru putem să generăm hash-ul unui text.
+
+``` shell-session
+student@uso:~$ echo -n "plaintext content" | sha1sum
+963914a04c685a2ce1e76d0d28da087b2f83d41b  -
+```
+
+## Stocarea parolelor
+
+Cea mai naivă abordare de stocare a parolelor este într-o bază de date în clar.
+
+Dacă un atacator reușește să obțină acces la baza de date respectivă, nu doar că obține acces la toate conturile, ci și la orice alt cont al unui utilizator de pe alt site unde a fost folosită aceeași parolă.
+Este evident că această abordare **nu este sigură**.
+
+| User   | Password          |
+| ------ | ----------------- |
+| Mihai  | mereverzi         |
+| Radu   | usoemisto         |
+| Andrei | usoemehmateemisto |
+
+O altă variantă (mai sigură) ar fi să nu stocăm parolele în clar, ci să stocăm **hash-ul** parolei în baza de date.
+Astfel, când un utilizator se loghează, se calculează hash-ul parolei introduse de el și se compară cu cel din baza de date.
+
+| User   | Password                         |
+| ------ | -------------------------------- |
+| Mihai  | 43eff133cceacbf1354369568b486450 |
+| Radu   | 4491fea305731261a83f75672e25bb88 |
+| Andrei | 96f3e4decfcd7cd02c3027f0b6416b6e |
+
+Abordarea este într-adevăr mai bună, dar încă nu complet sigură.
+Deși hash-urile nu pot fi sparte direct (dintr-un hash să obținem mesajul inițial), ele pot fi atacate folosind dicționare.
+Un dicționar este o mulțime de corespondențe `(hash_mesaj) → (mesaj)`.
+Pentru a sparge un hash, putem folosi dicționare mari online precum [acesta](https://crackstation.net/).
+Dacă avem norocul ca hash-ul să se afle în dicționar, atunci obținem parola în clar.
+De obicei, acest lucru se întâmplă pentru toate parolele ce folosesc cuvinte cunoscute sau au o dimensiune/complexitate mică.
+
+<figure>
+![Spargerea hash-urilor folosind CrackStation](_assets/image_crack.png)
+</figure>
+
+Pentru baza de date de mai sus, parola lui Mihai a putut fi spartă, dar cea a lui Andrei nu.
+Andrei a avut o parolă mai lungă, dar acest lucru nu asigură neapărat siguranța ei.
+
+O abordare finală ar fi să folosim un salt pentru hash-uirea parolei.
+Salt-ul este un string random de câteva caractere random ce se folosește în felul următor la construirea unui hash: Hash(salt | parolă), unde “|” înseamnă concatenare.
+Astfel, salt-ul previne atacul cu dicționar de mai sus deoarece este foarte puțin probabil ca hash-ul respectiv să existe într-un dicționar.
+Salt-ul se stochează în clar în baza de date.
+
+|       | Salt      | Password                         |
+| ----- | --------- | -------------------------------- |
+| Mihai | dfd454ddf | f98ad20d2f42dcd4e53a4d1f40f9c1a5 |
+
+Pentru Mihai, este: Hash(dfd454ddfmereverzi).
+
+<figure>
+![Hash-ul cu salt nu se găsește în dicționar](_assets/image_crack_2.png)
+</figure>
+
+## Exerciții: hashing și salt
+
+1. Realizați un md5 pe string-ul `whoareyou` folosind md5sum.
+
+   Hash-ul obținut trebuie să fie `a46601d9f660704eb28d1ce17ac1fae4`.
+   Asigurați-vă că obțineți același rezultat.
+
+2. Intrați pe [CrackStation](https://crackstation.net/) și introduceți hash-ul vostru.
+   Veți observa că el a fost deja spart.
+
+   <figure>
+   ![Hash-ul pentru whoareyou găsit în CrackStation](_assets/found_hash.png)
+   </figure>
+
+3. Generați un string de 10 caractere random ca în exemplul de mai jos:
+
+   ``` shell-session
+   student@uso:~$ head /dev/urandom | tr -dc A-Za-z0-9 | head -c 10 ; echo ''
+   oargwZRgEv
+   ```
+
+4. Folosiți string-ul generat mai devreme ca **Salt** pentru mesajul `whoareyou`.
+   În cazul din exemplu, s-ar fi realizat md5-ul pe `oargwZRgEvwhoareyou`
+
+5. Încercați pe [CrackStation](https://crackstation.net/) să spargeți acest nou md5.
+
+   <figure>
+   ![Hash-ul cu salt nu este găsit în CrackStation](_assets/image_crack_2.png)
+   </figure>
+
+## Exerciții: generarea parolelor
+
+Pe Linux, putem genera parole folosind utilitarul `pwgen`:
+
+``` shell-session
+student@uso:~$ pwgen
+ceigie4E phie3fuG ooQua8ch Quochu7A Wi2iesha fiena3Qu xohWah7w nahte9Ao
+Caem6Eis Jeiquo2f phahM1je oLou6ohb aishae2O bo1Eishu PhugeS1z Tang6oox
+Gaif4aij xoh1Evoa Eipoax7A ADi5Hohx ahJ8aida Aef0och4 iuD7oa3y Tatoo8po
+Aephuit2 Segh9gah usaif4Ah Oex5quoo Thei9kae aoyuPh0F iu2vi3Ph aipai3Ow
+Oof4Tei9 Naing5Ru nee9geiN noosh7Fo aF7ae8va zoo0IT7w uoj2Sie8 Zooghee0
+........
+```
+
+1. În modul default, **pwgen** generează parole ușor de memorat.
+   Generați o parolă greu de memorat, sigură.
+
+2. Folosind pwgen, generați o parolă de **80 de caractere**, **singură pe linie**, **fără vocale**, cu **cel puțin o majusculă** și fără să conțină **numere**.
